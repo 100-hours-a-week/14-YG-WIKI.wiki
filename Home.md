@@ -72,5 +72,5 @@
 <br>
 
 ## 하위 위키 보기
-- [Frontend Wiki 바로가기](#)
+- [Frontend Wiki 바로가기](https://github.com/100-hours-a-week/14-yg-wiki/wiki/Frontend-Wiki)
 - [Backend Wiki 바로가기](#)
