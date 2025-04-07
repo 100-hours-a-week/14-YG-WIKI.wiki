@@ -83,11 +83,14 @@
 
 <br>
 
+# 각종 문서
 ## API 명세서
 - [Google Sheet](https://docs.google.com/spreadsheets/d/1F32ADK1x6Ey-Ht-vKNqrSAuR5tmRZYKyhWTxhGtHeUE/edit?gid=1878554884#gid=1878554884)
 
-<br>
+## 피그마
+- [ktb-14-figma](https://www.figma.com/design/bnI0anEcRVfGLPITxu7XQT/Side-Company-1.0.0-(%EC%8B%A4%EC%8A%B5%EC%9A%A9)-(Copy)?node-id=7937-54123&p=f&t=KfyKk7t2DyTd6IXz-0)
 
 ## 하위 위키 보기
 - [Frontend Wiki 바로가기](https://github.com/100-hours-a-week/14-yg-wiki/wiki/Frontend-Wiki)
 - [Backend Wiki 바로가기](https://github.com/100-hours-a-week/14-yg-wiki/wiki/Backend-Wiki)
+
