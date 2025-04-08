@@ -41,16 +41,49 @@
 <br>
 
 ## 팀원 소개
-
-| 이름 | 역할 | 주요 업무 |
-|------------------|------|------------|
-| jina | 프론트엔드 엔지니어 | - |
-| lucy | 웹 백엔드 엔지니어 | - |
-| kane | 웹 백엔드 엔지니어 | - |
-| tony(대장) | AI 솔루션 엔지니어 | - |
-| milo | AI 솔루션 엔지니어 | - |
-| mello | 인프라 엔지니어 | - |
-| sally | 인프라 엔지니어 | - |
+<table>
+    <tr align="center">
+        <td><B>FrontEnd</B></td>
+        <td><B>Backend</B></td>
+        <td><B>Backend</B></td>
+        <td><B>AI</B></td>
+        <td><B>AI</B></td>
+        <td><B>Cloud</B></td>
+        <td><B>Cloud</B></td>
+    </tr>
+    <tr align="center">
+        <td><a href="https://github.com/jinaaaaaaaaaaaaa">Jina</a></td>
+        <td><a href="https://github.com/jieunyy">Lucy</a></td>
+        <td><a href="https://github.com/khonetgithub">Kane</a></td>
+        <td><a href="https://github.com/MorningNembi">Milo</a></td>
+        <td><a href="https://github.com/taek105">Tony(대장)</a></td>
+        <td><a href="https://github.com/lunghyun">Mello</a></td>
+        <td><a href="https://github.com/sujin9393">Sally</a></td>
+    </tr>
+    <tr align="center">
+        <td>
+            <img src="https://github.com/jinaaaaaaaaaaaaa.png" width = 100>
+        </td>
+        <td>
+            <img src="https://github.com/jieunyy.png" width = 100>
+        </td>
+        <td>
+            <img src="https://github.com/khonetgithub.png" width = 100>
+        </td>
+        <td>
+            <img src="https://github.com/MorningNembi.png" width = 100>
+        </td>
+        <td>
+            <img src="https://github.com/taek105.png" width = 100>
+        </td>
+        <td>
+            <img src="https://github.com/lunghyun.png" width = 100>
+        </td>
+        <td>
+            <img src="https://github.com/sujin9393.png" width = 100>
+        </td>
+    </tr>
+</table>
 
 <br>
 
