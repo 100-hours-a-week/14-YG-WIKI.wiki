@@ -25,6 +25,7 @@
 | [mock_frontend](https://github.com/lunghyun/mock_frontend) | Vite 기반 React 프론트엔드 |
 | [mock_backend](https://github.com/lunghyun/mock_backend) | Spring Boot 기반 백엔드 API 서버 |
 
+### 인프라 구성 정보
 | 항목 | 설명 |
 |------|------|
 | 클라우드 제공자 | GCP (asia-northeast3) |
