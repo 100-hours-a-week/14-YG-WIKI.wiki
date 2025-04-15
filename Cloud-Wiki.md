@@ -4,6 +4,7 @@
 ## 목차
 - [인프라 개요](#인프라-개요)
 - [아키텍처 다이어그램](#아키텍처-다이어그램)
+- [GCP VM 인스턴스 설정](#-gcp-vm-인스턴스-설정)
 - [상세 배포 절차](#상세-배포-절차)
 - [배포 검증 절차](#배포-검증-절차)
 - [운영 및 리소스 관리](#운영-및-리소스-관리)
@@ -13,7 +14,6 @@
 - [배포 절차 설명서](#배포-절차-설명서)
 - [배포 체크리스트](#배포-체크리스트)
 - [추가 비교 자료: 수작업 vs 자동화](#추가-비교-자료-수작업-vs-자동화)
-- [GCP VM 인스턴스 설정](#-gcp-vm-인스턴스-설정)
 ---
 
 ## 인프라 개요
@@ -50,6 +50,96 @@ Nginx (80 포트)
                              └── 내부 호출 (향후): FastAPI (가상)
 ```
 
+---
+
+## GCP VM 인스턴스 설정
+
+### 1. GCP 인스턴스 생성
+
+| 항목 | 값 |
+|------|----|
+| 머신 이미지 | Ubuntu 22.04 LTS |
+| 머신 유형 | e2-medium (vCPU 2개, RAM 4GB) |
+| 부트 디스크 | 20GB, 표준 지속 디스크 |
+| 방화벽 | HTTP(80), HTTPS(443) 허용 체크 |
+| 외부 IP | 고정 IP 설정 권장 |
+
+> 💡 인스턴스 생성 후 **정적 외부 IP**로 고정해두면 IP 변경 없이 도메인 매핑 가능
+
+---
+
+### 2. 방화벽 규칙 추가
+
+`VPC 네트워크 > 방화벽 규칙` 메뉴에서 아래 규칙을 추가:
+
+| 이름 | 포트 | 프로토콜 | 대상 |
+|------|------|-----------|------|
+| allow-http | 80 | TCP | 모든 인스턴스 |
+| allow-backend | 8080 | TCP | 백엔드 API용 |
+| allow-fastapi | 5000 | TCP | (FastAPI 예정 포트) |
+| allow-ssh | 22 | TCP | 관리용 SSH 접속 |
+
+```bash
+# CLI 예시
+gcloud compute firewall-rules create allow-http \
+    --allow tcp:80 --source-ranges=0.0.0.0/0 --target-tags=http-server
+```
+
+---
+
+### 3. SSH 키 설정 및 접속
+
+- GCP Console > 인스턴스 상세 > "SSH 키" 항목에 로컬 public key 등록
+- 또는 웹 SSH로 바로 접속 가능
+
+#### 로컬에서 SSH 키 생성 (없을 경우)
+```bash
+ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
+# 기본 저장 위치: ~/.ssh/id_rsa
+# 생성된 공개 키 확인:
+cat ~/.ssh/id_rsa.pub
+```
+#### GCP에 SSH 키 등록
+	1.	GCP Console → [Compute Engine] → [VM 인스턴스] → 해당 인스턴스 클릭
+	2.	하단 “SSH 인증 키” 항목에서
+→ ~/.ssh/id_rsa.pub 내용 전체를 복사하여 붙여넣기
+	3.	저장 후 인스턴스 우측 상단 “연결 정보”에서 등록된 사용자 확인 가능
+
+#### SSH 접속 예시
+```bash
+ssh -i ~/.ssh/id_rsa <USERNAME>@<EXTERNAL_IP>
+```
+> 💡 예시: ssh -i ~/.ssh/id_rsa lsh@34.xxx.xxx.xxx<br/>
+> 주의: 사용자명 <USERNAME>은 id_rsa.pub의 주석 또는 GCP 등록 항목 기준으로 설정됨
+
+---
+
+### 4. 필수 패키지 설치
+
+```bash
+# 기본 유틸리티
+sudo apt update && sudo apt install -y \
+    nginx git curl unzip ufw \
+    python3 python3-pip \
+    openjdk-17-jdk
+
+# Node.js & npm 설치 (React용)
+curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+sudo apt install -y nodejs
+```
+
+---
+
+### 5. 고정 IP 및 도메인 연결 (선택)
+
+- `VPC > 외부 IP 주소`에서 **고정 IP로 예약**
+- `Route53`이나 `Cloud DNS`를 통해 `A 레코드` 설정하여 연결
+
+예:
+```
+hellomello.site       A   <고정 IP>
+api.hellomello.site   A   <고정 IP>
+```
 ---
 
 ## 상세 배포 절차
@@ -284,81 +374,3 @@ Big Bang 수작업 배포는 다음과 같은 한계를 가짐:
 | 협업 | 책임 불명확 | GitFlow 기준 역할 명확 |
 | 다운타임 | 중단 → 재시작 방식 | 롤링 배포 가능 |
 | 유지보수성 | 작업자 종속 | 확장성 우수 |
-
-
-
----
-
-## GCP VM 인스턴스 설정
-
-### 1. GCP 인스턴스 생성
-
-| 항목 | 값 |
-|------|----|
-| 머신 이미지 | Ubuntu 22.04 LTS |
-| 머신 유형 | e2-medium (vCPU 2개, RAM 4GB) |
-| 부트 디스크 | 20GB, 표준 지속 디스크 |
-| 방화벽 | HTTP(80), HTTPS(443) 허용 체크 |
-| 외부 IP | 고정 IP 설정 권장 |
-
-> 💡 인스턴스 생성 후 **정적 외부 IP**로 고정해두면 IP 변경 없이 도메인 매핑 가능
-
----
-
-### 2. 방화벽 규칙 추가
-
-`VPC 네트워크 > 방화벽 규칙` 메뉴에서 아래 규칙을 추가:
-
-| 이름 | 포트 | 프로토콜 | 대상 |
-|------|------|-----------|------|
-| allow-http | 80 | TCP | 모든 인스턴스 |
-| allow-backend | 8080 | TCP | 백엔드 API용 |
-| allow-fastapi | 5000 | TCP | (FastAPI 예정 포트) |
-| allow-ssh | 22 | TCP | 관리용 SSH 접속 |
-
-```bash
-# CLI 예시
-gcloud compute firewall-rules create allow-http \
-    --allow tcp:80 --source-ranges=0.0.0.0/0 --target-tags=http-server
-```
-
----
-
-### 3. SSH 키 설정 및 접속
-
-- GCP Console > 인스턴스 상세 > "SSH 키" 항목에 로컬 public key 등록
-- 또는 웹 SSH로 바로 접속 가능
-
-```bash
-# 로컬에서 접속 예시
-ssh lsh@<EXTERNAL_IP>
-```
-
----
-
-### 4. 필수 패키지 설치
-
-```bash
-# 기본 유틸리티
-sudo apt update && sudo apt install -y \
-    nginx git curl unzip ufw \
-    python3 python3-pip \
-    openjdk-17-jdk
-
-# Node.js & npm 설치 (React용)
-curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
-sudo apt install -y nodejs
-```
-
----
-
-### 5. 고정 IP 및 도메인 연결 (선택)
-
-- `VPC > 외부 IP 주소`에서 **고정 IP로 예약**
-- `Route53`이나 `Cloud DNS`를 통해 `A 레코드` 설정하여 연결
-
-예:
-```
-hellomello.site       A   <고정 IP>
-api.hellomello.site   A   <고정 IP>
-```
