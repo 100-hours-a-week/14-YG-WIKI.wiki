@@ -1,367 +1,321 @@
-<html><head></head><body><h1>프로젝트 이름 - 클라우드 인프라 및 IaC 위키</h1>
+
+# 1단계 - Big Bang 방식 수작업 배포 설계
 
 ## 목차
 > - [인프라 개요](#인프라-개요)  
 > - [아키텍처 다이어그램](#아키텍처-다이어그램)  
-> - [IaC 구성](#iac-구성)  
-> - [환경 설정](#환경-설정)  
-> - [배포 파이프라인](#배포-파이프라인)  
-> - [모니터링 및 알림](#모니터링-및-알림)  
-> - [DR(재해 복구) 계획](#dr재해-복구-계획)  
-> - [리소스 관리](#리소스-관리)  
-> - [보안 규정 준수](#보안-규정-준수)  
-> - [비용 최적화](#비용-최적화)  
-> - [트러블 슈팅](#트러블-슈팅)  
-<h2>인프라 개요</h2>
-<h3>클라우드 제공자 및 지역</h3>
+> - [상세 배포 절차](#상세-배포-절차)  
+> - [배포 검증 절차](#배포-검증-절차)  
+> - [운영 및 리소스 관리](#운영-및-리소스-관리)  
+> - [문제 사례 및 개선점](#문제-사례-및-개선점)  
+> - [결론 및 다음 단계](#결론-및-다음-단계)  
 
-제공자 | 주요 리전 | 보조 리전 | 용도
--- | -- | -- | --
-AWS | ap-northeast-2 | us-west-2 | 프로덕션 환경
-AWS | ap-northeast-1 | - | 스테이징 환경
-GCP | asia-northeast3 | - | 백업 저장소
-
-</body></html># 프로젝트 이름 - 클라우드 인프라 및 IaC 위키
-
-### [[운영 환경 대시보드](https://claude.ai/chat/%EC%97%AC%EA%B8%B0%EC%97%90_%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C_URL_%EC%82%BD%EC%9E%85)](여기에_대시보드_URL_삽입)
-[[인프라 레포지토리](https://claude.ai/chat/%EC%97%AC%EA%B8%B0%EC%97%90_IaC_%EB%A0%88%ED%8F%AC_URL_%EC%82%BD%EC%9E%85)](여기에_IaC_레포_URL_삽입)
-<br />
+---
 
 ## 인프라 개요
 
-### 클라우드 제공자 및 지역
-| 제공자 | 주요 리전 | 보조 리전 | 용도 |
-|--------|-----------|-----------|------|
-| AWS | ap-northeast-2 | us-west-2 | 프로덕션 환경 |
-| AWS | ap-northeast-1 | - | 스테이징 환경 |
-| GCP | asia-northeast3 | - | 백업 저장소 |
+| 항목 | 설명 |
+|------|------|
+| 클라우드 제공자 | GCP (asia-northeast3) |
+| 인스턴스 | Ubuntu 22.04, e2-medium |
+| 배포 방식 | 수작업(Big Bang) |
+| 구성 요소 | React (Vite), Spring Boot, Nginx, MySQL |
+| FastAPI | 실제 배포는 아님, 향후 Spring에서 내부 호출하는 구조로 설계됨 |
 
-### 주요 서비스 구성
-| 서비스 | 버전/타입 | 목적 | 비용 예상 |
-|--------|-----------|------|-----------|
-| EKS | 1.28 | 컨테이너 오케스트레이션 | $XXX/월 |
-| RDS | MySQL 8.0 | 데이터베이스 | $XXX/월 |
-| S3 | - | 정적 자산 저장 | $XXX/월 |
-| CloudFront | - | CDN | $XXX/월 |
-| VPC | - | 네트워크 격리 | $XXX/월 |
-
-### 인프라 버전 관리 정책
-- IaC 코드는 버전별로 태그를 부여하며, 주요 변경 사항이 있을 경우 `v1.x.x` 형식으로 버전을 증가시킵니다.
-- 프로덕션 환경은 항상 테스트된 안정적인 버전만 적용합니다.
-- 모든 변경 사항은 PR 및 승인 과정을 거쳐야 합니다.
-<br />
+---
 
 ## 아키텍처 다이어그램
 
-### 전체 아키텍처
-![전체 아키텍처 다이어그램](링크_또는_이미지_경로)
+<img src="https://github.com/user-attachments/assets/d00f09bb-cbb6-42a9-9a3f-2485eb2c135c" width="721" alt="1단계 아키텍처 다이어그램" />
 
-### 네트워크 구성
-![네트워크 다이어그램](링크_또는_이미지_경로)
-
-### VPC 구성
-| 구성 요소 | 프로덕션 | 스테이징 | 개발 |
-|-----------|----------|----------|------|
-| VPC 이름 | prod-main-vpc | staging-main-vpc | dev-main-vpc |
-| VPC CIDR | 10.0.0.0/16 | 10.1.0.0/16 | 10.2.0.0/16 |
-| 가용 영역 | 3개 (a, b, c) | 2개 (a, b) | 1개 (a) |
-| 퍼블릭 서브넷 | prod-public-subnet-1a (10.0.0.0/20)<br>prod-public-subnet-1b (10.0.16.0/20)<br>prod-public-subnet-1c (10.0.32.0/20) | staging-public-subnet-1a (10.1.0.0/20)<br>staging-public-subnet-1b (10.1.16.0/20) | dev-public-subnet-1a (10.2.0.0/20) |
-| 프라이빗 서브넷 (앱) | prod-app-subnet-1a (10.0.64.0/20)<br>prod-app-subnet-1b (10.0.80.0/20)<br>prod-app-subnet-1c (10.0.96.0/20) | staging-app-subnet-1a (10.1.64.0/20)<br>staging-app-subnet-1b (10.1.80.0/20) | dev-app-subnet-1a (10.2.64.0/20) |
-| 프라이빗 서브넷 (데이터) | prod-data-subnet-1a (10.0.128.0/20)<br>prod-data-subnet-1b (10.0.144.0/20)<br>prod-data-subnet-1c (10.0.160.0/20) | staging-data-subnet-1a (10.1.128.0/20)<br>staging-data-subnet-1b (10.1.144.0/20) | dev-data-subnet-1a (10.2.128.0/20) |
-| NAT 게이트웨이 | prod-nat-1a, prod-nat-1b, prod-nat-1c | staging-nat-1a, staging-nat-1b | dev-nat-1a |
-| 인터넷 게이트웨이 | prod-igw | staging-igw | dev-igw |
-| Transit Gateway | prod-tgw (tgw-prod-01) | staging-tgw (tgw-stage-01) | 미연결 |
-| VPC 엔드포인트 | prod-s3-endpoint, prod-dynamodb-endpoint,<br>prod-ecr-endpoint, prod-logs-endpoint | staging-s3-endpoint, staging-dynamodb-endpoint,<br>staging-ecr-endpoint | dev-s3-endpoint |
-
-#### VPC 네트워크 흐름
 ```
-┌────────────────────┐            ┌────────────────────┐
-│   인터넷 게이트웨이   │◄──────────►│    퍼블릭 서브넷     │
-└──────────┬─────────┘            └─────────┬──────────┘
-           │                                │
-           │                                ▼
-           │                      ┌───────────────────┐
-           │                      │   NAT 게이트웨이    │
-           │                      └─────────┬─────────┘
-           │                                │
-           ▼                                ▼
-┌───────────────────┐            ┌────────────────────┐
-│ Transit Gateway   │◄──────────►│  프라이빗 서브넷(앱)  │
-└───────────────────┘            └─────────┬──────────┘
-                                           │
-                                           ▼
-                                 ┌────────────────────┐
-                                 │프라이빗 서브넷(데이터)│
-                                 └────────────────────┘
+사용자
+   │
+   ▼
+Nginx (80 포트)
+ ├── 정적 파일: / → React index.html
+ └── API 프록시: /api/* → Spring Boot (8080)
+                             └── 내부 호출 (향후): FastAPI (가상)
 ```
 
-### 보안 아키텍처
-![보안 아키텍처 다이어그램](링크_또는_이미지_경로)
+---
 
-### 서비스 아키텍처
-![서비스 아키텍처 다이어그램](링크_또는_이미지_경로)
+## 상세 배포 절차
 
-### 리소스 구성도
-| 리소스 | 프로덕션 | 스테이징 | 개발 |
-|--------|----------|----------|------|
-| **컴퓨팅** |  |  |  |
-| EKS 클러스터 | prod-eks-cluster (v1.28) | staging-eks-cluster (v1.28) | dev-eks-cluster (v1.28) |
-| EKS 노드 그룹 | prod-eks-workers (m5.xlarge, 8-16대) | staging-eks-workers (m5.large, 4-8대) | dev-eks-workers (t3.medium, 2대) |
-| EC2 (배스천 호스트) | prod-bastion-host (c5.xlarge) | staging-bastion-host (c5.large) | dev-bastion-host (t3.small) |
-| EC2 (관리 서버) | prod-admin-server (c5.xlarge, 3대) | staging-admin-server (c5.large, 1대) | dev-admin-server (t3.small, 1대) |
-| Lambda 함수 | prod-data-processor<br>prod-notifications<br>prod-auth-service<br>(그 외 17개) | staging-data-processor<br>staging-notifications<br>staging-auth-service<br>(그 외 12개) | dev-data-processor<br>dev-notifications<br>dev-auth-service<br>(그 외 12개) |
-| **데이터베이스** |  |  |  |
-| RDS 기본 클러스터 | prod-main-db (db.r5.2xlarge, 다중 AZ) | staging-main-db (db.r5.large, 다중 AZ) | dev-main-db (db.t3.medium, 단일 AZ) |
-| RDS 분석용 클러스터 | prod-analytics-db (db.r5.2xlarge) | - | - |
-| ElastiCache | prod-redis-cluster (cache.r5.large, 3노드) | staging-redis (cache.r5.large, 2노드) | dev-redis (cache.t3.medium, 1노드) |
-| DynamoDB 테이블 | prod-sessions<br>prod-config<br>prod-cache | staging-sessions<br>staging-config<br>staging-cache | dev-sessions<br>dev-config<br>dev-cache |
-| **스토리지** |  |  |  |
-| S3 버킷 | prod-static-assets<br>prod-user-uploads<br>prod-logs<br>prod-backups<br>prod-artifacts | staging-static-assets<br>staging-user-uploads<br>staging-logs | dev-static-assets<br>dev-user-uploads<br>dev-logs |
-| EBS 볼륨 | prod-app-vol (gp3, 500GB)<br>prod-data-vol (io2, 1TB) | staging-app-vol (gp3, 200GB)<br>staging-data-vol (gp3, 500GB) | dev-app-vol (gp2, 100GB) |
-| **네트워킹** |  |  |  |
-| ALB | prod-external-alb<br>prod-internal-alb | staging-alb | dev-alb |
-| CloudFront | prod-cf-main<br>prod-cf-assets | staging-cf | - |
-| Route53 | prod.example.com<br>api.prod.example.com | staging.example.com<br>api.staging.example.com | dev.example.local |
-| **보안** |  |  |  |
-| WAF | prod-waf (활성화) | staging-waf (활성화) | - |
-| Shield | prod-shield (표준) | staging-shield (표준) | - |
-| GuardDuty | prod-guard-duty (활성화) | staging-guard-duty (활성화) | - |
-| KMS 키 | prod-ebs-key<br>prod-rds-key<br>prod-s3-key | staging-ebs-key<br>staging-rds-key | dev-key |
-
-#### 리소스 확장 계획
-- **프로덕션**: 피크 시간 동안 EKS 노드 16대까지 자동 확장 (prod-eks-workers-scaling-policy)
-- **스테이징**: 필요 시 EKS 노드 8대까지 수동 확장 (staging-eks-scaling-request 티켓 필요)
-- **개발**: 고정 리소스 (필요 시 dev-resource-request 티켓으로 수동 증설)
-<br />
-
-## IaC 구성
-
-### 사용 기술 스택
-| 도구 | 버전 | 용도 |
-|------|------|------|
-| Terraform | 1.5.x | 클라우드 인프라 프로비저닝 |
-| AWS CDK | 2.x | AWS 특화 리소스 관리 |
-| Ansible | 2.15.x | 서버 구성 관리 |
-| Packer | 1.9.x | 이미지 생성 자동화 |
-| Helm | 3.12.x | Kubernetes 리소스 관리 |
-
-### 디렉토리 구조
-```
-/
-├── terraform/
-│   ├── modules/
-│   │   ├── networking/
-│   │   ├── compute/
-│   │   ├── database/
-│   │   └── security/
-│   ├── environments/
-│   │   ├── prod/
-│   │   ├── staging/
-│   │   └── dev/
-│   └── README.md
-├── ansible/
-│   ├── roles/
-│   ├── inventories/
-│   └── playbooks/
-├── packer/
-│   ├── base-images/
-│   └── application-images/
-├── helm/
-│   ├── charts/
-│   └── values/
-└── scripts/
-    ├── bootstrap/
-    └── utilities/
-```
-
-### 모듈 설명
-| 모듈 | 설명 | 의존성 |
-|------|------|--------|
-| networking | VPC, 서브넷, 게이트웨이 구성 | 없음 |
-| compute | EKS, EC2, Auto Scaling 구성 | networking |
-| database | RDS, DynamoDB 등 데이터 저장소 | networking, security |
-| security | IAM, 보안 그룹, KMS 등 보안 설정 | networking |
-<br />
-
-## 환경 설정
-
-### 개발 환경 요구사항
-- AWS CLI v2.x
-- Terraform v1.5.x 이상
-- kubectl v1.26.x 이상
-- Docker v24.x 이상
-- AWS IAM 권한: 최소 요구 권한 목록 [링크]
-
-### 로컬 개발 환경 설정
+### 1. VM 세팅 및 포트 열기
 ```bash
-# 필수 도구 설치 (macOS 예시)
-brew install terraform aws-cli kubectl helm
-
-# AWS 프로필 설정
-aws configure --profile project-name-dev
-
-# 레포지토리 클론
-git clone https://github.com/your-org/infrastructure-repo.git
-cd infrastructure-repo
-
-# 초기화
-make init ENV=dev
+# 포트: 80, 8080 오픈
+ssh lsh@<EXTERNAL_IP>
 ```
 
-### 환경별 변수 관리
-- `.tfvars` 파일을 환경별로 분리하여 관리
-- 민감한 정보는 AWS Secrets Manager 또는 HashiCorp Vault에 저장
-- CI/CD 파이프라인에서는 환경 변수를 통해 안전하게 주입
-<br />
+### 2. Nginx 설치 및 설정
+```bash
+sudo apt update && sudo apt install nginx -y
+sudo vi /etc/nginx/sites-available/default
+```
 
-## 배포 파이프라인
+### Nginx 설정 예시
+```nginx
+server {
+    listen 80;
+    server_name _;
 
-### CI/CD 파이프라인 구성
-![CI/CD 다이어그램](링크_또는_이미지_경로)
+    root /var/www/react;
+    index index.html;
 
-### 배포 단계
-1. **코드 푸시**: 개발자가 코드를 푸시하고 PR 생성
-2. **Terraform 유효성 검증**: `terraform validate`, `terraform plan`
-3. **보안 검사**: tfsec, checkov를 통한 코드 스캔
-4. **승인 단계**: 인프라 변경 사항에 대한 수동 승인
-5. **적용**: `terraform apply` 실행
-6. **검증**: 인프라 Health Check, 연결성 테스트
-7. **알림**: 배포 완료 또는 실패 알림
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
 
-### 롤백 전략
-- 자동 롤백: 배포 실패 시 이전 상태로 자동 롤백
-- 수동 롤백: `terraform state` 관리를 통한 수동 롤백 절차
-- 스냅샷 기반 복구: 중요 인프라의 정기적 스냅샷 생성
-<br />
+    location /api/ {
+        proxy_pass http://localhost:8080;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
 
-## 모니터링 및 알림
+        add_header Access-Control-Allow-Origin *;
+        add_header Access-Control-Allow-Methods "GET, POST, OPTIONS";
+        add_header Access-Control-Allow-Headers "*";
+    }
+}
+```
 
-### 모니터링 도구
-| 도구 | 용도 | 대시보드 URL |
-|------|------|--------------|
-| CloudWatch | AWS 리소스 모니터링 | [링크] |
-| Prometheus | Kubernetes 모니터링 | [링크] |
-| Grafana | 시각화 대시보드 | [링크] |
-| ElasticSearch | 로그 분석 | [링크] |
+```bash
+sudo nginx -t && sudo systemctl restart nginx
+```
 
-### 주요 알림 설정
-| 알림 유형 | 임계값 | 대응 담당자 | 대응 절차 |
-|-----------|--------|-------------|-----------|
-| CPU 사용량 | 80% 이상 | Platform 팀 | [링크] |
-| 메모리 사용량 | 90% 이상 | Platform 팀 | [링크] |
-| 디스크 공간 | 85% 이상 | Platform 팀 | [링크] |
-| 오류율 | 5% 이상 | 개발팀 | [링크] |
-| 보안 이벤트 | 심각도 HIGH | 보안팀 | [링크] |
+### 3. React 빌드 및 업로드
+```bash
+cd mock_frontend
+npm install && npm run build
+scp -r dist/* lsh@<EXTERNAL_IP>:/tmp/react
 
-### 로깅 전략
-- 중앙 집중식 로깅: ELK 스택 또는 CloudWatch Logs
-- 로그 보존 정책: 운영 로그 30일, 보안 로그 1년
-- 로그 익명화: PII 데이터 자동 마스킹
-<br />
+ssh lsh@<EXTERNAL_IP>
+sudo mkdir -p /var/www/react
+sudo cp -r /tmp/react/* /var/www/react/
+sudo chown -R www-data:www-data /var/www/react
+```
 
-## DR(재해 복구) 계획
+**vite.config.ts 설정**:
+```ts
+base: "./"
+```
 
-### RPO 및 RTO 목표
-| 환경 | RPO | RTO | 전략 |
-|------|-----|-----|------|
-| 프로덕션 | 1시간 | 4시간 | 멀티 리전 | 
-| 스테이징 | 24시간 | 24시간 | 스냅샷 복구 |
-| 개발 | N/A | N/A | 재구축 |
+### 4. Spring Boot 실행
+```bash
+scp mock_backend.jar lsh@<EXTERNAL_IP>:~/
+nohup java -jar mock_backend.jar > spring.log 2>&1 &
+```
 
-### 재해 복구 절차
-1. **상황 평가**: 장애 범위 및 영향 평가
-2. **DR 선언**: DR 계획 개시 결정
-3. **인프라 복구**: 보조 리전에 인프라 프로비저닝 (Terraform)
-4. **데이터 복구**: 최신 백업에서 데이터 복원
-5. **서비스 검증**: 기능 및 성능 테스트
-6. **트래픽 전환**: DNS 또는 로드 밸런서를 통한 트래픽 전환
-7. **알림**: 이해관계자에게 상황 공유
+### 5. (가상) FastAPI 구성 시나리오
+- 별도 5000 포트에서 구동
+- Spring Boot가 내부 HTTP 호출 (ex: `/predict`, `/summary`)
+- 클라이언트는 오직 Spring Boot를 통해서만 간접 접근
 
-### DR 테스트 일정
-- 분기별 테이블탑 연습
-- 반기별 전체 DR 시뮬레이션
-- 연간 비즈니스 연속성 계획 리뷰
-<br />
+---
 
-## 리소스 관리
-### 리소스 할당 정책
-| 환경 | CPU | 메모리 | 스토리지 | 네트워크 |
-|------|-----|--------|----------|----------|
-| 프로덕션 | Auto-scaling | Auto-scaling | GP3 | 전용 VPC |
-| 스테이징 | 제한적 Auto-scaling | 제한적 Auto-scaling | GP2 | 공유 VPC |
-| 개발 | 고정 할당 | 고정 할당 | GP2 | 공유 VPC |
+## 배포 검증 절차
 
-### 리소스 태깅 전략
-| 태그 키 | 용도 | 예시 |
-|---------|------|------|
-| Project | 프로젝트 식별 | project:servicename |
-| Environment | 환경 구분 | env:production |
-| Owner | 담당 팀/개인 | owner:platform-team |
-| Cost-Center | 비용 센터 | cost-center:12345 |
-| Terraform | Terraform 관리 여부 | terraform:true |
+| 항목 | 명령/방법 | 기대 결과 |
+|------|-----------|-----------|
+| React 화면 로딩 | 브라우저 접속 | 초기 페이지 출력 |
+| API 응답 확인 | curl, 브라우저 → /api/hello | 응답 정상 |
+| JS 콘솔 오류 확인 | F12 콘솔 | `.map` 오류 없음 |
+| 프록시 정상 작동 | Network 탭 → /api/* 요청 | 200 OK |
+| FastAPI 응답 테스트 (가상) | Spring → FastAPI 호출 | 내부 5000 포트 응답 수신 |
+| Nginx 상태 확인 | `systemctl status nginx` | active |
+| Spring 로그 확인 | `tail -f spring.log` | 오류 없음 |
 
-### 리소스 수명 주기 관리
-- 개발 환경: 비사용 시간에 자동 종료 (비용 절감)
-- 임시 환경: 최대 7일 후 자동 삭제
-- 테스트 데이터: 90일 후 자동 정리
-<br />
+---
 
-## 보안 규정 준수
-### 규정 준수 표준
-| 표준 | 범위 | 검증 주기 | 담당자 |
-|------|------|-----------|--------|
-| ISO 27001 | 전체 인프라 | 연간 | 보안팀 |
-| GDPR | 개인정보 처리 시스템 | 반기 | 법무팀, 보안팀 |
-| PCI DSS | 결제 관련 시스템 | 분기 | 결제팀, 보안팀 |
+## 운영 및 리소스 관리
 
-### 보안 스캔 및 감사
-- 인프라 코드 보안 스캔: 매 PR 시 tfsec, checkov 실행
-- 취약점 스캔: 주간 자동 스캔
-- 침투 테스트: 분기별 수행
-- 권한 감사: 월간 IAM 권한 검토
+| 항목 | 주기 | 명령 또는 절차 |
+|------|------|----------------|
+| Spring 프로세스 확인 | 매일 | `ps -ef | grep java` |
+| Nginx 재시작 | 설정 변경 시 | `sudo nginx -t && systemctl restart nginx` |
+| React 변경 시 재배포 | 수시 | `scp + chown` |
+| 로그 확인 | 장애 발생 시 | `tail -f spring.log` |
+| GCP VM 상태 점검 | 주간 | GCP 콘솔, `htop`, `df -h` |
+| MySQL 상태 확인 | 주간 | `systemctl status mysql`, DB 접속 테스트 |
 
-### 비밀 관리
-- HashiCorp Vault 또는 AWS Secrets Manager 사용
-- 자동 로테이션: 90일마다 자동 갱신
-- 긴급 자격 증명 로테이션 절차 [링크]
-<br />
+---
 
-## 비용 최적화
-### 비용 모니터링
-| 도구 | 용도 | 대시보드 |
-|------|------|----------|
-| AWS Cost Explorer | 월간 비용 추적 | [링크] |
-| CloudHealth | 리소스 최적화 제안 | [링크] |
-| 자체 비용 대시보드 | 팀별/서비스별 비용 할당 | [링크] |
+## 문제 사례 및 개선점
 
-### 비용 최적화 전략
-- 예약 인스턴스/Savings Plans 활용
-- Auto-scaling 기반 수요 대응
-- 개발/테스트 환경의 야간/주말 자동 종료
-- S3 Intelligent-Tiering 및 수명 주기 정책
-- EBS 볼륨 크기 최적화 및 gp3 활용
+| 문제 | 원인 | 해결책 |
+|------|------|--------|
+| React 화면 안 뜸 | vite base 설정 누락 | `base: "./"` 설정 |
+| API 404 | Nginx proxy_pass 슬래시 오류 | 슬래시 제거 (`...8080` ← `...8080/`) |
+| curl OK / 프론트 404 | 프록시 경로 오동작 | React 상대경로 확인 및 proxy 수정 |
+| `.map` 오류 | API 응답이 배열이 아님 | `Array.isArray()`로 보호 |
+| 리버스 프록시 루프 | try_files + root 설정 충돌 | 단순화 설정 적용 |
 
-### 비용 보고 및 할당
-- 주간 비용 리포트 자동 생성
-- 월간 비용 검토 회의
-- 팀/서비스별 비용 할당을 위한 태그 전략
-<br />
+---
 
-## 트러블 슈팅
-### 일반적인 문제 해결 가이드
-- [[네트워크 연결성 문제 해결](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크)
-- [[Terraform 상태 파일 충돌 해결](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크)
-- [[EKS 클러스터 액세스 문제](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크)
-- [[로드 밸런서 타임아웃 이슈](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크)
+## 결론 및 다음 단계
 
-### 주요 트러블 슈팅 사례
-1. [[프로덕션 환경 장애 사례 #1: DB 연결 실패](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크)
-2. [[배포 파이프라인 장애: Terraform 상태 파일 손상](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크)
-3. [[보안 인시던트 대응: 비인가 액세스 시도](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크)
+Big Bang 수작업 배포는 다음과 같은 한계를 가짐:
 
-### 긴급 연락처
-| 팀 | 담당자 | 연락처 | 비상 연락 채널 |
-|----|--------|--------|----------------|
-| 인프라 팀 | 이름 | 이메일/전화 | Slack #인프라-긴급 |
-| 보안 팀 | 이름 | 이메일/전화 | Slack #보안-인시던트 |
-| 클라우드 제공자 | AWS 기술지원 | 계정 번호 | AWS Support 포털 |
+- 설정 실수 및 반복 작업 → 배포 효율 저하  
+- 테스트 자동화 없음 → QA 신뢰도 부족  
+- 협업 불가 → 운영자 단독 관리  
+
+> **2단계에서는 CI 파이프라인 도입을 통해 테스트/배포 자동화, 재현성 확보, 오류 예방이 가능함.**
+
+➡️ [2단계 - CI 파이프라인 설계 문서로 이동](링크)
+
+---
+
+## 현행 배포 방식 분석
+
+### 1. 왜 이 설계가 필요한가?
+
+- 아직 초기 MVP 단계이며, **내부 부트캠프 팀원들만 사용하는 소규모 서비스**
+- 주로 메인 페이지, 공구 상세 페이지, 로그인 기능 등 단순한 기능 중심
+- 주 1~2회 배포로 충분하고 다운타임도 큰 문제가 되지 않음
+- 빠른 기능 테스트와 피드백 수렴이 핵심이며, 복잡한 자동화는 아직 불필요
+- **비용 절감 목적**으로 수작업 방식이 유리함
+
+### 2. 수작업 배포로 인한 한계
+
+| 항목 | 설명 |
+|------|------|
+| 오류 가능성 | 파일 누락, 경로 실수, 덮어쓰기 누락 |
+| 담당자 의존성 | 특정 클라우드 담당자에게 종속됨 |
+| 다운타임 | 서버 재시작 시 약 3~5분 중단 발생 |
+| 확장성 부족 | 사용자 증가 시 무중단 배포 어려움 |
+| 유지보수성 | 장기적으로 비효율적인 구조 |
+
+---
+
+## 배포 절차 설명서
+
+![배포 절차 이미지](attachment:e752d894-8a0f-486d-b3c4-44b9700f8de1:image.png)
+
+| 단계 | 작업 내용 | 담당자 | 사용 도구 | 예상 소요 시간 |
+| --- | --- | --- | --- | --- |
+| 1 | Spring Boot `.jar` 빌드 | 클라우드 담당자 | VSCode, Gradle | 2분 |
+| 2 | React 정적 파일 빌드 | 클라우드 담당자 | VSCode, Vite | 1분 |
+| 3 | FastAPI 실행 준비 | 클라우드 담당자 | pip, VSCode | 1분 |
+| 4 | `.jar`, `dist`, `AI 파일` 업로드 | 클라우드 담당자 | Termius (SFTP) | 3~5분 |
+| 5 | 기존 프로세스 종료 | 클라우드 담당자 | SSH (`kill -9 PID`) | 1분 |
+| 6 | 새로운 버전 실행 | 클라우드 담당자 | `java -jar`, `python main.py`, `serve dist` | 2분 |
+| 7 | 브라우저 통해 정상 확인 | 클라우드 담당자 | Chrome, Postman 등 | 2~3분 |
+| 8 | 로그 확인 | 클라우드 담당자 | `tail -f`, `journalctl` | 필요 시 |
+
+**총 소요 시간:** 약 10~15분  
+**서비스 중단 시간:** 약 3~5분 (서버 재시작 기준)
+
+---
+
+## 배포 체크리스트
+
+- [ ] Spring Boot `.jar` 빌드 완료
+- [ ] React `dist` 폴더 생성 완료
+- [ ] FastAPI 실행 준비 완료
+- [ ] GCP 서버에 SFTP 업로드 완료
+- [ ] 기존 프로세스 종료됨
+- [ ] 새 프로세스 실행 완료
+  - [ ] `java -jar`
+  - [ ] `serve -s dist` or `/var/www/html` 복사
+  - [ ] `python main.py`
+- [ ] 메인 페이지 및 로그인 동작 확인
+- [ ] AI 기능 응답 확인
+- [ ] 에러 로그 확인 완료
+
+---
+
+## 추가 비교 자료: 수작업 vs 자동화
+
+| 항목 | 수작업 배포 | 자동화 배포 (CI/CD) |
+|------|--------------|---------------------|
+| 배포 방식 | 수동 빌드 및 업로드 | 커밋/PR 이벤트로 자동 |
+| 배포 주체 | 특정 담당자 | 누구나 PR/Merge 가능 |
+| 빌드 과정 | 수동 빌드 | 자동 빌드 스크립트 |
+| 업로드 방식 | SCP/SFTP | GitHub Actions 또는 CD |
+| 오류 가능성 | 높음 | 낮음 |
+| 일관성 | 작업자 따라 상이 | 항상 동일 |
+| 협업 | 책임 불명확 | GitFlow 기준 역할 명확 |
+| 다운타임 | 중단 → 재시작 방식 | 롤링 배포 가능 |
+| 유지보수성 | 작업자 종속 | 확장성 우수 |
+
+
+
+---
+
+## 🔧 GCP VM 인스턴스 설정
+
+### 1. GCP 인스턴스 생성
+
+| 항목 | 값 |
+|------|----|
+| 머신 이미지 | Ubuntu 22.04 LTS |
+| 머신 유형 | e2-medium (vCPU 2개, RAM 4GB) |
+| 부트 디스크 | 20GB, 표준 지속 디스크 |
+| 방화벽 | HTTP(80), HTTPS(443) 허용 체크 |
+| 외부 IP | 고정 IP 설정 권장 |
+
+> 💡 인스턴스 생성 후 **정적 외부 IP**로 고정해두면 IP 변경 없이 도메인 매핑 가능
+
+---
+
+### 2. 방화벽 규칙 추가
+
+`VPC 네트워크 > 방화벽 규칙` 메뉴에서 아래 규칙을 추가:
+
+| 이름 | 포트 | 프로토콜 | 대상 |
+|------|------|-----------|------|
+| allow-http | 80 | TCP | 모든 인스턴스 |
+| allow-backend | 8080 | TCP | 백엔드 API용 |
+| allow-fastapi | 5000 | TCP | (FastAPI 예정 포트) |
+| allow-ssh | 22 | TCP | 관리용 SSH 접속 |
+
+```bash
+# CLI 예시
+gcloud compute firewall-rules create allow-http \
+    --allow tcp:80 --source-ranges=0.0.0.0/0 --target-tags=http-server
+```
+
+---
+
+### 3. SSH 키 설정 및 접속
+
+- GCP Console > 인스턴스 상세 > "SSH 키" 항목에 로컬 public key 등록
+- 또는 웹 SSH로 바로 접속 가능
+
+```bash
+# 로컬에서 접속 예시
+ssh lsh@<EXTERNAL_IP>
+```
+
+---
+
+### 4. 필수 패키지 설치
+
+```bash
+# 기본 유틸리티
+sudo apt update && sudo apt install -y \
+    nginx git curl unzip ufw \
+    python3 python3-pip \
+    openjdk-17-jdk
+
+# Node.js & npm 설치 (React용)
+curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+sudo apt install -y nodejs
+```
+
+---
+
+### 5. 고정 IP 및 도메인 연결 (선택)
+
+- `VPC > 외부 IP 주소`에서 **고정 IP로 예약**
+- `Route53`이나 `Cloud DNS`를 통해 `A 레코드` 설정하여 연결
+
+예:
+```
+hellomello.site       A   <고정 IP>
+api.hellomello.site   A   <고정 IP>
+```
