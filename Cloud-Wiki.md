@@ -205,7 +205,38 @@ Big Bang 수작업 배포는 다음과 같은 한계를 가짐:
 
 ## 배포 절차 설명서
 
-![배포 절차 이미지](attachment:e752d894-8a0f-486d-b3c4-44b9700f8de1:image.png)
+```
+[배포 시작]
+   ↓
+[1. 로컬 빌드]
+ ├─ React 정적 파일 빌드 (npm run build)
+ └─ Spring Boot JAR 빌드 (./gradlew build)
+
+   ↓
+[2. GCP 서버에 파일 업로드]
+ ├─ React dist → /var/www/react
+ └─ Spring .jar → 홈 디렉토리
+    (FastAPI: requirements.txt + main.py 업로드도 고려)
+
+   ↓
+[3. 서버 측 수동 작업]
+ ├─ 기존 프로세스 종료 (ps -ef | kill)
+ ├─ React 정적 파일 복사 (scp → nginx root)
+ ├─ Spring Boot 실행 (nohup java -jar ...)
+ └─ (FastAPI 실행: python main.py)
+
+   ↓
+[4. 서비스 확인]
+ ├─ 브라우저 접속 (IP 또는 도메인)
+ ├─ /api/* 프록시 정상 작동 확인
+ └─ JS 콘솔 에러 확인 (.map 오류 등)
+
+   ↓
+[5. 로그 확인 및 마무리]
+ ├─ tail -f spring.log
+ ├─ systemctl status nginx
+ └─ 필요 시 재시작 (sudo systemctl restart nginx)
+```
 
 | 단계 | 작업 내용 | 담당자 | 사용 도구 | 예상 소요 시간 |
 | --- | --- | --- | --- | --- |
