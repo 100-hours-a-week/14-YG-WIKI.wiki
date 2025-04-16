@@ -1,7 +1,21 @@
 # 1단계 - Big Bang 방식 수작업 배포 설계
+## 목차
 
-<details>
-<summary><strong>인프라 개요</strong></summary>
+- [인프라 개요](#인프라-개요)
+- [기술 스택 선정 이유](#기술-스택-선정-이유)
+- [아키텍처 다이어그램](#아키텍처-다이어그램)
+- [GCP VM 인스턴스 설정](#gcp-vm-인스턴스-설정)
+- [상세 배포 절차](#상세-배포-절차)
+- [배포 검증 절차](#배포-검증-절차)
+- [운영 및 리소스 관리](#운영-및-리소스-관리)
+- [트러블슈팅 사례 및 개선점](#트러블슈팅-사례-및-개선점)
+- [결론 및 다음 단계](#결론-및-다음-단계)
+- [현행 배포 방식 분석](#현행-배포-방식-분석)
+- [배포 절차 설명서](#배포-절차-설명서)
+- [배포 체크리스트](#배포-체크리스트)
+- [추가 비교 자료: 수작업 vs 자동화](#추가-비교-자료-수작업-vs-자동화)
+
+## 인프라 개요
 
 ### 레포지토리 링크(Mock)
 
@@ -20,10 +34,7 @@
 | 구성 요소 | React (Vite), Spring Boot, Nginx, MySQL |
 | FastAPI | Spring 내부 호출 방식으로 계획됨 |
 
-</details>
-
-<details>
-<summary><strong>기술 스택 선정 이유</strong></summary>
+## 기술 스택 선정 이유
 
 ### 1. Cloud Provider: **GCP (asia-northeast3)**
 
@@ -69,12 +80,12 @@
 | **MySQL** | - 전통적인 RDBMS로, Spring Boot와의 연동(JPA, JDBC)이 매우 원활<br>- `Entity 관계`, `조회 쿼리`, `정렬`, `검색 필터링` 등 **관계형 모델링이 필요한 서비스 구조에 적합**<br>- GCP Cloud SQL로의 확장성 보장<br>- PostgreSQL에 비해 메모리 사용량이 적고, 실습 환경에서 빠르게 구동 가능<br>- 학습 곡선이 낮고, 팀원 대부분이 **기초적인 SQL 및 MySQL 운영 경험 보유** |
 
 
-</details>
-
-<details>
-<summary><strong>아키텍처 다이어그램</strong></summary>
-
-![1단계 아키텍처 다이어그램](https://github.com/user-attachments/assets/76dd5f49-aa17-4c22-86cc-aa781feb0fbf)
+## 아키텍처 다이어그램
+<img 
+  src="https://github.com/user-attachments/assets/76dd5f49-aa17-4c22-86cc-aa781feb0fbf" 
+  alt="1단계 아키텍처 다이어그램" 
+  width="712px" 
+/>
 
 ```
 사용자
@@ -86,10 +97,7 @@ Nginx (80 포트)
                              └── 내부 호출 (향후): FastAPI (가상)
 ```
 
-</details>
-
-<details>
-<summary><strong>GCP VM 인스턴스 설정</strong></summary>
+## GCP VM 인스턴스 설정
 
 ### 1. 인스턴스 생성 (Ubuntu 22.04, e2-medium, 고정 IP)
 | 항목 | 값 |
@@ -166,10 +174,10 @@ hellomello.site       A   <고정 IP>
 api.hellomello.site   A   <고정 IP>
 ```
 
-</details>
+## 상세 배포 절차
 
-<details>
-<summary><strong>상세 배포 절차</strong></summary>
+### 배포 절차에 따른 플로우차트
+![yg--1차-플로우차트_gcp](https://github.com/user-attachments/assets/649c4905-10d7-4b9c-8c38-a3156cb1aeb2)
 
 ### 1. VM 세팅 및 포트 열기
 ```bash
@@ -244,10 +252,7 @@ nohup java -jar mock_backend.jar > spring.log 2>&1 &
 - 클라이언트는 오직 Spring Boot를 통해서만 간접 접근
 
 
-</details>
-
-<details>
-<summary><strong>배포 검증 절차</strong></summary>
+## 배포 검증 절차
 
 | 항목 | 명령/방법 | 기대 결과 |
 |------|-----------|-----------|
@@ -257,10 +262,7 @@ nohup java -jar mock_backend.jar > spring.log 2>&1 &
 | 프록시 확인 | Network 탭 | 200 OK |
 | 로그 확인 | `tail -f` | 에러 없음 |
 
-</details>
-
-<details>
-<summary><strong>운영 및 리소스 관리</strong></summary>
+## 운영 및 리소스 관리
 
 | 항목 | 주기 | 명령 / 도구 | 비고 |
 |------|------|-------------|------|
@@ -272,10 +274,7 @@ nohup java -jar mock_backend.jar > spring.log 2>&1 &
 | DB 상태 점검 | 주간 | `systemctl status mysql` | 접속 테스트 포함 |
 | 배포 버전 관리 | 빌드 시 | `.jar`, `dist`에 날짜/git hash 포함 | `CHANGELOG.md`에 수동 기록 |
 
-</details>
-
-<details>
-<summary><strong>트러블슈팅 사례 및 개선점</strong></summary>
+## 트러블슈팅 사례 및 개선점 
 
 | 문제 | 원인 | 해결 | 향후 방안 |
 |------|------|------|------------|
@@ -287,10 +286,7 @@ nohup java -jar mock_backend.jar > spring.log 2>&1 &
 | 포트 충돌 | Spring 중복 실행 | 기존 프로세스 종료 | 실행 전 포트 점유 확인 |
 | npm 실행 오류 | start 스크립트/의존성 누락 | `npm install`, start 지정 | `build` 전 의존성 체크 |
 
-</details>
-
-<details>
-<summary><strong>결론 및 다음 단계</strong></summary>
+## 결론 및 다음 단계
 
 - 수작업은 초기에는 빠르지만, 장기적으로는 협업/유지보수 측면에서 비효율
 - CI 파이프라인을 도입하여 자동화/표준화를 시작할 필요 있음
@@ -300,10 +296,7 @@ nohup java -jar mock_backend.jar > spring.log 2>&1 &
 - Nginx 설정 자동 검사 (`nginx -t`)
 - 기본 경로/API 응답 자동 확인
 
-</details>
-
-<details>
-<summary><strong>현행 배포 방식 분석</strong></summary>
+## 현행 배포 방식 분석
 
 | 이유 | 설명 |
 |------|------|
@@ -314,10 +307,7 @@ nohup java -jar mock_backend.jar > spring.log 2>&1 &
 **한계**
 - 실수 발생 가능성, 특정 담당자 의존도 증가, 다운타임 존재
 
-</details>
-
-<details>
-<summary><strong>배포 절차 설명서</strong></summary>
+## 배포 절차 설명서
 
 ```
 [1] 로컬 빌드 → [2] 서버 업로드 → [3] 수동 실행 → [4] 로그 확인 및 검증
@@ -330,10 +320,7 @@ nohup java -jar mock_backend.jar > spring.log 2>&1 &
 | 서버 배포 | `scp`, `nohup` | SSH, Termius | 3~5분 |
 | 로그 확인 | `tail -f`, Chrome | - | 2분 |
 
-</details>
-
-<details>
-<summary><strong>배포 체크리스트</strong></summary>
+## 배포 체크리스트
 
 - [ ] React dist 생성
 - [ ] Spring `.jar` 생성
@@ -344,10 +331,7 @@ nohup java -jar mock_backend.jar > spring.log 2>&1 &
 - [ ] 로그 확인
 - [ ] JS 콘솔 오류 없음
 
-</details>
-
-<details>
-<summary><strong>추가 비교 자료: 수작업 vs 자동화</strong></summary>
+## 추가 비교 자료: 수작업 vs 자동화
 
 | 항목 | 수작업 | 자동화 |
 |------|--------|--------|
@@ -357,4 +341,3 @@ nohup java -jar mock_backend.jar > spring.log 2>&1 &
 | 확장성 | 없음 | 있음 |
 | 다운타임 | 있음 | 최소화 가능 |
 
-</details>
