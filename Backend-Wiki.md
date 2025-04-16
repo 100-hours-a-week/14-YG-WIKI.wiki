@@ -133,16 +133,13 @@ PR 제목은 커밋 메시지 형식을 따릅니다. PR은 하나의 목적만�
 
 ## ERD (2025.04.16 기준)
 
-- [ERD Cloud 링크](https://www.erdcloud.com/d/cwqJiiY37e2XnzZZJ)
+[ERD Cloud 링크](https://www.erdcloud.com/d/cwqJiiY37e2XnzZZJ)
 ![ERD 이미지](https://github.com/user-attachments/assets/85717bb8-d3d5-4edd-b6f8-10a83bc0ad16)
 
 ---
 
 ## API
-
-1. [BE API 명세서](https://docs.google.com/spreadsheets/d/1F32ADK1x6Ey-Ht-vKNqrSAuR5tmRZYKyhWTxhGtHeUE/edit?gid=446851643#gid=446851643)
-2. [API 응답 규격](응답 규격 링크)
-3. [에러 메시지 목록](에러 목록 링크)
+[BE API 명세서](https://docs.google.com/spreadsheets/d/1F32ADK1x6Ey-Ht-vKNqrSAuR5tmRZYKyhWTxhGtHeUE/edit?gid=446851643#gid=446851643)
 
 ---
 
