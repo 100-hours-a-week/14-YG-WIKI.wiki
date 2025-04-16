@@ -79,8 +79,9 @@
 
 ## 워크플로우 구성 명세
 
+### fe repo
 ```yaml
-name: CI Pipeline
+name: CI - Frontend
 
 on:
   push:
@@ -89,14 +90,14 @@ on:
     branches: [ "main", "dev" ]
 
 jobs:
-  build-and-test:
+  frontend-ci:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
+      - name: Checkout
         uses: actions/checkout@v3
 
-      - name: Set up Node.js
+      - name: Setup Node
         uses: actions/setup-node@v3
         with:
           node-version: "18"
@@ -104,18 +105,97 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Lint check
+      - name: Lint
         run: npm run lint
 
-      - name: Run tests
+      - name: Test
         run: npm run test -- --coverage
 
-      - name: Upload test coverage report
+      - name: Build
+        run: npm run build
+
+      - name: Upload artifact
         uses: actions/upload-artifact@v3
         with:
-          name: coverage-report
-          path: coverage/
+          name: frontend-dist
+          path: dist/
 ```
+
+### be repo
+```yaml
+name: CI - Backend
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main", "dev" ]
+
+jobs:
+  backend-ci:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Set up JDK
+        uses: actions/setup-java@v3
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Grant permission to Gradle
+        run: chmod +x gradlew
+
+      - name: Build with Gradle
+        run: ./gradlew build
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v3
+        with:
+          name: backend-jar
+          path: build/libs/*.jar
+```
+
+### ai repo
+```yaml
+name: CI - AI Package
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main", "dev" ]
+
+jobs:
+  ai-ci:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.10"
+
+      - name: Install build tools
+        run: |
+          python -m pip install --upgrade pip
+          pip install build
+
+      - name: Build wheel
+        run: python -m build
+
+      - name: Upload .whl
+        uses: actions/upload-artifact@v3
+        with:
+          name: fastapi-whl
+          path: dist/*.whl
+```
+
 
 ---
 
