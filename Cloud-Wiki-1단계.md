@@ -283,7 +283,60 @@ nohup java -jar mock_backend.jar > spring.log 2>&1 &
 | Spring 로그 확인 | `tail -f spring.log` | 오류 없음 |
 
 ---
+## 🧩 서비스 구성 요소 명세
 
+### 🔹 주요 구성 요소
+
+| 구성 요소         | 설명                                          | 포트     | 디렉토리 위치                   |
+|------------------|-----------------------------------------------|----------|----------------------------------|
+| **Nginx**        | 정적 파일 서빙 및 API 리버스 프록시 처리       | 80       | `/etc/nginx/`, `/var/www/react/` |
+| **React (Vite)** | 사용자 프론트엔드 정적 페이지                  | -        | `/var/www/react/`                |
+| **Spring Boot**  | 백엔드 애플리케이션, 클라이언트의 API 요청 처리 | 8080     | `~/mock_backend.jar`             |
+| **FastAPI** *(가상)* | 향후 Spring에서 내부 호출로 연동될 AI API 서버 | 5000     | `/home/user/ai-api/`             |
+| **MySQL**        | 관계형 데이터베이스                           | 3306     | `/var/lib/mysql/`                |
+
+---
+
+### 🔹 배포 전후 흐름도 (단일 VM 기준)
+
+```plaintext
+[사용자 브라우저]
+       │
+       ▼
+[Nginx:80]
+ ├── "/"        → React 정적 파일 (index.html)
+ └── "/api/*"   → Spring Boot:8080
+                   └── 내부 HTTP 요청 → FastAPI:5000 (가상)
+```
+---
+### 📦 리소스 상세 구성표
+
+| 범주         | 자원 항목            | 사양 / 설정                                 | 목적 및 비고                                |
+|--------------|----------------------|----------------------------------------------|---------------------------------------------|
+| **VM**       | GCP e2-medium        | vCPU 2, RAM 4GB, Ubuntu 22.04 LTS            | GCP에서 제공하는 기본 가성비 테스트 인스턴스 |
+| **디스크**   | 부트 디스크 (표준)   | 20GB, 표준 지속 디스크                      | OS 및 애플리케이션 배포 공간                |
+| **네트워크** | VPC 네트워크         | 기본 VPC + 방화벽 규칙 (80, 8080, 5000, 22) | 서비스 접근 및 SSH 접속을 위한 포트 개방    |
+| **DB**       | MySQL                | 로컬 설치형, 기본 포트(3306)                | Spring 연동 테스트용 데이터베이스           |
+| **도메인**   | 고정 외부 IP (옵션)  | hellomello.site / api.hellomello.site        | 도메인 연결 시 A 레코드 설정                |
+| **보안**     | SSH 공개키 인증 방식 | 사용자 로컬 공개키 등록                     | 팀원별 접근 제어                             |
+
+---
+
+### ⚙️ 배포 및 운영 도구 요약
+
+| 목적               | 도구 / 명령어                                      | 비고                                |
+|--------------------|----------------------------------------------------|-------------------------------------|
+| 서버 패키지 설치   | `apt update && apt install ...`                   | nginx, nodejs, python, openjdk 등 설치 |
+| 프론트 빌드        | `npm run build`                                    | React 정적 파일 생성                |
+| 프론트 업로드      | `scp -r dist/* 사용자@IP:/tmp/react`              | GCP 인스턴스로 빌드 파일 전송      |
+| 프론트 배포 경로   | `sudo cp -r /tmp/react/* /var/www/react/`         | nginx 정적 파일 경로로 복사        |
+| 백엔드 업로드      | `scp mock_backend.jar 사용자@IP:~/`               | jar 파일 전송                       |
+| 백엔드 실행        | `nohup java -jar mock_backend.jar &`              | Spring Boot 백그라운드 실행        |
+| 백엔드 중지        | `ps -ef | grep java`, `kill -9 [PID]`             | 실행 중인 프로세스 종료            |
+| Nginx 설정 및 적용 | `/etc/nginx/sites-available/default`, `nginx -t`  | 리버스 프록시 설정 및 재시작        |
+| 로그 확인          | `tail -f spring.log`, `journalctl -xe`            | 실시간 로그 확인                    |
+| 프로세스 확인      | `netstat -tulnp`, `ps -ef`                         | 포트 충돌 또는 다중 실행 점검       |
+---
 ## 운영 및 리소스 관리
 
 | 항목 | 주기 | 명령 또는 절차 |
