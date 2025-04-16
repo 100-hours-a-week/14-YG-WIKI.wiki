@@ -295,6 +295,10 @@ nohup java -jar mock_backend.jar > spring.log 2>&1 &
 | GCP VM 상태 점검 | 주간 | GCP 콘솔, `htop`, `df -h` |
 | MySQL 상태 확인 | 주간 | `systemctl status mysql`, DB 접속 테스트 |
 
+### 배포 버전 관리
+- `.jar` 또는 `dist` 파일에 **날짜 또는 git hash** 포함
+  - 예: `mock_backend-20240416-abc123.jar`
+- 빌드 기록은 수동으로 `CHANGELOG.md` 또는 Wiki에 기록
 ---
 
 ## 트러블슈팅 사례 및 개선점
@@ -406,6 +410,22 @@ Big Bang 방식의 수작업 배포는 다음과 같은 문제점을 가지고 �
 **총 소요 시간:** 약 10~15분  
 **서비스 중단 시간:** 약 3~5분 (서버 재시작 기준)
 
+### 역할 분담
+| 역할 | 담당자 | 책임 |
+|------|--------|------|
+| 프론트 빌드 | Jina | React 빌드 및 업로드 준비 |
+| 백엔드 빌드 | Kane, Sally | Spring Boot 빌드 및 `.jar` 전달 |
+| 배포 및 실행 | sally | VM 접속, 파일 배포, Nginx 설정 |
+| 최종 검증 | mello | 브라우저, Postman 테스트 수행 |
+
+### 배포 시점
+- 기본적으로 **주 2회 수동 배포**를 원칙으로 함
+- 긴급 수정 사항이 있을 경우, QA 승인 후 수시 배포 가능
+
+### 비상 대응 절차
+- `.jar.bak`, `dist.bak` 등의 백업 파일 유지
+- 오류 발생 시 즉시 기존 프로세스 재기동
+- `systemctl restart nginx`, `kill -9`, `nohup` 등으로 수동 복구
 ---
 
 ## 배포 체크리스트
