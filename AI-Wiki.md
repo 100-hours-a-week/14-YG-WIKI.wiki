@@ -23,17 +23,21 @@ week 1. 아이디어 선정, 계획
 week 2. 화면 설계서, 기능 정의서
 </summary>
 
-- 안녕
+[피그마](https://www.figma.com/design/bnI0anEcRVfGLPITxu7XQT/-%EC%B0%90--14%EC%A1%B0-%EB%AD%89%EC%B9%98%EB%A9%B4-%EC%82%B0%EB%8B%A4?node-id=7223-21707&p=f&t=IqMzvP4dBZrnhvqk-0)
 
 </details>
 
 # Sprint 2
 
-
-## week 1 
+<details>
+<summary>
+week 1. 기술 검토, API 설계, 모델 최적화, 아키텍처 설계
+</summary>
 
 <details>
-<summary>페이지 정보 추출시 유의 사항</summary>
+<summary>
+페이지 정보 추출시 유의 사항
+</summary>
 
 | 고려 요소             | 설명                               | 영향도  | 예시 / 주의사항                                             |
 | ----------------- | -------------------------------- | ---- | ----------------------------------------------------- |
@@ -92,7 +96,9 @@ flowchart LR
 ```
 
 <details>
-<summary>테스트 해본 페이지</summary>
+<summary>
+테스트 해본 페이지
+</summary>
 
 <p>마이프로틴 - 그냥 gpt에 url 전달하면 요약 가능</p>
 
@@ -139,9 +145,19 @@ flowchart LR
 ### 3. 아키텍쳐 설계
 <img width="688" alt="image" src="https://github.com/user-attachments/assets/b637e2b0-c742-4a27-96bf-80bef03515ea" />
 
-
 <!-- notionvc: 2dc370ee-9395-4bf6-a1a6-e5227431b319 -->
-## week 2
-### 구현?
+</details>
+
+<details>
+<summary>week 2. 설계 과제 4, 5, 6, 7</summary>
+
+### 1. 과제 4
+
+### 2. 과제 5
+
+### 3. 과제 6
+
+### 4. 과제 7
+</details>
 
 # Sprint 3
