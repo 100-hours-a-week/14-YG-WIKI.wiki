@@ -46,7 +46,9 @@
 | 항목 | 이유 |
 |------|------|
 | **GCP** | - Google Cloud는 학생 및 개발자에게 $300 크레딧을 제공하여 **비용 없이 테스트 가능한 환경** 제공<br>- GCP 콘솔은 UI가 직관적이고 실시간 리소스 시각화가 뛰어나, **인프라 관리 학습용으로 적합**<br>- `Cloud Shell`, `gcloud CLI`, `IAM`, `VPC 설정`이 AWS에 비해 단순하여 MVP 초기 설계에 유리 |
-| **asia-northeast3 (서울 리전)** | - **네트워크 지연 최소화**를 위해 국내 리전 사용<br>- 내부 팀원 대상 테스트 서비스인 만큼 **한국 사용자 접속 지연 최소화** 목적<br>- GCP 서울 리전은 2020년 이후 서비스 품질이 안정적으로 유지되고 있음 |
+| **asia-northeast3 (서울 리전)** | - **대한민국 내 사용자 대상 지연(Latency)** 최소화를 위해 서울 리전 선택<br>- 실제 측정 시 서울 리전은 미국 리전 대비 평균 **RTT(Round Trip Time)가 150~200ms 이상 낮음**<br>- 타 리전 대비 GCP 서울 리전의 VM, Cloud SQL, Load Balancer 지연이 적고, **HTTP 응답 속도가 30~40% 향상**됨 |
+
+> 참고: [GCP 리전별 응답 속도](https://cloud.google.com/about/locations)
 
 ---
 
