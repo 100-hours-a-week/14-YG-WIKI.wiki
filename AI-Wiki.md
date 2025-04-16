@@ -1,23 +1,35 @@
 # Sprint 1
-## week 1. 아이디어 선정, 계획 <br>
 
 <details>
-<summary>AI 기능 설계</summary>
+<summary>
+week 1. 아이디어 선정, 계획
+</summary>
 
-## 기능 #1 - url 상품정보 요약 기능(MVP)
+## AI 기능 설계
+### 기능 #1 - url 상품정보 요약 기능(MVP)
 - 사용자가 공고 작성 페이지에서 상품정보가 있는 url을 전달하면, 해당 페이지의 상품정보를 요약 제공하여 공고글 작성에 활용할 수 있도록 하기 위한 기능 
 - url만 넘겨준다고 llm이 상품정보를 가져올 수 없다(마이프로틴 등 몇몇 정적페이지는 가능)
 - 웹 페이지 동작방식과 접근 제한을 고려했을 때 단일 방식의 접근으로는 불가능한 페이지가 많을 것
-> ### 목표 : **어떤 상품페이지의 url을 받더라도 유동적으로 동작하여 상품정보를 파싱해 주는 LLM Agent 모델 개발**
+> #### 목표 : **어떤 상품페이지의 url을 받더라도 유동적으로 동작하여 상품정보를 파싱해 주는 LLM Agent 모델 개발**
 
-## 기능 #2 - 자연어로 서비스 조작 기능
+### 기능 #2 - 자연어로 서비스 조작 기능
 - 사용자가 프롬프트 작성을 통해 서비스 조작을 가능하게 한다.
 - ex) "햇반 공동구매 공고들 중에 수량 가장 많이 남은 공고로 이동해줘~" -> 해당 공구 페이지로 검색 및 이동
 </details>
 
-## week 2. 화면 설계서, 기능 정의서
+
+<details>
+<summary>
+week 2. 화면 설계서, 기능 정의서
+</summary>
+
+- 안녕
+
+</details>
 
 # Sprint 2
+
+
 ## week 1 
 
 <details>
@@ -39,10 +51,10 @@
 
 </details>
 
-## 1. 기술 검토
+### 1. 기술 검토
 → Playwright나 Selenium을 통해 html을 긁어와 태그를 모두 제거하고 RAG 파이프라인 구축
 
-### Test model 구축
+#### Test model 구축
 1. LangGraph Agent 모델 구축 
 2. `Playwritght`를 활용한 도구와 `selenium`을 활용한 html 수집 도구 생성
 3. 첫번째로 `Playwright`를 사용해 페이지 전체 html 수집 시도. 실패시 `selenium`을 활용해 전체 html 수집(fallback)
@@ -78,12 +90,57 @@ flowchart LR
     generate_summary -- "regenerate" --> vector_search
     generate_summary -- "end" --> __end__
 ```
+
+<details>
+<summary>테스트 해본 페이지</summary>
+
+<p>마이프로틴 - 그냥 gpt에 url 전달하면 요약 가능</p>
+
+✅ 검색엔진에 잘 노출됨 | 구글이나 Bing 같은 검색엔진에 페이지 내용이 잘 노출되어 있어서, 웹검색 기반 도구 (예: LangChain + Tavily)로 내용을 검색하고 요약할 수 있었음
+-- | --
+✅ HTML 구조가 깔끔함 | 상품 설명이 정적인 HTML 안에 잘 정리돼 있음. BeautifulSoup이나 Web Scraper, 또는 Web Search Tool에서도 추출 용이
+✅ 크롤링 제한 없음 | robots.txt, CORS, Cloudflare 등으로 과도한 차단이 걸려 있지 않음. 즉, 접근 허용되어 있음
+✅ 페이지 URL이 검색 가능한 구조 | 링크가 검색엔진에 인덱싱되어 있어서 "URL + 요약"으로 검색하면 페이지 요약 결과가 나옴
+
+
+공구마켓 - 웹검색 도구(tavily, playwright), 크롤링(bs4, selenium) 다 실패
+
+|이유|설명|
+|---|---|
+|❌ **JavaScript 렌더링 기반 페이지**|콘텐츠가 서버에서 HTML로 오는 게 아니라, JS가 페이지에서 "동적으로" 렌더링함 → 일반 검색/크롤링 도구로 접근 불가|
+|❌ **검색엔진에 인덱싱이 잘 안됨**|모바일 전용 도메인(`m.`)이라서 검색엔진에서 잘 안 보임. LangChain 검색 도구들도 노출된 정보 없음|
+|❌ **크롤링 제한 정책이 있을 가능성**|headers, IP-based 차단, 혹은 robot.txt를 통해 봇 접근을 막았을 수 있음|
+|❌ **상품 데이터가 iframe 또는 외부 JS에 있음**|페이지 소스에는 실제 상품 정보가 없고, script나 API 콜을 통해 나중에 불러옴|
+
+쿠팡
+
+|이유|설명|
+|---|---|
+|**❌ JavaScript 렌더링 기반 페이지**|상품 정보는 초기 HTML에 포함되지 않고, JavaScript 실행 후에 동적으로 로딩됨. `requests`, `BeautifulSoup` 등 정적 크롤링 도구로는 접근 불가|
+|**❌ 검색엔진에 인덱싱이 잘 안됨**|쿠팡은 검색엔진 최적화(SEO)를 제한하여, 검색 기반 도구 (예: Tavily, Perplexity 등)로 해당 상품 상세페이지 내용 접근이 어려움|
+|**❌ 크롤링 제한 정책이 존재**|쿠팡은 `robots.txt` 및 User-Agent 기반 접근 제한 설정이 있으며, 서버단에서 자동화 요청을 차단할 수 있음|
+|**❌ 상품 데이터가 iframe 또는 외부 JS에 있음**|페이지 내에서 스크립트나 API 호출을 통해 데이터를 불러오며, 소스보기에 직접적인 상품 정보가 존재하지 않음|
+
+네이버 스마트 스토어 - gpt에 물어보면 엉뚱한 상품요약 가져옴
+
+| 이유                              | 설명                                                                                              |
+| ------------------------------- | ----------------------------------------------------------------------------------------------- |
+| ❌ **JavaScript 렌더링 기반 페이지**     | CJ 제일제당 스마트스토어는 콘텐츠를 HTML에 미리 담지 않고, JavaScript로 렌더링함 → 일반 크롤러, LLM WebSearch 도구로는 실제 데이터 접근 불가 |
+| ❌ **검색엔진 인덱싱 어려움**              | 네이버 스마트스토어 상품 페이지는 구글 등 외부 검색엔진에 **인덱싱이 제한적**이라 Tavily나 Perplexity 같은 검색 기반 도구들이 내용을 찾지 못함      |
+| ❌ **URL 파라미터에 광고 트래킹 정보 포함**    | `n_query`, `n_ad`, `NaPm` 등 **길고 복잡한 URL**은 LLM 기반 검색 도구가 본문 이해를 혼동하거나 우선순위를 낮게 판단할 수 있음        |
+| ❌ **동일 제품이라도 구성 다양**            | "햇반 백미 300g 30개"가 실제로는 "햇반 210g × 24개" 등과 혼재돼 검색 결과가 일치하지 않음 → LLM이 오답 추론 가능성 증가                |
+| ❌ **LangChain WebSearch 도구 한계** | LangChain의 `WebSearchTool`은 URL 자체보다 **검색 키워드 중심**으로 결과를 정리함 → URL 본문에 대한 직접 추출 기능은 없음          |
+
+</details>
+
+
 ### 2. API 명세 설계
 [API 명세 구글독스](https://docs.google.com/spreadsheets/d/1F32ADK1x6Ey-Ht-vKNqrSAuR5tmRZYKyhWTxhGtHeUE/edit?gid=913776142#gid=913776142)
 ### 3. 아키텍쳐 설계
 <img width="688" alt="image" src="https://github.com/user-attachments/assets/b637e2b0-c742-4a27-96bf-80bef03515ea" />
 
 
+<!-- notionvc: 2dc370ee-9395-4bf6-a1a6-e5227431b319 -->
 ## week 2
 ### 구현?
 
