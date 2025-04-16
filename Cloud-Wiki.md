@@ -1,0 +1,384 @@
+# 1단계 - Big Bang 방식 수작업 배포 설계
+
+<details>
+<summary><strong>인프라 개요</strong></summary>
+
+### 📦 레포지토리 링크(Mock)
+
+| 레포지토리 | 설명 |
+|------------|------|
+| [mock_frontend](https://github.com/lunghyun/mock_frontend) | Vite 기반 React 프론트엔드 |
+| [mock_backend](https://github.com/lunghyun/mock_backend) | Spring Boot 기반 백엔드 API 서버 |
+
+### ☁️ 인프라 구성 정보
+
+| 항목 | 설명 |
+|------|------|
+| Cloud Provider | GCP (asia-northeast3) |
+| 인스턴스 | Ubuntu 22.04, e2-medium |
+| 배포 방식 | 수작업(Big Bang) |
+| 구성 요소 | React (Vite), Spring Boot, Nginx, MySQL |
+| FastAPI | Spring 내부 호출 방식으로 계획됨 |
+
+</details>
+
+---
+
+<details>
+<summary><strong>기술 스택 선정 이유</strong></summary>
+
+### 1. Cloud Provider: **GCP (asia-northeast3)**
+
+| 항목 | 이유 |
+|------|------|
+| **GCP** | - Google Cloud는 학생 및 개발자에게 $300 크레딧을 제공하여 **비용 없이 테스트 가능한 환경** 제공<br>- GCP 콘솔은 UI가 직관적이고 실시간 리소스 시각화가 뛰어나, **인프라 관리 학습용으로 적합**<br>- `Cloud Shell`, `gcloud CLI`, `IAM`, `VPC 설정`이 AWS에 비해 단순하여 MVP 초기 설계에 유리 |
+| **asia-northeast3 (서울 리전)** | - **대한민국 내 사용자 대상 지연(Latency)** 최소화를 위해 서울 리전 선택<br>- 실제 측정 시 서울 리전은 미국 리전 대비 평균 **RTT(Round Trip Time)가 150~200ms 이상 낮음**<br>- 타 리전 대비 GCP 서울 리전의 VM, Cloud SQL, Load Balancer 지연이 적고, **HTTP 응답 속도가 30~40% 향상**됨 |
+
+> 참고: [GCP 리전별 응답 속도](https://cloud.google.com/about/locations)
+
+---
+
+### 2. 인스턴스 타입: **Ubuntu 22.04, e2-medium**
+
+| 항목 | 이유 |
+|------|------|
+| **Ubuntu 22.04 LTS** | - LTS(Long Term Support) 버전으로 **보안 패치 및 안정성 보장**<br>- `apt` 패키지 매니저를 통한 패키지 설치가 간편하고, 공식 문서나 커뮤니티가 풍부하여 장애 대응이 쉬움<br>- 다양한 실무 환경에서 표준적으로 사용되며, Nginx/Java/Python/MySQL 등 주요 오픈소스와 호환성 우수 |
+| **e2-medium (vCPU 2, RAM 4GB)** | - **MVP용 서비스**로 가성비 중심의 리소스 구성 선택<br>- Java(Spring Boot) + React + MySQL 운영에 **무리가 없는 최소 스펙**<br>- 프리티어 초과 후에도 상대적으로 요금이 저렴하며, 테스트 환경으로는 최적 |
+
+---
+
+### 3. 배포 방식: **수작업(Big Bang)**
+
+
+| 항목 | 이유 |
+|------|------|
+| **Big Bang 방식** | - 초기 단계에서는 **MVP 검증 및 기능 테스트**가 우선이며, **빠른 배포와 피드백 수렴**이 중요함<br>- 현재 인프라는 단일 VM 기반으로 단순한 구조이며, 배포 담당자가 고정되어 있어 **수작업으로도 안정적인 관리 가능**<br>- CI/CD 도입을 위한 도구 학습과 설정에는 시간이 소요되므로, **단기적인 효율성을 위해 수작업 방식 우선 적용**<br>- 주 1~2회 수준의 저빈도 배포, 복잡한 협업이 요구되지 않는 환경에서 **비용과 리소스를 절감**할 수 있는 방식 |
+
+---
+
+### 4. 구성 요소 선정
+
+#### Nginx
+
+| 항목 | 이유 |
+|------|------|
+| **Nginx** | - React의 정적 자산을 빠르게 서빙 가능하며, `/api/*` 경로에 대해 Spring Boot로 프록시 처리 가능<br>- `try_files`와 `proxy_pass` 설정으로 SPA 라우팅 + 백엔드 프록시 처리를 **단일 서버에서 모두 처리 가능**<br>- 리소스 사용이 적고, 동시 접속 처리 성능이 뛰어나며, <br>**Netcraft 기준 웹 서버 점유율 1위 (2024년 기준 43.6%)**<br>- 공식 문서, 예제, StackOverflow 사례가 매우 많아 장애 대응이 빠르고, **팀 전체가 빠르게 숙지 가능** |
+
+#### MySQL
+
+| 항목 | 이유 |
+|------|------|
+| **MySQL** | - 전통적인 RDBMS로, Spring Boot와의 연동(JPA, JDBC)이 매우 원활<br>- `Entity 관계`, `조회 쿼리`, `정렬`, `검색 필터링` 등 **관계형 모델링이 필요한 서비스 구조에 적합**<br>- GCP Cloud SQL로의 확장성 보장<br>- PostgreSQL에 비해 메모리 사용량이 적고, 실습 환경에서 빠르게 구동 가능<br>- 학습 곡선이 낮고, 팀원 대부분이 **기초적인 SQL 및 MySQL 운영 경험 보유** |
+
+
+</details>
+
+---
+
+<details>
+<summary><strong>아키텍처 다이어그램</strong></summary>
+
+![1단계 아키텍처 다이어그램](https://github.com/user-attachments/assets/76dd5f49-aa17-4c22-86cc-aa781feb0fbf)
+
+```
+사용자
+   │
+   ▼
+Nginx (80 포트)
+ ├── 정적 파일: / → React index.html
+ └── API 프록시: /api/* → Spring Boot (8080)
+                             └── 내부 호출 (향후): FastAPI (가상)
+```
+
+</details>
+
+---
+
+<details>
+<summary><strong>GCP VM 인스턴스 설정</strong></summary>
+
+### 1. 인스턴스 생성 (Ubuntu 22.04, e2-medium, 고정 IP)
+| 항목 | 값 |
+|------|----|
+| 머신 이미지 | Ubuntu 22.04 LTS |
+| 머신 유형 | e2-medium (vCPU 2개, RAM 4GB) |
+| 부트 디스크 | 20GB, 표준 지속 디스크 |
+| 방화벽 | HTTP(80), HTTPS(443) 허용 체크 |
+| 외부 IP | 고정 IP 설정 권장 |
+
+> 💡 인스턴스 생성 후 **정적 외부 IP**로 고정해두면 IP 변경 없이 도메인 매핑 가능
+
+---
+### 2. 방화벽 설정 (HTTP, SSH, API, FastAPI 포트 열기)
+`VPC 네트워크 > 방화벽 규칙` 메뉴에서 아래 규칙을 추가:
+
+| 이름 | 포트 | 프로토콜 | 대상 |
+|------|------|-----------|------|
+| allow-http | 80 | TCP | 모든 인스턴스 |
+| allow-backend | 8080 | TCP | 백엔드 API용 |
+| allow-fastapi | 5000 | TCP | (FastAPI 예정 포트) |
+| allow-ssh | 22 | TCP | 관리용 SSH 접속 |
+
+```bash
+# CLI 예시
+gcloud compute firewall-rules create allow-http \
+    --allow tcp:80 --source-ranges=0.0.0.0/0 --target-tags=http-server
+```
+---
+### 3. SSH 키 등록 및 접속
+- GCP Console > 인스턴스 상세 > "SSH 키" 항목에 로컬 public key 등록
+- 또는 웹 SSH로 바로 접속 가능
+
+#### 로컬에서 SSH 키 생성 (없을 경우)
+```bash
+ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
+# 기본 저장 위치: ~/.ssh/id_rsa
+# 생성된 공개 키 확인:
+cat ~/.ssh/id_rsa.pub
+```
+#### GCP에 SSH 키 등록
+	1.	GCP Console → [Compute Engine] → [VM 인스턴스] → 해당 인스턴스 클릭
+	2.	하단 “SSH 인증 키” 항목에서
+→ ~/.ssh/id_rsa.pub 내용 전체를 복사하여 붙여넣기
+	3.	저장 후 인스턴스 우측 상단 “연결 정보”에서 등록된 사용자 확인 가능
+
+#### SSH 접속 예시
+```bash
+ssh -i ~/.ssh/id_rsa <USERNAME>@<EXTERNAL_IP>
+```
+> 💡 예시: ssh -i ~/.ssh/id_rsa lsh@34.xxx.xxx.xxx<br/>
+> 주의: 사용자명 <USERNAME>은 id_rsa.pub의 주석 또는 GCP 등록 항목 기준으로 설정됨
+--- 
+### 4. 필수 패키지 설치 (`nginx`, `node`, `openjdk`, `pip`)
+```bash
+# 기본 유틸리티
+sudo apt update && sudo apt install -y \
+    nginx git curl unzip ufw \
+    python3 python3-pip \
+    openjdk-17-jdk
+
+# Node.js & npm 설치 (React용)
+curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+sudo apt install -y nodejs
+```
+---
+### 5. 도메인 연결 (`hellomello.site`, `api.hellomello.site`)
+- `VPC > 외부 IP 주소`에서 **고정 IP로 예약**
+- `Route53`이나 `Cloud DNS`를 통해 `A 레코드` 설정하여 연결
+
+예:
+```
+hellomello.site       A   <고정 IP>
+api.hellomello.site   A   <고정 IP>
+```
+
+</details>
+
+---
+
+<details>
+<summary><strong>상세 배포 절차</strong></summary>
+
+### 1. VM 세팅 및 포트 열기
+```bash
+# 포트: 80, 8080 오픈
+ssh lsh@<EXTERNAL_IP>
+```
+
+### 2. Nginx 설치 및 설정
+```bash
+sudo apt update && sudo apt install nginx -y
+sudo vi /etc/nginx/sites-available/default
+```
+
+### Nginx 설정 예시
+```nginx
+server {
+    listen 80;
+    server_name _;
+
+    root /var/www/react;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    location /api/ {
+        proxy_pass http://localhost:8080;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        add_header Access-Control-Allow-Origin *;
+        add_header Access-Control-Allow-Methods "GET, POST, OPTIONS";
+        add_header Access-Control-Allow-Headers "*";
+    }
+}
+```
+
+```bash
+sudo nginx -t && sudo systemctl restart nginx
+```
+
+### 3. React 빌드 및 업로드
+```bash
+cd mock_frontend
+npm install && npm run build
+scp -r dist/* lsh@<EXTERNAL_IP>:/tmp/react
+
+ssh lsh@<EXTERNAL_IP>
+sudo mkdir -p /var/www/react
+sudo cp -r /tmp/react/* /var/www/react/
+sudo chown -R www-data:www-data /var/www/react
+```
+
+**vite.config.ts 설정**:
+```ts
+base: "./"
+```
+
+### 4. Spring Boot 실행
+```bash
+scp mock_backend.jar lsh@<EXTERNAL_IP>:~/
+nohup java -jar mock_backend.jar > spring.log 2>&1 &
+```
+
+### 5. (가상) FastAPI 구성 시나리오
+- 별도 5000 포트에서 구동
+- Spring Boot가 내부 HTTP 호출 (ex: `/predict`, `/summary`)
+- 클라이언트는 오직 Spring Boot를 통해서만 간접 접근
+
+
+</details>
+
+---
+
+<details>
+<summary><strong>배포 검증 절차</strong></summary>
+
+| 항목 | 명령/방법 | 기대 결과 |
+|------|-----------|-----------|
+| React 화면 로딩 | 브라우저 접속 | 초기 페이지 출력 |
+| API 응답 확인 | curl, 브라우저 → /api/hello | 응답 정상 |
+| FastAPI 내부 응답 | Spring → FastAPI 호출 | HTTP 200 OK 예상 |
+| 프록시 확인 | Network 탭 | 200 OK |
+| 로그 확인 | `tail -f` | 에러 없음 |
+
+</details>
+
+---
+
+<details>
+<summary><strong>운영 및 리소스 관리</strong></summary>
+
+| 항목 | 주기 | 명령 / 도구 | 비고 |
+|------|------|-------------|------|
+| VM 상태 점검 | 주간 | `htop`, `df -h`, GCP 콘솔 | 리소스 사용률 모니터링 |
+| Spring 프로세스 확인 | 매일 | `ps -ef \| grep java` | 중복 실행 여부 확인 |
+| Nginx 설정 적용 | 설정 변경 시 | `nginx -t && systemctl restart nginx` | 설정 오류 및 재시작 |
+| 로그 확인 | 장애 발생 시 | `tail -f spring.log`, `journalctl` | 실시간 로그 및 시스템 로그 |
+| 프론트 재배포 | 수시 | `scp`, `chown` | 빌드된 React 파일 업데이트 |
+| DB 상태 점검 | 주간 | `systemctl status mysql` | 접속 테스트 포함 |
+| 배포 버전 관리 | 빌드 시 | `.jar`, `dist`에 날짜/git hash 포함 | `CHANGELOG.md`에 수동 기록 |
+
+</details>
+
+---
+
+<details>
+<summary><strong>트러블슈팅 사례 및 개선점</strong></summary>
+
+| 문제 | 원인 | 해결 | 향후 방안 |
+|------|------|------|------------|
+| React 경로 깨짐 | vite base 미설정 | `base: "./"` 지정 | 빌드 전 base 경로 검증 |
+| API 404 | proxy_pass 경로 오설정 | `/api/* → localhost:8080` 수정 | curl로 응답 테스트 자동화 |
+| curl OK, 프론트 404 | Nginx와 vite 경로 불일치 | Nginx/vite 경로 재정비 | 경로 기반 응답 체크 |
+| .map 오류 | API 응답 타입 불일치 | `Array.isArray()` 방어 | 응답 포맷 사전 검사 |
+| 프록시 루프 | Nginx 설정 중복 | `try_files` 단순화 | `nginx -t` 자동 검사 포함 |
+| 포트 충돌 | Spring 중복 실행 | 기존 프로세스 종료 | 실행 전 포트 점유 확인 |
+| npm 실행 오류 | start 스크립트/의존성 누락 | `npm install`, start 지정 | `build` 전 의존성 체크 |
+
+</details>
+
+---
+
+<details>
+<summary><strong>결론 및 다음 단계</strong></summary>
+
+- 수작업은 초기에는 빠르지만, 장기적으로는 협업/유지보수 측면에서 비효율
+- CI 파이프라인을 도입하여 자동화/표준화를 시작할 필요 있음
+
+**2단계 목표**
+- GitHub Actions로 자동 빌드/테스트
+- Nginx 설정 자동 검사 (`nginx -t`)
+- 기본 경로/API 응답 자동 확인
+
+</details>
+
+---
+
+<details>
+<summary><strong>현행 배포 방식 분석</strong></summary>
+
+| 이유 | 설명 |
+|------|------|
+| 빠른 MVP 검증 | 기능 구현 → 즉시 배포 → 피드백 루프 단축 |
+| 저빈도 배포 | 주 1~2회 수동 배포로도 충분 |
+| 단일 담당자 구조 | 책임 명확화 용이 |
+
+**한계**
+- 실수 발생 가능성, 특정 담당자 의존도 증가, 다운타임 존재
+
+</details>
+
+---
+
+<details>
+<summary><strong>배포 절차 설명서</strong></summary>
+
+```
+[1] 로컬 빌드 → [2] 서버 업로드 → [3] 수동 실행 → [4] 로그 확인 및 검증
+```
+
+| 단계 | 내용 | 도구 | 시간 |
+|------|------|------|------|
+| React 빌드 | `npm run build` | VSCode | 1분 |
+| Spring 빌드 | `./gradlew build` | VSCode | 2분 |
+| 서버 배포 | `scp`, `nohup` | SSH, Termius | 3~5분 |
+| 로그 확인 | `tail -f`, Chrome | - | 2분 |
+
+</details>
+
+---
+
+<details>
+<summary><strong>배포 체크리스트</strong></summary>
+
+- [ ] React dist 생성
+- [ ] Spring `.jar` 생성
+- [ ] FastAPI 업로드
+- [ ] 기존 프로세스 종료
+- [ ] 새 프로세스 실행 완료
+- [ ] API 및 메인페이지 정상 작동
+- [ ] 로그 확인
+- [ ] JS 콘솔 오류 없음
+
+</details>
+
+---
+
+<details>
+<summary><strong>추가 비교 자료: 수작업 vs 자동화</strong></summary>
+
+| 항목 | 수작업 | 자동화 |
+|------|--------|--------|
+| 배포 방식 | 수동 실행 | GitHub Actions |
+| 오류 가능성 | 높음 | 낮음 |
+| 협업성 | 낮음 | GitFlow 기반 가능 |
+| 확장성 | 없음 | 있음 |
+| 다운타임 | 있음 | 최소화 가능 |
+
+</details>
