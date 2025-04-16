@@ -2,6 +2,9 @@
 - [🏠 Home](Home)
 - [🗺️ Roadmap](Roadmap)
 - [🔭 Vision](Vision)
+- [📌 Product Backlog](Product-Backlog)
+- [🚧 Sprint Backlog](Sprint-Backlog)
+- [🗓️ Sprint Planning](Sprint-Planning)
 # 🌩️ Cloud Wiki
 - [🌩️ Cloud Wiki - 1단계](Cloud-Wiki---1단계)
   - [🧱 인프라 개요](Cloud-Wiki---1단계#인프라-개요)
@@ -19,9 +22,6 @@
 # 🎨 Frontend Wiki
 - [🎨 Frontend Wiki](Frontend-Wiki)
 # 🔁 Template
-- [📌 Product Backlog](Product-Backlog)
-- [🚧 Sprint Backlog](Sprint-Backlog)
-- [🗓️ Sprint Planning](Sprint-Planning)
 - [🔁 Release Planning](Release-Planning)
 - [📅 Daily Scrum](Daily-Scrum-Template)
 - [🧾 Review](Review-Template)
