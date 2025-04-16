@@ -81,11 +81,9 @@
 
 
 ## 아키텍처 다이어그램
-<img 
-  src="https://github.com/user-attachments/assets/76dd5f49-aa17-4c22-86cc-aa781feb0fbf" 
-  alt="1단계 아키텍처 다이어그램" 
-  width="712px" 
-/>
+
+<img width="560" alt="1단계 아키텍처 다이어그램" src="https://github.com/user-attachments/assets/0ff67cc0-2974-4d29-b9f6-643816fb89cb" />
+
 
 ```
 사용자
