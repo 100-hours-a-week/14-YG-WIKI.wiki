@@ -61,7 +61,7 @@
 | **DB** | **MySQL 8.x** | 관계형 데이터 저장 | PostgreSQL 대비 학습 자료·호스팅 친화적, InnoDB 튜닝 용이. |
 | **캐시/메시징** | **Redis** | 캐싱·pub/sub | Kafka보다 latency 낮고 운영 단순, 실시간 브로드캐스트 적합. |
 | **WebSocket** | **STOMP over WebSocket** | 실시간 메시징 | 메시지 타입 구분·Spring 연동 간편. |
-| **IDE** | **IntelliJ IDEA Ultimate** | 개발 도구 | Spring·Docker·JPA 강력 지원, 생산성 ↑. |
+| **IDE** | **IntelliJ IDEA Community** | 개발 도구 | Spring·Docker·JPA 강력 지원, 생산성 ↑. |
 | **빌드 도구** | **Gradle** | 빌드·의존성 관리 | 선언형·유연, Spring 공식 권장. |
 | **테스트** | **JUnit 5 + Mockito** | 단위·통합 테스트 | Spring Test 친화적, 러닝 커브 완만. |
 | **API 문서화** | **Springdoc (OpenAPI 3)** | 자동 문서화 | 표준화·설정 간단, Swagger UI 제공. |
