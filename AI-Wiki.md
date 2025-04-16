@@ -34,27 +34,6 @@ week 2. 화면 설계서, 기능 정의서
 week 1. 기술 검토, API 설계, 모델 최적화, 아키텍처 설계
 </summary>
 
-<details>
-<summary>
-페이지 정보 추출시 유의 사항
-</summary>
-
-| 고려 요소             | 설명                               | 영향도  | 예시 / 주의사항                                             |
-| ----------------- | -------------------------------- | ---- | ----------------------------------------------------- |
-| **렌더링 방식**        | 서버사이드(SSR)인지, 클라이언트사이드(JS 렌더링)인지 | ⭐⭐⭐⭐ | SSR이면 HTML 내에 정보 있음, CSR은 Playwright 등 필요             |
-| **HTML 구조**       | 상품 정보가 명확한 태그에 들어 있는지            | ⭐⭐⭐⭐ | `<h1 class="product-title">`, `<div class="price">` 등 |
-| **검색 엔진 노출**      | 구글/빙에서 검색 가능한 페이지인지              | ⭐⭐⭐  | `Tavily`, `Perplexity` 등의 도구가 접근할 수 있음                |
-| **robots.txt** 정책 | 봇 접근이 허용되어 있는지 여부                | ⭐⭐   | `/robots.txt`에서 `Disallow: /product/`이면 크롤링 제한        |
-| **CORS 정책**       | 브라우저 외부에서 접근 가능한지 (API 기반 접근 시)  | ⭐⭐   | API 또는 iframe 기반 콘텐츠는 Cross-Origin 차단될 수 있음           |
-| **인증/로그인 필요 여부**  | 상품 페이지가 로그인 없이 열리는지              | ⭐⭐   | 로그인/쿠키 세션 필요하면 자동 수집 불가                               |
-| **동적 콘텐츠 여부**     | 가격/리뷰 등이 JS에 의해 나중에 로딩되는지        | ⭐⭐⭐  | `<div id="price">` 가 비어 있다가 JS로 채워지는 경우               |
-| **데이터 구조 일관성**    | 다양한 상품 페이지가 동일한 구조를 유지하는지        | ⭐⭐   | 크롤러 설계 시 반복 구조가 중요                                    |
-| **페이지 응답 속도**     | 너무 느리면 timeout 발생 가능             | ⭐    | Playwright는 느린 페이지에 취약함                               |
-| **언어/지역 설정**      | URL별로 내용이 달라질 수 있음               | ⭐    | 예: `/kr/`, `/en/` 경로별 다름                              |
-| **에러/예외 처리 필요성**  | 404/403/500 등 응답 예외 가능성          | ⭐    | URL마다 존재 여부 체크 필요                                     |
-
-</details>
-
 ### 1. 기술 검토
 → Playwright나 Selenium을 통해 html을 긁어와 태그를 모두 제거하고 RAG 파이프라인 구축
 
@@ -142,6 +121,54 @@ flowchart LR
 
 ### 2. API 명세 설계
 [API 명세 구글독스](https://docs.google.com/spreadsheets/d/1F32ADK1x6Ey-Ht-vKNqrSAuR5tmRZYKyhWTxhGtHeUE/edit?gid=913776142#gid=913776142)
+
+# 1. 상품 상세 설명 생성
+n | Note | Method | Endpoint | Role
+---|------|--------|----------|------
+1 | 상품 URL을 기반으로 상세 설명을 생성 | POST | `/generation/description` | AI를 활용한 상품 설명 자동 생성
+
+
+#### 요청 예시
+```json
+{
+  "url": "https://myprotein/link"
+}
+```
+
+- **필수**
+  - `url`: String — 설명을 생성할 상품 페이지의 URL
+- **선택**
+  - (없음)
+
+
+#### 📬 응답 예시
+
+**성공 (200 OK)**
+```json
+{
+  "message": "상품 상세 설명이 생성되었습니다.",
+  "data": {
+    "desc": "마이프로틴은 어쩌고 저쩌고 아주 훌륭한 상품입니다. 장점: 1. 맛있음, 2. 경제적임, 3. 배달비 무료(공구 한정)"
+  }
+}
+```
+
+**잘못된 URL (400 Bad Request)**
+```json
+{
+  "message": "유효하지 않은 URL 형식입니다.",
+  "data": null
+}
+```
+
+**서버 오류 (500 Internal Server Error)**
+```json
+{
+  "message": "서버 내부 오류가 발생했습니다. 잠시 후 다시 시도해주세요.",
+  "data": null
+}
+```
+
 ### 3. 아키텍쳐 설계
 <img width="688" alt="image" src="https://github.com/user-attachments/assets/b637e2b0-c742-4a27-96bf-80bef03515ea" />
 
