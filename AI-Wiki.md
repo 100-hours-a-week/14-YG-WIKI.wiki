@@ -17,7 +17,7 @@ week 2. 화면 설계서, 기능 정의서
 8. 평가자를 통해 답변의 신뢰도가 떨어지면 다시시도
 > URL으로 상세 설명 생성 Agent flow
 ```mermaid
-flowchart TD
+flowchart LR
     classDef default fill:#f2f0ff,color:#000000
     classDef first fill-opacity:0
     classDef last fill:#bfb6fc
