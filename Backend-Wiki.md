@@ -244,7 +244,7 @@ refactor/*, test/*, docs/*, chore/*, build/*, ci/*, rename/*, remove/*
 ## 이슈 관리 및 데일리 스크럼
 
 - **이슈** : 기능 단위 Task, Label(Type·Priority·Status) 필수, `Closes #num` 로 PR 연결
-- **스크럼** : 매일 5분, **어제·오늘·블로커** 공유, Notion·Slack 병행
+- **스크럼** : 매일 아침 Daily Scrum으로 상황 공유
 
 ---
 
