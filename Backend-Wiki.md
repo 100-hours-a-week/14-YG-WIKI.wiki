@@ -59,7 +59,7 @@
 | **언어** | **Java 21 (JDK 21)** | 서버 전반 | Virtual Threads로 대량 동시 처리에 유리. Kotlin 대비 팀 내 공통 기반 확보. |
 | **프레임워크** | **Spring Boot 3.x** | 백엔드 프레임워크 | Spring Security·Jakarta EE 최신 스펙 지원. |
 | **DB** | **MySQL 8.x** | 관계형 데이터 저장 | PostgreSQL 대비 학습 자료·호스팅 친화적, InnoDB 튜닝 용이. |
-| **캐시/메시징** | **Redis** | 캐싱·pub/sub | Kafka보다 latency 낮고 운영 단순, 실시간 브로드캐스트 적합. |
+| **캐시/메시징** | **Redis** | 캐싱·pub/sub | 레디스 자체를 왜 사용하냐? 관리의 어려움(트레이드 오프) 반박하기 |
 | **WebSocket** | **STOMP over WebSocket** | 실시간 메시징 | 메시지 타입 구분·Spring 연동 간편. |
 | **IDE** | **IntelliJ IDEA Community** | 개발 도구 | Spring·Docker·JPA 강력 지원, 생산성 ↑. |
 | **빌드 도구** | **Gradle** | 빌드·의존성 관리 | 선언형·유연, Spring 공식 권장. |
