@@ -3,14 +3,14 @@
 <details>
 <summary><strong>인프라 개요</strong></summary>
 
-### 📦 레포지토리 링크(Mock)
+### 레포지토리 링크(Mock)
 
 | 레포지토리 | 설명 |
 |------------|------|
 | [mock_frontend](https://github.com/lunghyun/mock_frontend) | Vite 기반 React 프론트엔드 |
 | [mock_backend](https://github.com/lunghyun/mock_backend) | Spring Boot 기반 백엔드 API 서버 |
 
-### ☁️ 인프라 구성 정보
+### 인프라 구성 정보
 
 | 항목 | 설명 |
 |------|------|
@@ -21,8 +21,6 @@
 | FastAPI | Spring 내부 호출 방식으로 계획됨 |
 
 </details>
-
----
 
 <details>
 <summary><strong>기술 스택 선정 이유</strong></summary>
@@ -73,8 +71,6 @@
 
 </details>
 
----
-
 <details>
 <summary><strong>아키텍처 다이어그램</strong></summary>
 
@@ -91,8 +87,6 @@ Nginx (80 포트)
 ```
 
 </details>
-
----
 
 <details>
 <summary><strong>GCP VM 인스턴스 설정</strong></summary>
@@ -174,8 +168,6 @@ api.hellomello.site   A   <고정 IP>
 
 </details>
 
----
-
 <details>
 <summary><strong>상세 배포 절차</strong></summary>
 
@@ -254,8 +246,6 @@ nohup java -jar mock_backend.jar > spring.log 2>&1 &
 
 </details>
 
----
-
 <details>
 <summary><strong>배포 검증 절차</strong></summary>
 
@@ -268,8 +258,6 @@ nohup java -jar mock_backend.jar > spring.log 2>&1 &
 | 로그 확인 | `tail -f` | 에러 없음 |
 
 </details>
-
----
 
 <details>
 <summary><strong>운영 및 리소스 관리</strong></summary>
@@ -286,8 +274,6 @@ nohup java -jar mock_backend.jar > spring.log 2>&1 &
 
 </details>
 
----
-
 <details>
 <summary><strong>트러블슈팅 사례 및 개선점</strong></summary>
 
@@ -303,8 +289,6 @@ nohup java -jar mock_backend.jar > spring.log 2>&1 &
 
 </details>
 
----
-
 <details>
 <summary><strong>결론 및 다음 단계</strong></summary>
 
@@ -317,8 +301,6 @@ nohup java -jar mock_backend.jar > spring.log 2>&1 &
 - 기본 경로/API 응답 자동 확인
 
 </details>
-
----
 
 <details>
 <summary><strong>현행 배포 방식 분석</strong></summary>
@@ -333,8 +315,6 @@ nohup java -jar mock_backend.jar > spring.log 2>&1 &
 - 실수 발생 가능성, 특정 담당자 의존도 증가, 다운타임 존재
 
 </details>
-
----
 
 <details>
 <summary><strong>배포 절차 설명서</strong></summary>
@@ -352,8 +332,6 @@ nohup java -jar mock_backend.jar > spring.log 2>&1 &
 
 </details>
 
----
-
 <details>
 <summary><strong>배포 체크리스트</strong></summary>
 
@@ -367,8 +345,6 @@ nohup java -jar mock_backend.jar > spring.log 2>&1 &
 - [ ] JS 콘솔 오류 없음
 
 </details>
-
----
 
 <details>
 <summary><strong>추가 비교 자료: 수작업 vs 자동화</strong></summary>
