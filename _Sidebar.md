@@ -7,7 +7,7 @@
 - [🗓️ Sprint Planning](Sprint-Planning)
 
 # 🌩️ Cloud Wiki
-- [🌩️ Cloud Wiki - 1단계](Cloud-Wiki---1단계)
+- [🌩️ Cloud Wiki - 1단계](Cloud-Wiki-1단계)
   - [🧱 인프라 개요](Cloud-Wiki---1단계#인프라-개요)
   - [🗂️ 기술 스택 선정 이유](Cloud-Wiki---1단계#기술-스택-선정-이유)
   - [🖼️ 아키텍처 다이어그램](Cloud-Wiki---1단계#아키텍처-다이어그램)
