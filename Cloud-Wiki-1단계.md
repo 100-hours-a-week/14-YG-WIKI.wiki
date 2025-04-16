@@ -330,6 +330,7 @@ nohup java -jar mock_backend.jar > spring.log 2>&1 &
 | 프론트 빌드        | `npm run build`                                    | React 정적 파일 생성                |
 | 프론트 업로드      | `scp -r dist/* 사용자@IP:/tmp/react`              | GCP 인스턴스로 빌드 파일 전송      |
 | 프론트 배포 경로   | `sudo cp -r /tmp/react/* /var/www/react/`         | nginx 정적 파일 경로로 복사        |
+| 백엔드 빌드       | './gradlew clean build'                          | jar 파일 생성
 | 백엔드 업로드      | `scp mock_backend.jar 사용자@IP:~/`               | jar 파일 전송                       |
 | 백엔드 실행        | `nohup java -jar mock_backend.jar &`              | Spring Boot 백그라운드 실행        |
 | 백엔드 중지        | `ps -ef | grep java`, `kill -9 [PID]`             | 실행 중인 프로세스 종료            |
