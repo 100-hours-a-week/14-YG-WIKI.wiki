@@ -7,7 +7,7 @@
 - [🗓️ Sprint Planning](Sprint---Planning)
 
 # 🌩️ Cloud Wiki
-- [🌩️ Cloud Wiki - 1단계](Cloud-Wiki-1단계)
+- [🌩️ Cloud Wiki - 1단계](Cloud-Wiki)
 
 # 🧠 AI Wiki
 - [🧠 AI Wiki](AI-Wiki)
