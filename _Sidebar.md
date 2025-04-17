@@ -16,6 +16,7 @@
 
 # 🖥️ Backend Wiki
 - [🖥️ Backend Wiki](Backend-Wiki)
+- ERD
 
 # 🎨 Frontend Wiki
 - [🎨 Frontend Wiki](Frontend-Wiki)
