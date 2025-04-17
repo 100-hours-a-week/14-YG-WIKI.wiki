@@ -34,7 +34,7 @@ week 2. 화면 설계서, 기능 정의서
 week 1. 기술 검토, API 설계, 모델 최적화, 아키텍처 설계
 </summary>
 
-### 1. 기술 검토
+# 1. 기술 검토
 → Playwright나 Selenium을 통해 html을 긁어와 태그를 모두 제거하고 RAG 파이프라인 구축
 
 #### Test model 구축
@@ -119,10 +119,10 @@ flowchart LR
 </details>
 
 
-### 2. API 명세 설계
+# 2. API 명세 설계
 [API 명세 구글독스](https://docs.google.com/spreadsheets/d/1F32ADK1x6Ey-Ht-vKNqrSAuR5tmRZYKyhWTxhGtHeUE/edit?gid=913776142#gid=913776142)
 
-# 1. 상품 상세 설명 생성
+### 1. 상품 상세 설명 생성
 n | Note | Method | Endpoint | Role
 ---|------|--------|----------|------
 1 | 상품 URL을 기반으로 상세 설명을 생성 | POST | `/generation/description` | AI를 활용한 상품 설명 자동 생성
@@ -169,7 +169,7 @@ n | Note | Method | Endpoint | Role
 }
 ```
 
-### 3. 아키텍쳐 설계
+# 3. 아키텍쳐 설계
 <img width="688" alt="image" src="https://github.com/user-attachments/assets/b637e2b0-c742-4a27-96bf-80bef03515ea" />
 
 <!-- notionvc: 2dc370ee-9395-4bf6-a1a6-e5227431b319 -->
