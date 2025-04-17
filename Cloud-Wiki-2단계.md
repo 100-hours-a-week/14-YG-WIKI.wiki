@@ -1,4 +1,3 @@
-
 # 2단계 - CI 파이프라인 설계
 
 ## 목차
@@ -224,6 +223,12 @@ jobs:
 ---
 
 ## 추가 플로우 차트
+### 파이프라인 플로우 차트
+<img src="https://github.com/user-attachments/assets/cd0c4e9d-78dd-4f8f-bd0e-3a1c6ad9d47d" width="712" />
+
+
+### 파이프라인 시퀀스 다이어그램
+<img src="https://github.com/user-attachments/assets/57d38df1-4776-4472-a11f-834393df1495" width="712" />
 
 ```
 [개발자 코드 커밋]
