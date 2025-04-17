@@ -30,6 +30,8 @@
   }
 }
 ```
+<img width="1408" alt="image" src="https://github.com/user-attachments/assets/76243b60-fcd0-4291-88d5-3b3587b1147b" />
+
 
 **400 Bad Request**
 ```json
@@ -77,6 +79,8 @@
   "message": "요청하신 자연어 쿼리를 성공적으로 처리했습니다."
 }
 ```
+<img width="1393" alt="image" src="https://github.com/user-attachments/assets/a325973a-0075-4c71-89b5-1a1104d82f8d" />
+
 - 설명: 해당 API가 다른 백엔드 API를 호출합니다.
 
 **400 Bad Request**
@@ -135,6 +139,8 @@
   }
 }
 ```
+<img width="1393" alt="image" src="https://github.com/user-attachments/assets/66b0200a-6b0b-4964-82b1-d012327222da" />
+
 - 등급 기준:
   - 0~4 : FFF  
   - 5~19 : E  
@@ -201,6 +207,7 @@
   }
 }
 ```
+<img width="1393" alt="image" src="https://github.com/user-attachments/assets/eeeacfff-5811-4903-b267-18f0044284e2" />
 
 **400 Bad Request**
 ```json
