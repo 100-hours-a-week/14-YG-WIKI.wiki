@@ -68,6 +68,7 @@ main → stage → dev → feature
 
 ### 📦 배포 흐름
 #### 플로우 차트
+![image](https://github.com/user-attachments/assets/375453c5-4fd5-48b6-b9a5-048d78844d22)
 
 
 #### 시퀀스 다이어그램
