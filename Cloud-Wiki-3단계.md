@@ -107,7 +107,8 @@ jobs:
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           source: "dist/*"
-          target: "/var/www/html"```
+          target: "/var/www/html"
+```
 
 ### 🟨 Backend (`.github/workflows/deploy.yml`)
 ```yaml
