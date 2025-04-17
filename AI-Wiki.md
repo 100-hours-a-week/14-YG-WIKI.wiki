@@ -125,6 +125,9 @@ flowchart LR
 ### 🧾 상품 상세 설명 생성
 **Endpoint:** `POST /generation/description`
 
+<img src="https://github.com/user-attachments/assets/833aafd7-d143-4a69-9cfe-0927506916b4" width="800" height="400" />
+
+
 #### 📮 요청 예시
 ```json
 {
