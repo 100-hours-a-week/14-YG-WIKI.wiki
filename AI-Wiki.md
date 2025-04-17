@@ -122,13 +122,13 @@ flowchart LR
 # 2. API 명세 설계
 [API 명세 구글독스](https://docs.google.com/spreadsheets/d/1F32ADK1x6Ey-Ht-vKNqrSAuR5tmRZYKyhWTxhGtHeUE/edit?gid=913776142#gid=913776142)
 
-### 🧾 상품 상세 설명 생성
+### 상품 상세 설명 생성
 **Endpoint:** `POST /generation/description`
 
 <img src="https://github.com/user-attachments/assets/833aafd7-d143-4a69-9cfe-0927506916b4" width="800" height="400" />
 
 
-#### 📮 요청 예시
+#### 요청 예시
 ```json
 {
   "url": "https://myprotein/link"
@@ -140,7 +140,7 @@ flowchart LR
 - **선택**
   - (없음)
 
-#### 📬 응답 예시
+#### 응답 예시
 
 **200 OK**
 ```json
@@ -170,10 +170,10 @@ flowchart LR
 
 ---
 
-### 🧾 자연어 쿼리 서비스
+### 자연어 쿼리 서비스
 **Endpoint:** `POST /generation/query`
 
-#### 📮 요청 예시
+#### 요청 예시
 ```json
 {
   "query": "마이프로틴 공구 검색해줘"
@@ -190,7 +190,7 @@ flowchart LR
 - **선택**
   - (없음)
 
-#### 📬 응답 예시
+#### 응답 예시
 
 **200 OK**
 ```json
@@ -217,10 +217,10 @@ flowchart LR
 
 ---
 
-### 🧾 공구 매력도 평가
+### 공구 매력도 평가
 **Endpoint:** `GET /generation/adorable`
 
-#### 📮 요청 예시
+#### 요청 예시
 ```json
 {
   "title": "지금 안들어오면 평생 후회하는 공구",
@@ -243,7 +243,7 @@ flowchart LR
 - **선택**
   - `url`: String
 
-#### 📬 응답 예시
+#### 응답 예시
 
 **200 OK**
 ```json
@@ -283,10 +283,10 @@ flowchart LR
 
 ---
 
-### 🧾 익명 채팅방 감시
+### 익명 채팅방 감시
 **Endpoint:** `POST /generation/moderation`
 
-#### 📮 요청 예시
+#### 요청 예시
 ```json
 {
   "message": "ㅋㅋ 신들 이걸 왜사냐"
@@ -303,7 +303,7 @@ flowchart LR
 - **선택**
   - (없음)
 
-#### 📬 응답 예시
+#### 응답 예시
 
 **200 OK**
 ```json
