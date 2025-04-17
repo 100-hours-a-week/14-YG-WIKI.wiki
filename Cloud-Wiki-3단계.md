@@ -1,108 +1,198 @@
-
 # 3단계 - CD(지속적 배포) 파이프라인 설계
 
 ## 목차
-
-- [필요성 (Why)](#필요성-why)
-- [설계 과제](#설계-과제)
-  - [1. CD 적용 범위 및 방식 결정](#1-cd-적용-범위-및-방식-결정)
-  - [2. CD 파이프라인 설계](#2-cd-파이프라인-설계)
-  - [3. 파이프라인 구성 명세](#3-파이프라인-구성-명세)
-- [제출 항목 정리](#제출-항목-정리)
-- [결론 및 다음 단계](#결론-및-다음-단계)
+- [1. CD 적용 범위 및 브랜치 전략](#1-cd-적용-범위-및-브랜치-전략)
+- [2. 배포 전략 비교 및 선택 이유](#2-배포-전략-비교-및-선택-이유)
+- [3. CD 파이프라인 설계](#3-cd-파이프라인-설계)
+- [4. 워크플로우 구성 명세 (서비스별)](#4-워크플로우-구성-명세-서비스별)
+- [5. 보안 및 시크릿 관리](#5-보안-및-시크릿-관리)
 
 ---
 
-## 필요성 (Why)
+## 1. CD 적용 범위 및 브랜치 전략
 
-### 📌 평가자 관점
-- 운영 환경 자동 배포를 통해 릴리즈 주기를 가속화하고, 장애 발생 가능성 및 위험 요소에 대비하는 설계가 필수.
-- 배포 실패, 장애 전파 등 리스크를 최소화하는 전략과 모니터링 체계 수립 여부를 평가.
-
-### 📌 실무 관점
-- CD 도입으로 개발 완료 후 신속하게 사용자에게 기능 전달 가능.
-- 스테이징 환경 자동 배포 + 프로덕션 승인 후 배포 전략 채택으로 안정성과 속도 균형 확보.
-- 배포 전략: **Blue-Green Deployment**
-  - 배포 중에도 이전 버전 유지로 무중단 배포 실현.
-  - 오류 발생 시 트래픽을 기존 버전으로 전환하여 신속한 복구 가능.
-
----
-
-## 설계 과제
-
-### 1. CD 적용 범위 및 방식 결정
-
-| 구분 | 내용 |
-|------|------|
-| 적용 범위 | Frontend (React), Backend (Spring Boot), AI API (FastAPI) 전체 적용 |
-| 적용 방식 | Continuous Delivery 방식 - 스테이징: 자동 배포 - 운영: 수동 승인 후 배포 (Slack 알림 기반 승인) |
-| 배포 전략 | Blue-Green Deployment |
-| 선택 이유 | 배포 중에도 기존 버전 유지 → 서비스 무중단 배포, 배포 실패 시 트래픽을 기존 버전으로 전환, 빠른 롤백 및 장애 대응 가능 |
-
-### 2. CD 파이프라인 설계
-
-#### 전체 흐름
+### ✅ 브랜치 전략
 
 ```
-[CI 완료 (아티팩트 생성)]
-        ↓
-[스테이징 서버 자동 배포 (SCP)]
-        ↓
-[헬스 체크 및 간이 E2E 테스트]
-        ↓
-[운영 배포 승인 (Slack 알림)]
-        ↓
-[운영 서버 배포 (Blue-Green 방식)]
-        ↓
-[운영 헬스 체크 / 모니터링 (Cloud Monitoring)]
-        ↓
-[배포 성공 → 트래픽 전환]
-[배포 실패 → 기존 버전 롤백]
+main → stage → dev → feature
 ```
 
-#### 검증 및 모니터링
+| 브랜치 | 설명 | 배포 대상 |
+|--------|------|-----------|
+| `main` | 운영 버전 (배포 승인) | **prod** |
+| `stage` | 운영 전 검증 (최종 QA) | **stage** |
+| `dev` | 통합 개발 브랜치 | **dev** |
+| `feature/*` | 개별 기능 개발 브랜치 | X (배포 없음) |
 
-- 배포 전: 서버 헬스 체크 (curl, systemctl status)
-- 배포 후: Cloud Monitoring 연동, 로그 모니터링
-- 문제 발생 시: 수동 롤백 → nginx upstream 수정 및 reload
+### ✅ CD 적용 범위
 
-#### 롤백 전략
-
-| 단계 | 방법 |
-|------|------|
-| 배포 실패 감지 | 헬스 체크 실패, 모니터링 경보 |
-| 롤백 방법 | Nginx upstream 수정 → 기존 버전 포트로 재연결 후 reload |
-| 대응 시간 | 수 분 내 복구 가능 |
-
-### 3. 파이프라인 구성 명세
-
-| 항목 | 내용 |
-|------|------|
-| 트리거 조건 | main 브랜치 merge 시 CD 파이프라인 트리거 |
-| 배포 스크립트 | scp + ssh 원격 실행 |
-| 보안 | GitHub Secrets 이용: 서버 IP, SSH Key 등 |
-| 스테이징 서버 배포 | CI 아티팩트 → 스테이징 서버 전송 후 deploy.sh 실행 |
-| 운영 서버 배포 | 승인 후 운영 서버로 아티팩트 전송 및 deploy.sh 실행 |
-| 검증 단계 | curl 헬스 체크, Cloud Monitoring 연동 |
-| 모니터링 | Stackdriver Logging + Slack 알림 |
-| 롤백 방법 | Nginx upstream rollback 후 reload |
-| 시크릿 관리 | GitHub Actions Secret + 환경변수 사용 |
+| 환경 | 방식 | 설명 |
+|------|------|------|
+| `dev` | 자동 배포 | `dev` 브랜치 push 시 자동 |
+| `stage` | 자동 배포 | `stage` 브랜치 머지 시 자동 |
+| `prod` | 승인 후 배포 | `main` 브랜치에 태그 push 시 수동 승인 후 배포 진행 |
 
 ---
 
-## 제출 항목 정리
+## 2. 배포 전략 비교 및 선택 이유
 
-- CD 파이프라인 흐름도
-- CD 설계 설명서
-- 설정 및 스크립트 명세
-- 추가 자료 (Cloud Monitoring 그래프, Slack 알림 시나리오)
+### 📊 배포 전략 비교표
+
+| 전략명 | 특징 | 장점 | 단점 | 적합한 상황 |
+|--------|------|------|------|-------------|
+| **Blue-Green** | 두 개의 동일한 환경을 번갈아 운영 | 무중단, 빠른 롤백 | 인프라 자원 2배 | 안정성 중심, 소규모 운영 |
+| **Canary** | 점진적 트래픽 분배 | 사용자 기반 검증 | 설정 복잡 | 대규모 서비스, 자동화 완비 |
+| **Rolling Update** | 인스턴스를 순차 교체 | 자원 절약 | 롤백 어렵고 중간 상태 존재 | 쿠버네티스 기반 |
+| **Recreate** | 기존 중단 후 새로 배포 | 구현 쉬움 | 다운타임 발생 | 테스트 또는 내부 QA |
+
+### ✅ Blue-Green 전략 선택 이유
+
+| 이유 | 설명 |
+|------|------|
+| **단순 구현** | VM 기반에서 LB 전환만으로 간편 구성 가능 |
+| **빠른 복구** | 문제 발생 시 즉시 이전 버전으로 롤백 가능 |
+| **무중단 배포** | 사용자 경험에 영향 없음 |
+| **현재 운영 여건** | 작은 팀, 적은 트래픽 환경에 적합 |
 
 ---
 
-## 결론 및 다음 단계
+## 3. CD 파이프라인 설계
 
-- 3단계 요약: 스테이징 자동 배포 + 운영 수동 승인 배포 흐름으로 무중단 배포 및 신속한 복구 체계 마련
-- 향후 개선:
-  - 운영 배포 단계의 완전 자동화 (Canary Release 검토)
-  - 모니터링 → Slack + PagerDuty 연동 확장
-  - GitHub Actions 환경에서 배포 도구(Terraform, Ansible 등) 연계 검토
+### 🧱 인프라 구조 요약
+
+| 서비스 | 배포 대상 | 방식 |
+|--------|------------|--------|
+| FE (React) | GCP VM + Nginx | 정적 파일 복사 |
+| BE (Spring Boot) | GCP VM + systemd | JAR 복사 후 서비스 재시작 |
+| AI (FastAPI) | GCP VM + uvicorn | .whl 설치 후 프로세스 재시작 |
+
+### 📦 배포 흐름
+#### 플로우 차트
+
+
+#### 시퀀스 다이어그램
+![image](https://github.com/user-attachments/assets/a5971899-fe70-4b2c-a680-4f1b758855bc)
+
+---
+
+## 4. 워크플로우 구성 명세 (서비스별)
+
+### 🟦 Frontend (`.github/workflows/deploy.yml`)
+```yaml
+name: FE Deploy
+
+on:
+  push:
+    branches: [dev, stage]
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+      - run: |
+          npm ci
+          npm run build
+      - uses: appleboy/scp-action@v0.1.3
+        with:
+          host: ${{ secrets.FE_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          source: "dist/*"
+          target: "/var/www/html"```
+
+### 🟨 Backend (`.github/workflows/deploy.yml`)
+```yaml
+name: BE Deploy
+
+on:
+  push:
+    branches: [dev, stage]
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+      - run: ./gradlew clean build
+      - uses: appleboy/scp-action@v0.1.3
+        with:
+          host: ${{ secrets.BE_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          source: "build/libs/*.jar"
+          target: "/home/ubuntu/app.jar"
+      - uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.BE_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: sudo systemctl restart spring-app
+```
+
+### 🟩 AI (`.github/workflows/deploy.yml`)
+```yaml
+name: AI Deploy
+
+on:
+  push:
+    branches: [dev, stage]
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+      - run: |
+          pip install -r requirements.txt
+          python setup.py bdist_wheel
+      - uses: appleboy/scp-action@v0.1.3
+        with:
+          host: ${{ secrets.AI_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          source: "dist/*.whl"
+          target: "/home/ubuntu/"
+      - uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.AI_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            source ~/venv/bin/activate
+            pip install /home/ubuntu/*.whl
+            pkill uvicorn || true
+            nohup uvicorn main:app --host 0.0.0.0 --port 8000 &
+```
+
+---
+
+## 5. 보안 및 시크릿 관리
+
+| 항목 | 설명 |
+|------|------|
+| `SSH_PRIVATE_KEY` | 배포용 SSH 비공개 키 |
+| `DEPLOY_USER` | 배포 서버 접속 사용자 이름 |
+| `FE_HOST` / `BE_HOST` / `AI_HOST` | 서비스별 배포 대상 서버 IP |
+| 환경변수 파일 (.env) | 서버 내부에서만 유지, GitHub Actions에는 포함 X |
