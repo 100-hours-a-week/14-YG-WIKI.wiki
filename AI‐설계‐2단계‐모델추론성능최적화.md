@@ -25,7 +25,10 @@ flowchart LR
     generate_summary -- "regenerate" --> vector_search
     generate_summary -- "end" --> __end__
 ```
- 
+- Tset : OpenAI gpt-4o-mini
+- MVP :  GCP Vertex AI chat-bison@001
+- After : 미정
+
 <details>
 <summary>서빙할 모델 서칭</summary>
 > 조건 1. 무겁지 않으면서(현재 기준 임의 15GB 미만) 한글화 성능이 괜찮은 모델
