@@ -16,7 +16,6 @@
 
 # 🖥️ Backend Wiki
 - [🖥️ Backend Wiki](Backend-Wiki)
-- [ERD](https://github.com/100-hours-a-week/14-YG-BE/wiki/ERD)
 
 # 🎨 Frontend Wiki
 - [🎨 Frontend Wiki](Frontend-Wiki)
