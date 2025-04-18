@@ -4,7 +4,8 @@
 ### 상품 상세 설명 생성
 **Endpoint:** `POST /generation/description`
 
-<img width="1408" alt="image" src="https://github.com/user-attachments/assets/7902acc8-27c7-40e2-8cd0-c2627dc54f99" />
+<img width="817" alt="image" src="https://github.com/user-attachments/assets/962629c2-7e44-47da-9db7-ffe232b0508b" />
+
 
 #### 요청 예시
 ```json
@@ -52,8 +53,7 @@
 
 ### 자연어 쿼리 서비스
 **Endpoint:** `POST /generation/query`
-<img width="1022" alt="image" src="https://github.com/user-attachments/assets/4a601629-9bd9-488c-8e32-081edf4dfd37" />
-
+<img width="709" alt="image" src="https://github.com/user-attachments/assets/b795941f-4d09-41fb-8a50-8c5197b3675e" />
 
 #### 요청 예시
 ```json
@@ -103,9 +103,7 @@
 
 ### 공구 매력도 평가
 **Endpoint:** `GET /generation/adorable`
-
-<img width="804" alt="image" src="https://github.com/user-attachments/assets/fc406de0-a9a5-4ec6-ad8b-0282b9a5280c" />
-
+<img width="892" alt="image" src="https://github.com/user-attachments/assets/40ad4bb5-6269-4e82-b30e-cc1c203fc3a9" />
 
 #### 요청 예시
 ```json
