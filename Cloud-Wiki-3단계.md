@@ -86,6 +86,21 @@ main → stage → dev → feature
 #### 시퀀스 다이어그램
 ![image](https://github.com/user-attachments/assets/a5971899-fe70-4b2c-a680-4f1b758855bc)
 
+<h3>배포 트리거 조건</h3>
+
+조건 | 동작
+-- | --
+dev 브랜치 push | 개발 서버(GCP VM)로 자동 배포
+stage 브랜치 merge | QA 서버(GCP VM)로 자동 배포
+main 브랜치에 태그 push | 운영 서버로 수동 승인 후 배포 (v* 형식의 태그만 허용)
+
+
+<ul>
+<li>GitHub Actions Workflow 파일 내부에서 <code>on.push.branches</code> 또는 <code>on.push.tags</code> 조건으로 설정</li>
+<li>운영 배포의 경우 <code>workflow_dispatch</code>를 추가해 수동 승인 가능</li>
+</ul>
+<!-- notionvc: f2589774-b900-4428-ac0a-6338af86da93 -->
+
 ---
 
 ## 4. 워크플로우 구성 명세 (서비스별)
@@ -199,6 +214,20 @@ jobs:
             pkill uvicorn || true
             nohup uvicorn main:app --host 0.0.0.0 --port 8000 &
 ```
+
+---
+### 롤백 전략
+
+- 각 서비스는 `previous/` 디렉토리 또는 이전 JAR/WHL/HTML 백업을 유지
+- 헬스체크 실패 시 이전 버전으로 자동 복귀
+- 서비스 운영 중 문제가 발생하면 수동 롤백도 가능 (`rollback.sh` 스크립트 제공 예정)
+
+---
+
+### 배포 후 알림 및 도메인 연결 유지
+
+- 배포 성공/실패 여부를 GitHub Actions Slack 또는 Discord Webhook으로 알림 전송
+- `gabia` 도메인은 항상 Blue 또는 Green 중 active 상태의 서버와 연결됨 (DNS 미변경)
 
 ---
 
