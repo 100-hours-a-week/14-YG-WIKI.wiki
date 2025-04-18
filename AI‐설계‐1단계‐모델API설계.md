@@ -15,7 +15,7 @@
 ```
 
 - **필수**
-  - `url`: String
+  - `url`: string
 - **선택**
   - (없음)
 
@@ -68,7 +68,7 @@
 ```
 
 - **필수**
-  - `query`: String
+  - `query`: string
 - **선택**
   - (없음)
 
@@ -103,7 +103,7 @@
 
 ### 공구 매력도 평가
 **Endpoint:** `GET /generation/adorable`
-<img width="892" alt="image" src="https://github.com/user-attachments/assets/40ad4bb5-6269-4e82-b30e-cc1c203fc3a9" />
+<img width="744" alt="image" src="https://github.com/user-attachments/assets/9c998fc3-8b27-4b8a-80e2-7ed31bf2c255" />
 
 #### 요청 예시
 ```json
@@ -119,14 +119,14 @@
 ```
 
 - **필수**
-  - `title`: String  
-  - `name`: String  
+  - `title`: string  
+  - `name`: string  
   - `price`: int  
   - `totalAmount`: int  
   - `unitAmount`: int  
-  - `description`: text  
+  - `description`: string  
 - **선택**
-  - `url`: String
+  - `url`: string
 
 #### 응답 예시
 
@@ -143,14 +143,6 @@
 ```
 <img width="1393" alt="image" src="https://github.com/user-attachments/assets/66b0200a-6b0b-4964-82b1-d012327222da" />
 
-- 등급 기준:
-  - 0~4 : FFF  
-  - 5~19 : E  
-  - 20~39 : D  
-  - 40~59 : C  
-  - 60~79 : B  
-  - 80~95 : A  
-  - 96~100 : SSS
 
 **400 Bad Request**
 ```json
@@ -177,7 +169,7 @@
 #### 요청 예시
 ```json
 {
-  "message": "ㅋㅋ 신들 이걸 왜사냐"
+  "message": "ㅋㅋ 바보들 이걸 왜사냐"
 }
 ```
 ```json
@@ -187,7 +179,7 @@
 ```
 
 - **필수**
-  - `message`: String
+  - `message`: string
 - **선택**
   - (없음)
 
