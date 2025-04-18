@@ -117,7 +117,6 @@
   "url": "https://..."
 }
 ```
-
 - **필수**
   - `title`: string  
   - `name`: string  
@@ -141,7 +140,7 @@
   }
 }
 ```
-<img width="1393" alt="image" src="https://github.com/user-attachments/assets/66b0200a-6b0b-4964-82b1-d012327222da" />
+<img width="1396" alt="image" src="https://github.com/user-attachments/assets/8cdeae27-da05-4038-af63-cd2ee970e536" />
 
 
 **400 Bad Request**
