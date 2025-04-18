@@ -170,11 +170,9 @@
 
 ---
 
-### 익명 채팅방 감시
+### 익명 채팅방 모더레이션
 **Endpoint:** `POST /generation/moderation`
-
-<img width="610" alt="image" src="https://github.com/user-attachments/assets/57c294eb-9bcd-4279-9b76-82cdd0193ee6" />
-
+<img width="1127" alt="image" src="https://github.com/user-attachments/assets/880aaa52-bf02-4cc0-b478-f48df771c3a2" />
 
 #### 요청 예시
 ```json
