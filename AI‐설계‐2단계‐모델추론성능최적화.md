@@ -1,6 +1,7 @@
 ### 기능 #1 url을 전달받아 해당 상품정보 요약
 - 공고글 작성 페이지에서 상품정보가 들어있는 url을 받으면 상세 내용 입력칸에 상품정보를 요약해서 제공하는 기능
 
+#### Model Architecture
 ```mermaid
 flowchart LR
     classDef default fill:#f2f0ff,color:#000000
