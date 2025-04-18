@@ -2,7 +2,7 @@
 - [🏠 Home](Home)
 - [🗺️ Roadmap](Roadmap)
 - [🔭 Vision](Vision)
-- [📌 Product Backlog](Product--Backlog)
+- <a href="/14-YG-WIKI/wiki/Product-Backlog">📌 Product Backlog</a>
 - [🚧 Sprint Backlog](Sprint---Backlog)
 - [🗓️ Sprint Planning](Sprint---Planning)
 
