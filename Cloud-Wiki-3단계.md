@@ -11,7 +11,7 @@
 
 ## 1. CD 적용 범위 및 브랜치 전략
 
-### ✅ 브랜치 전략
+### 브랜치 전략
 
 ```
 main → stage → dev → feature
@@ -24,7 +24,19 @@ main → stage → dev → feature
 | `dev` | 통합 개발 브랜치 | **dev** |
 | `feature/*` | 개별 기능 개발 브랜치 | X (배포 없음) |
 
-### ✅ CD 적용 범위
+1. **개발 효율성과 독립성**
+    - 각 개발자가 `feature/*` 브랜치에서 독립적으로 작업함으로써 충돌을 줄이고, 빠르게 기능을 구현할 수 있음.
+    - `dev` 브랜치를 통해 통합 테스트를 수행하고, 코드 리뷰를 거친 후에만 상위 브랜치(`stage`, `main`)로 병합되도록 하여 코드 품질을 유지함.
+2. **배포 안정성 확보** 
+    - `stage` 브랜치는 운영 직전 환경으로서 최종 QA를 수행할 수 있는 안정적인 중간 단계를 제공함.
+    - 실제 `main` 배포는 태그 푸시와 수동 승인 후 진행되므로 실수로 인한 배포 리스크를 줄임.
+3. 자동화 흐름과 명확한 배포 타이밍 구현 
+    - 브랜치별로 배포 대상 환경이 명확히 매핑되어 있어 자동화된 CD 파이프라인 구현이 용이함.
+        - `dev` 브랜치 → 개발 서버 자동 배포
+        - `stage` 브랜치 → QA 서버 자동 배포
+        - `main` 브랜치 → 운영 서버 수동 배포
+
+### CD 적용 범위
 
 | 환경 | 방식 | 설명 |
 |------|------|------|
@@ -45,7 +57,7 @@ main → stage → dev → feature
 | **Rolling Update** | 인스턴스를 순차 교체 | 자원 절약 | 롤백 어렵고 중간 상태 존재 | 쿠버네티스 기반 |
 | **Recreate** | 기존 중단 후 새로 배포 | 구현 쉬움 | 다운타임 발생 | 테스트 또는 내부 QA |
 
-### ✅ Blue-Green 전략 선택 이유
+### Blue-Green 전략 선택 이유
 
 | 이유 | 설명 |
 |------|------|
@@ -58,7 +70,7 @@ main → stage → dev → feature
 
 ## 3. CD 파이프라인 설계
 
-### 🧱 인프라 구조 요약
+### 인프라 구조 요약
 
 | 서비스 | 배포 대상 | 방식 |
 |--------|------------|--------|
@@ -66,7 +78,7 @@ main → stage → dev → feature
 | BE (Spring Boot) | GCP VM + systemd | JAR 복사 후 서비스 재시작 |
 | AI (FastAPI) | GCP VM + uvicorn | .whl 설치 후 프로세스 재시작 |
 
-### 📦 배포 흐름
+### 배포 흐름
 #### 플로우 차트
 ![image](https://github.com/user-attachments/assets/375453c5-4fd5-48b6-b9a5-048d78844d22)
 
@@ -78,7 +90,7 @@ main → stage → dev → feature
 
 ## 4. 워크플로우 구성 명세 (서비스별)
 
-### 🟦 Frontend (`.github/workflows/deploy.yml`)
+### Frontend (`.github/workflows/deploy.yml`)
 ```yaml
 name: FE Deploy
 
@@ -110,7 +122,7 @@ jobs:
           target: "/var/www/html"
 ```
 
-### 🟨 Backend (`.github/workflows/deploy.yml`)
+### Backend (`.github/workflows/deploy.yml`)
 ```yaml
 name: BE Deploy
 
@@ -146,7 +158,7 @@ jobs:
           script: sudo systemctl restart spring-app
 ```
 
-### 🟩 AI (`.github/workflows/deploy.yml`)
+### AI (`.github/workflows/deploy.yml`)
 ```yaml
 name: AI Deploy
 
