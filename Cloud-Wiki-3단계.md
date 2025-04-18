@@ -96,7 +96,7 @@ main 브랜치에 태그 push | 운영 서버로 수동 승인 후 배포 (v* �
 
 
 <ul>
-<li>GitHub Actions Workflow 파일 내부에서 <code>on.push.branches</code> 또는 <code>on.push.tags</code> 조건으로 설정</li>
+<li>GitHub Actions Workflow 파일 내부에서 <code>on.push.branches</code> 조건으로 설정</li>
 <li>운영 배포의 경우 <code>workflow_dispatch</code>를 추가해 수동 승인 가능</li>
 </ul>
 <!-- notionvc: f2589774-b900-4428-ac0a-6338af86da93 -->
