@@ -1,6 +1,30 @@
 ### 기능 #1 url을 전달받아 해당 상품정보 요약
 - 공고글 작성 페이지에서 상품정보가 들어있는 url을 받으면 상세 내용 입력칸에 상품정보를 요약해서 제공하는 기능
 
+```mermaid
+flowchart LR
+    classDef default fill:#f2f0ff,color:#000000
+    classDef first fill-opacity:0
+    classDef last fill:#bfb6fc
+
+    __start__([__start__]):::first
+    fetch_url([fetch_url])
+    clean_text([clean_text])
+    split_text([split_text])
+    embed_texts([embed_texts])
+    vector_search([vector_search])
+    generate_summary([generate_summary])
+    __end__([__end__]):::last
+
+    __start__ --> fetch_url
+    fetch_url --> clean_text
+    clean_text --> split_text
+    split_text --> embed_texts
+    embed_texts --> vector_search
+    vector_search --> generate_summary
+    generate_summary -- "regenerate" --> vector_search
+    generate_summary -- "end" --> __end__
+```
  
 <details>
 <summary>서빙할 모델 서칭</summary>
