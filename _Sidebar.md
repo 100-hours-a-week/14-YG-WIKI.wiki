@@ -2,7 +2,7 @@
 - [🏠 Home](Home)
 - [🗺️ Roadmap](Roadmap)
 - [🔭 Vision](Vision)
-- [📌 Product Backlog](Product---Backlog)
+- [📌 Product Backlog](Product-Backlog)
 - [🚧 Sprint Backlog](Sprint-Backlog)
 - [🗓️ Sprint Planning](Sprint-Planning)
 
