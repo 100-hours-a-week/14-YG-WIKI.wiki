@@ -2,9 +2,9 @@
 - [🏠 Home](Home)
 - [🗺️ Roadmap](Roadmap)
 - [🔭 Vision](Vision)
-- <a href="/14-YG-WIKI/wiki/Product-Backlog">📌 Product Backlog</a>
-- [🚧 Sprint Backlog](Sprint---Backlog)
-- [🗓️ Sprint Planning](Sprint---Planning)
+- [📌 Product Backlog](Product-Backlog)
+- [🚧 Sprint Backlog](Sprint-Backlog)
+- [🗓️ Sprint Planning](Sprint-Planning)
 
 # 🌩️ Cloud Wiki
 - [🌩️ Cloud Wiki 1단계](Cloud-Wiki-1단계)
