@@ -102,7 +102,7 @@
 ---
 
 ### 공구 매력도 평가
-**Endpoint:** `GET /generation/adorable`
+**Endpoint:** `POST /generation/adorable`
 <img width="744" alt="image" src="https://github.com/user-attachments/assets/9c998fc3-8b27-4b8a-80e2-7ed31bf2c255" />
 
 #### 요청 예시
