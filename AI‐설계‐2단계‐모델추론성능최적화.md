@@ -27,7 +27,7 @@ flowchart LR
     generate_summary -- "end" --> __end__
 ```
 - Tset : OpenAI gpt-4o-mini
-- MVP :  GCP Vertex AI chat-bison@001
+- MVP :  GCP Vertex AI chat-bison@001 (테스트 중)
 - After : 미정
 
 <details>
