@@ -16,7 +16,7 @@
   - 선택 필드 → `NULL`  
 - **기본값(default)**:  
   - 수치형 → `0`  
-  - BOOLEAN → `false` 또는 `true`  
+  - BOOLEAN → `false`  
   - ENUM → 첫 번째 값  
 - **문자열 길이(VARCHAR)**: 저장할 최대 길이(이모지, URL, 설명 등)를 고려해 설정.
 - **주석(Comment)**: 컬럼 설명에 저장 목적·제약·단위 등을 명확히 기술.
