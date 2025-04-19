@@ -145,7 +145,7 @@
 | 주문 아이디 (PK)   | id              | INT UNSIGNED                    | NOT NULL  | PK                                                                                      |
 | 유저 아이디 (FK)    | user_id         | INT UNSIGNED                    | NOT NULL  | FK(User.id). 유저가 존재해야 주문을 할 수 있습니다.                                       |
 | 게시글 아이디 (FK)  | post_id         | INT UNSIGNED                    | NOT NULL  | FK(Post.id). 공구글이 존재해야 해당 공구에 주문이 발생합니다.                             |
-| 주문 상태         | order_status    | VARCHAR(20)                     | NOT NULL  | (`PENDING`, `PAID`) 주문 생성 단계와 결제 완료 여부를 구분합니다.                         |
+| 주문 상태         | order_status    | VARCHAR(20)                     | NOT NULL  | (`PENDING`, `PAID`, `CANCELED`) 주문 생성, 결제 완료, 취소 여부를 구분합니다.                         |
 | 구매 개수         | quantity        | INT UNSIGNED                    | NOT NULL  | 유저가 주문한 상품 개수. UNSIGNED.                                                        |
 | 확인 여부         | confirmation    | ENUM(`CONFIRMED`,`UNCONFIRMED`)| NOT NULL  | 주문 확인 상태를 명확히 구분하기 위해 ENUM 사용.                                         |
 | 생성 시각         | created_at      | TIMESTAMP                       | NOT NULL  | 주문 발생 시점을 기록합니다.                                                             |
