@@ -1,7 +1,6 @@
-# API 명세 설계
 [구글 독스 API 명세](https://docs.google.com/spreadsheets/d/1F32ADK1x6Ey-Ht-vKNqrSAuR5tmRZYKyhWTxhGtHeUE/edit?gid=1657780482#gid=1657780482)
 
-### 상품 상세 설명 생성 (v1 구현예정)
+# 1. 상품 상세 설명 생성 (v1 구현예정)
 **Endpoint:** `POST /generation/description`
 
 <img width="817" alt="image" src="https://github.com/user-attachments/assets/962629c2-7e44-47da-9db7-ffe232b0508b" />
@@ -51,7 +50,7 @@
 
 ---
 
-### 공구 매력도 평가 (v2 구현예정)
+# 2. 공구 매력도 평가 (v2 구현예정)
 **Endpoint:** `POST /generation/adorable`
 <img width="744" alt="image" src="https://github.com/user-attachments/assets/9c998fc3-8b27-4b8a-80e2-7ed31bf2c255" />
 
@@ -111,7 +110,7 @@
 
 ---
 
-### 익명 채팅방 모더레이션 (v3 구현예정)
+# 3. 익명 채팅방 모더레이션 (v3 구현예정)
 **Endpoint:** `POST /generation/moderation`
 <img width="1127" alt="image" src="https://github.com/user-attachments/assets/880aaa52-bf02-4cc0-b478-f48df771c3a2" />
 
@@ -171,7 +170,7 @@
 
 ---
 
-### 챗봇 서비스 (v4 구현예정)
+# 4. 챗봇 서비스 (v4 구현예정)
 **Endpoint:** `POST /generation/query`
 <img width="709" alt="image" src="https://github.com/user-attachments/assets/6905180e-fe7c-414c-9a1f-e4ca1baa20eb" />
 
