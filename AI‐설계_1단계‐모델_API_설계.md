@@ -1,50 +1,5 @@
 [구글 독스 API 명세](https://docs.google.com/spreadsheets/d/1F32ADK1x6Ey-Ht-vKNqrSAuR5tmRZYKyhWTxhGtHeUE/edit?gid=1657780482#gid=1657780482)
 
-# 0. 닉네임 랜덤생성 (v1 구현예정)
-**Endpoint:** `POST /generation/nickname`
-<img width="457" alt="image" src="https://github.com/user-attachments/assets/75a3da79-27f5-446d-b8a2-efb1aef8107b" />
-
-#### 요청 예시
-```json
-{
-  "content": "가나디"
-}
-```
-
-- **필수**
-  - (없음)
-- **선택**
-  - `content`: string *(컨텍스트 정보용)*
-
-#### 응답 예시
-
-**200 OK**
-```json
-{
-  "message": "닉네임이 생성되었습니다.",
-  "data": {
-    "nickname": "맛집 탐방하는펭귄61"
-  }
-}
-```
-<img width="1396" alt="image" src="https://github.com/user-attachments/assets/9d0819a6-593b-4479-b841-f9d526afb4ac" />
-
-
-**400 Bad Request**
-```json
-{
-  "message": "유효하지 않은 요청입니다.",
-  "data": null
-}
-```
-
-**500 Internal Server Error**
-```json
-{
-  "message": "서버에서 오류가 발생했습니다. 잠시 후 다시 시도해주세요.",
-  "data": null
-}
-```
 
 # 1. 상품 상세 설명 생성 (v1 구현예정)
 **Endpoint:** `POST /generation/description`
