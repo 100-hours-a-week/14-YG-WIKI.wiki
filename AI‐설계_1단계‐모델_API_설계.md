@@ -23,10 +23,12 @@
 {
   "message": "닉네임이 생성되었습니다.",
   "data": {
-    "nickname": "운동을 좋아하는 뭉티기14"
+    "nickname": "맛집 탐방하는펭귄61"
   }
 }
 ```
+<img width="1396" alt="image" src="https://github.com/user-attachments/assets/9d0819a6-593b-4479-b841-f9d526afb4ac" />
+
 
 **400 Bad Request**
 ```json
