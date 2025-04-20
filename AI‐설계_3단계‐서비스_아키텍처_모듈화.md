@@ -1,5 +1,3 @@
-# AI 모델 서빙 모듈화를 적용한 서비스 아키텍처 설계
-
 ## 1. 모듈화 적용 후 서비스 아키텍처 다이어그램
 
 <img width="626" alt="image" src="https://github.com/user-attachments/assets/53a33def-8355-4c5a-b317-0b0f7867df1b" />
