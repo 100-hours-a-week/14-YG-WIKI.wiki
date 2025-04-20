@@ -123,7 +123,7 @@ flowchart LR
 [API 설계](https://github.com/100-hours-a-week/14-YG-WIKI/wiki/AI%E2%80%90%EC%84%A4%EA%B3%84_1%EB%8B%A8%EA%B3%84%E2%80%90%EB%AA%A8%EB%8D%B8_API_%EC%84%A4%EA%B3%84)
 
 # 3. 아키텍쳐 설계
-<img width="688" alt="image" src="https://github.com/user-attachments/assets/b637e2b0-c742-4a27-96bf-80bef03515ea" />
+[아키텍처 설계](https://github.com/100-hours-a-week/14-YG-WIKI/wiki/AI%E2%80%90%EC%84%A4%EA%B3%84_3%EB%8B%A8%EA%B3%84%E2%80%90%EC%84%9C%EB%B9%84%EC%8A%A4_%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98_%EB%AA%A8%EB%93%88%ED%99%94)
 
 <!-- notionvc: 2dc370ee-9395-4bf6-a1a6-e5227431b319 -->
 </details>
