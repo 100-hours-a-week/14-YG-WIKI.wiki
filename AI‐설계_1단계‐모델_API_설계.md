@@ -1,7 +1,7 @@
 # API 명세 설계
 [구글 독스 API 명세](https://docs.google.com/spreadsheets/d/1F32ADK1x6Ey-Ht-vKNqrSAuR5tmRZYKyhWTxhGtHeUE/edit?gid=1657780482#gid=1657780482)
 
-### 상품 상세 설명 생성
+### 상품 상세 설명 생성 (v1 구현예정)
 **Endpoint:** `POST /generation/description`
 
 <img width="817" alt="image" src="https://github.com/user-attachments/assets/962629c2-7e44-47da-9db7-ffe232b0508b" />
@@ -51,57 +51,7 @@
 
 ---
 
-### 자연어 쿼리 서비스
-**Endpoint:** `POST /generation/query`
-<img width="709" alt="image" src="https://github.com/user-attachments/assets/b795941f-4d09-41fb-8a50-8c5197b3675e" />
-
-#### 요청 예시
-```json
-{
-  "query": "마이프로틴 공구 검색해줘"
-}
-```
-```json
-{
-  "query": "첫번째 공구 수량 3개로 참가해줘"
-}
-```
-
-- **필수**
-  - `query`: string
-- **선택**
-  - (없음)
-
-#### 응답 예시
-
-**200 OK**
-```json
-{
-  "message": "요청하신 자연어 쿼리를 성공적으로 처리했습니다."
-}
-```
-<img width="1393" alt="image" src="https://github.com/user-attachments/assets/a325973a-0075-4c71-89b5-1a1104d82f8d" />
-
-- 설명: 해당 API가 다른 백엔드 API를 호출합니다.
-
-**400 Bad Request**
-```json
-{
-  "message": "유효하지 않은 자연어 쿼리입니다."
-}
-```
-- 설명: 어떤 API를 호출할 지 판단하지 못한 경우입니다.
-
-**500 Internal Server Error**
-```json
-{
-  "message": "서버에서 오류가 발생했습니다. 잠시 후 다시 시도해주세요."
-}
-```
-
----
-
-### 공구 매력도 평가
+### 공구 매력도 평가 (v2 구현예정)
 **Endpoint:** `POST /generation/adorable`
 <img width="744" alt="image" src="https://github.com/user-attachments/assets/9c998fc3-8b27-4b8a-80e2-7ed31bf2c255" />
 
@@ -161,7 +111,7 @@
 
 ---
 
-### 익명 채팅방 모더레이션
+### 익명 채팅방 모더레이션 (v3 구현예정)
 **Endpoint:** `POST /generation/moderation`
 <img width="1127" alt="image" src="https://github.com/user-attachments/assets/880aaa52-bf02-4cc0-b478-f48df771c3a2" />
 
@@ -216,5 +166,55 @@
 {
   "message": "서버 내부 오류가 발생했습니다. 잠시 후 다시 시도해주세요.",
   "data": null
+}
+```
+
+---
+
+### 챗봇 서비스 (v4 구현예정)
+**Endpoint:** `POST /generation/query`
+<img width="709" alt="image" src="https://github.com/user-attachments/assets/6905180e-fe7c-414c-9a1f-e4ca1baa20eb" />
+
+#### 요청 예시
+```json
+{
+  "query": "마이프로틴 공구 검색해줘"
+}
+```
+```json
+{
+  "query": "첫번째 공구 수량 3개로 참가해줘"
+}
+```
+
+- **필수**
+  - `query`: string
+- **선택**
+  - (없음)
+
+#### 응답 예시
+
+**200 OK**
+```json
+{
+  "message": "요청하신 자연어 쿼리를 성공적으로 처리했습니다."
+}
+```
+<img width="1401" alt="image" src="https://github.com/user-attachments/assets/e3d53719-2c6f-4ac5-9576-612505ae2bec" />
+
+- 설명: 해당 API가 다른 백엔드 API를 호출합니다.
+
+**400 Bad Request**
+```json
+{
+  "message": "유효하지 않은 자연어 쿼리입니다."
+}
+```
+- 설명: 어떤 API를 호출할 지 판단하지 못한 경우입니다.
+
+**500 Internal Server Error**
+```json
+{
+  "message": "서버에서 오류가 발생했습니다. 잠시 후 다시 시도해주세요."
 }
 ```
