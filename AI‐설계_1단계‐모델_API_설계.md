@@ -199,7 +199,7 @@
   "message": "요청하신 자연어 쿼리를 성공적으로 처리했습니다."
 }
 ```
-<img width="1401" alt="image" src="https://github.com/user-attachments/assets/e3d53719-2c6f-4ac5-9576-612505ae2bec" />
+<img width="1399" alt="image" src="https://github.com/user-attachments/assets/c748a238-357c-4554-ae7a-dc6c068fa99d" />
 
 - 설명: 해당 API가 다른 백엔드 API를 호출합니다.
 
