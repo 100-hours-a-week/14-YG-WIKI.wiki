@@ -1,5 +1,5 @@
 # API 명세 설계
-[구글독스-API-명세](https://docs.google.com/spreadsheets/d/1F32ADK1x6Ey-Ht-vKNqrSAuR5tmRZYKyhWTxhGtHeUE/edit?gid=1657780482#gid=1657780482)
+[구글 독스 API 명세](https://docs.google.com/spreadsheets/d/1F32ADK1x6Ey-Ht-vKNqrSAuR5tmRZYKyhWTxhGtHeUE/edit?gid=1657780482#gid=1657780482)
 
 ### 상품 상세 설명 생성
 **Endpoint:** `POST /generation/description`
