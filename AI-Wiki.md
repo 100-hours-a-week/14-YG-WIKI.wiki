@@ -120,7 +120,7 @@ flowchart LR
 
 
 # 2. 모델 API 설계
-[API 설계](https://github.com/100-hours-a-week/14-YG-WIKI/wiki/AI%E2%80%90%EC%84%A4%EA%B3%84%E2%80%901%EB%8B%A8%EA%B3%84%E2%80%90%EB%AA%A8%EB%8D%B8API%EC%84%A4%EA%B3%84)
+[API 설계](https://github.com/100-hours-a-week/14-YG-WIKI/wiki/AI%E2%80%90%EC%84%A4%EA%B3%84_1%EB%8B%A8%EA%B3%84%E2%80%90%EB%AA%A8%EB%8D%B8_API_%EC%84%A4%EA%B3%84)
 
 # 3. 아키텍쳐 설계
 <img width="688" alt="image" src="https://github.com/user-attachments/assets/b637e2b0-c742-4a27-96bf-80bef03515ea" />
