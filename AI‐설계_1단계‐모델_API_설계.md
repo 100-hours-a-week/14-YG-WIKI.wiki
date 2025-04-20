@@ -1,6 +1,6 @@
 [구글 독스 API 명세](https://docs.google.com/spreadsheets/d/1F32ADK1x6Ey-Ht-vKNqrSAuR5tmRZYKyhWTxhGtHeUE/edit?gid=1657780482#gid=1657780482)
 
-# 0. 닉네임 랜덤생성
+# 0. 닉네임 랜덤생성 (v1 구현예정)
 **Endpoint:** `POST /generation/nickname`
 <img width="457" alt="image" src="https://github.com/user-attachments/assets/75a3da79-27f5-446d-b8a2-efb1aef8107b" />
 
