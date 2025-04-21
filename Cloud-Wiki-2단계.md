@@ -166,20 +166,14 @@ GitHub Actions는 초기 인프라와 개발 구조에서 **가장 낮은 비�
 [결과 저장 및 Slack 알림 (예정)]
 ```
 
-| 이벤트 | 수행 작업 |
+| 브랜치 | 작업 |
 |--------|-----------|
-| `main` 브랜치 push | 정식 CI 수행 (build + test + artifact 생성) |
-| PR 생성 시 | 테스트 및 린트만 수행 (품질 검증) |
+| main | 전체 테스트, 커버리지, 아티팩트 생성 |
+| release | - 최종 품질 검증(단위 테스트 + 커버리지 측정)<br/>- 커버리지 결과를 **풀스택 담당자에게 전달 (Slack/Discord Webhook)** |
+| dev, feature/* |   - **Lint만 수행**<br/>- 개인적으론 린트는 로컬에서 수행하는 것이 바람직하나, 최소한의 자동 체크만 남겨둠 |
 
----
-
-## 브랜치 전략 연계
-
-| 브랜치 | 목적 | 수행 내용 |
-|--------|------|------------|
-| `main` | 운영용 | 전체 빌드 및 배포 대상 생성 |
-| `dev`, `feature/*` | 기능 개발용 | 린트 및 테스트만 수행 |
-
+> 린트는 로컬에서 진행하는 것을 목표로 함 : 커밋이 지저분해짐 / pritier 같은 확장 프로그램으로 충분히 대체 가능.<br/>
+> 위와 같은 트리거 조건이 있는 이유 : 불필요한 테스트 최소화 / 테스트 단위를 운영 단위에서만 돌려서 개발 속도를 올림
 ---
 
 ## 워크플로우 구성 명세
@@ -190,36 +184,43 @@ name: CI - Frontend
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main" ]  # main 브랜치 푸시 시 실행
   pull_request:
-    branches: [ "main", "dev" ]
+    branches: [ "main", "dev" ]  # PR이 main 또는 dev로 생성될 때 실행
 
 jobs:
   frontend-ci:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-latest  # Ubuntu 최신 버전에서 실행
 
     steps:
       - name: Checkout
+        # 저장소의 코드를 체크아웃 (가져오기)
         uses: actions/checkout@v3
 
       - name: Setup Node
+        # Node.js 18 버전 설치
         uses: actions/setup-node@v3
         with:
           node-version: "18"
 
       - name: Install dependencies
+        # 의존성 설치 (CI 환경에 적합한 npm ci 사용)
         run: npm ci
 
       - name: Lint
+        # 코드 스타일 검사 (ESLint 등)
         run: npm run lint
 
       - name: Test
+        # 유닛 테스트 실행 및 커버리지 리포트 생성
         run: npm run test -- --coverage
 
       - name: Build
+        # 프론트엔드 앱 빌드 (dist/ 생성)
         run: npm run build
 
       - name: Upload artifact
+        # dist/ 폴더를 빌드 결과물로 업로드
         uses: actions/upload-artifact@v3
         with:
           name: frontend-dist
@@ -242,25 +243,30 @@ jobs:
 
     steps:
       - name: Checkout
+        # 저장소 코드 가져오기
         uses: actions/checkout@v3
 
       - name: Set up JDK
+        # Java 17 (Temurin 배포판) 설치
         uses: actions/setup-java@v3
         with:
           distribution: 'temurin'
           java-version: '17'
 
       - name: Grant permission to Gradle
+        # Gradle 실행 권한 부여 (권한 오류 방지)
         run: chmod +x gradlew
 
       - name: Build with Gradle
+        # 프로젝트 빌드 (테스트 포함)
         run: ./gradlew build
 
       - name: Upload JAR
+        # 빌드된 JAR 파일을 아티팩트로 업로드
         uses: actions/upload-artifact@v3
         with:
           name: backend-jar
-          path: build/libs/*.jar
+          path: build/libs/*.jar4
 ```
 
 ### ai repo
@@ -279,28 +285,39 @@ jobs:
 
     steps:
       - name: Checkout
+        # 저장소 코드 체크아웃
         uses: actions/checkout@v3
 
       - name: Set up Python
+        # Python 3.10 환경 설정
         uses: actions/setup-python@v4
         with:
           python-version: "3.10"
 
       - name: Install build tools
+        # 빌드 도구 설치 (pip + build 패키지)
         run: |
           python -m pip install --upgrade pip
           pip install build
 
       - name: Build wheel
+        # 파이썬 패키지 빌드 (.whl 파일 생성)
         run: python -m build
 
       - name: Upload .whl
+        # 생성된 .whl 파일 업로드
         uses: actions/upload-artifact@v3
         with:
           name: fastapi-whl
           path: dist/*.whl
 ```
 
+
+> 현재 프론트엔드, 백엔드, AI는 각각 별도의 저장소로 분리되어 있으며,
+CI 파이프라인 또한 독립적으로 병렬 실행됨.
+GitHub Actions 내에서는 각 .yml 파일이 각 서비스 단위로 작동하며, 서로의 실행과 무관하게 개별 커밋이나 PR에 따라 병렬로 처리됨.
+
+⸻
 
 ---
 
