@@ -1,6 +1,7 @@
 # 뭉치면산다 ERD
 
 ## ERD 작성 기준
+- **테이블명**: snake_case, 영문 소문자로 작성.
 - **컬럼명**: snake_case, 영문 소문자로 작성.
 - **기본키(PK)**: 모든 테이블에 `id INT UNSIGNED AUTO_INCREMENT NOT NULL` 형태로 추가.
 - **외래키(FK)**: `[참조테이블명]_id INT UNSIGNED NOT NULL`으로 작성, FK 제약조건 명시.
@@ -96,8 +97,8 @@
 | 조회 수               | view_count           | INT UNSIGNED    | NOT NULL  | 기본 0, 음수 불가 → UNSIGNED. 불필요한 JOIN 방지를 위해 컬럼으로 관리합니다.                                       |
 | 참여자 수             | participant_count    | INT UNSIGNED    | NOT NULL  | 실제 주문 완료된 유저 수 집계용. 기본 0, UNSIGNED.                                                                  |
 | 진행 상태             | post_status          | VARCHAR(30)     | NOT NULL  | `OPEN`(공구 중), `CLOSED`(공구 마감), `ENDED`(공구 종료).                                                             |
+| 픽업 일자 변경 사유    | pickup_change_reason | VARCHAR(255) | NULL      | 픽업 일자 변경 시 사유 저장용(필수 작성) → 알림 발송 자료로 사용합니다.                                                     |
 | 생성 시각             | created_at           | TIMESTAMP       | NOT NULL  | 생성 시점을 기록합니다.                                                                                           |
-| 픽업 일자 변경 사유    | date_modification_reason | VARCHAR(255) | NULL      | 픽업 일자 변경 시 사유 저장용 → 알림 발송 자료로 사용합니다.                                                     |
 | 수정 시각             | modified_at          | TIMESTAMP       | NOT NULL  | 생성 시에도 동시 업데이트 → NOT NULL.                                                                              |
 | 삭제 시각             | deleted_at           | TIMESTAMP       | NULL      | 소프트 삭제 플래그 겸 삭제 시각 기록용입니다.                                                                      |
 
@@ -110,8 +111,8 @@
 | 이미지 아이디 (PK) | id              | INT UNSIGNED     | NOT NULL  | PK                                                                                          |
 | 게시글 아이디 (FK) | post_id         | INT UNSIGNED     | NOT NULL  | FK(Post.id). 해당 공구글이 존재해야 이미지를 삽입할 수 있습니다.                             |
 | 이미지 URL        | image_url             | VARCHAR(512)     | NOT NULL  | 보안 토큰 포함 URL이 길어질 수 있어 512자로 제한했습니다.                                     |
-| 리사이즈 Image URL | resized_image_url     | VARCHAR(512)     | NULL      | 초과 크기 이미지 리사이즈 후 저장용입니다.                                                   |
-| 순서              | order_number    | INT UNSIGNED     | NOT NULL  | 공구글 내 이미지 표시 순서를 관리합니다. 기본 0.                                            |
+| 리사이즈 Image URL | image_url_resized     | VARCHAR(512)     | NULL      | 초과 크기 이미지 리사이즈 후 저장용입니다.                                                   |
+| 순서              | image_seq_no   | INT UNSIGNED     | NOT NULL  | 공구글 내 이미지 표시 순서를 관리합니다. 기본 0.                                            |
 | 썸네일 여부        | thumbnail       | BOOLEAN          | NOT NULL  | 썸네일 이미지인 경우 `true`, 아니면 `false`로 설정합니다.                                    |
 
 ---
@@ -123,7 +124,7 @@
 | 역할 아이디 (PK) | id         | INT UNSIGNED   | NOT NULL  | PK                                                                                                |
 | 유저 아이디 (FK)  | user_id    | INT UNSIGNED   | NOT NULL  | FK(User.id). 유저가 존재해야 역할을 부여할 수 있습니다.                                            |
 | 게시글 아이디 (FK)| post_id    | INT UNSIGNED   | NOT NULL  | FK(Post.id). 공구글이 존재해야 해당 유저의 역할을 지정할 수 있습니다.                              |
-| 역할명           | role       | ENUM           | NOT NULL  | (`HOST`, `PARTICIPANT`, `ADMIN`)로 구분합니다.                                                   |
+| 역할명           | role       | VARCHAR(30)    | NOT NULL  | (`HOST`, `PARTICIPANT`, `ADMIN`)로 구분합니다.                                                   |
 
 ---
 
@@ -158,10 +159,10 @@
 | ----------------- | ----------------- | -------------- | --------- | --------------------------------------------------------------------------------------------------------- |
 | 결제 아이디 (PK)   | id                | INT UNSIGNED   | NOT NULL  | PK                                                                                                         |
 | 주문 아이디 (FK)    | order_id          | INT UNSIGNED   | NOT NULL  | FK(Order.id). 특정 주문에 대한 결제 정보이므로 FK로 연결했습니다.                                           |
-| 결제 수단          | payment_method    | VARCHAR(20)    | NOT NULL  | PG사 공통 코드 길이 20자 이내 → 20자로 제한했습니다.                                                       |
-| 결제 키            | payment_key       | VARCHAR(100)   | NOT NULL  | TossPayments paymentKey, KakaoPay TID 등 고유 식별자. 최대 50자 수준 → 100자로 잡아 넉넉히 설정했습니다.    |
-| 결제 금액          | paid_amount       | INT UNSIGNED   | NOT NULL  | 원화 단위(정수)로 저장합니다.                                                                               |
-| 결제 상태          | payment_status    | VARCHAR(20)    | NOT NULL  | (`PENDING`, `SUCCESS`, `FAILED`, `CANCELED`) 등 유연하게 확장 가능하도록 VARCHAR로 지정했습니다.            |
+| 결제 수단          | method    | VARCHAR(20)    | NOT NULL  | PG사 공통 코드 길이 20자 이내 → 20자로 제한했습니다.                                                       |
+| 결제 키            | key       | VARCHAR(100)   | NOT NULL  | TossPayments paymentKey, KakaoPay TID 등 고유 식별자. 최대 50자 수준 → 100자로 잡아 넉넉히 설정했습니다.    |
+| 결제 금액          | amount       | INT UNSIGNED   | NOT NULL  | 원화 단위(정수)로 저장합니다.                                                                               |
+| 결제 상태          | status    | VARCHAR(20)    | NOT NULL  | (`PENDING`, `SUCCESS`, `FAILED`, `CANCELED`) 등 유연하게 확장 가능하도록 VARCHAR로 지정했습니다.            |
 
 ---
 
