@@ -318,6 +318,26 @@ nohup java -jar mock_backend.jar > spring.log 2>&1 &
 | 서버 배포 | `scp`, `nohup` | SSH, Termius | 3~5분 |
 | 로그 확인 | `tail -f`, Chrome | - | 2분 |
 
+
+## 수작업 배포 절차 - 단계별 담당자 
+
+단계 | 작업 내용 | 담당자 | 사용 도구 | 예상 소요 시간
+-- | -- | -- | -- | --
+1 | Spring Boot `.jar` 빌드 | 백엔드 담당자 (lucy, kane) | VSCode, Gradle (`./gradlew build`) | 약 2분
+2 | React 정적 파일 빌드 (`dist/`) | 프론트엔드 담당자 (jina) | VSCode, Vite (`npm run build`) | 약 1분
+3 | FastAPI `.whl` 빌드 및 실행 준비 | AI 담당자 (tony, millo) | Python, `setup.py`, pip | 약 1~2분
+4 | `.jar`, `dist/`, `.whl` 파일 서버에 업로드 | 클라우드 담당자 (mello, sally) | Termius (SFTP), `scp` | 약 3~5분
+5 | SSH 접속 및 기존 프로세스 종료 | 클라우드 담당자 (mello, sally) | SSH, `ps -ef`, `kill -9 PID` | 약 1분
+6 | Spring / React / FastAPI 새 버전 실행 | 클라우드 담당자 (mello, sally) | `java -jar`, `python main.py`, `serve dist` | 약 2분
+7 | 브라우저를 통해 정상 작동 확인 (UI & API) | 프론트/백엔드 담당자 (jina, lucy, kane) | Chrome, Postman 등 | 약 2~3분
+8 | 로그 모니터링 및 에러 확인 | 클라우드 담당자 (mello, sally) | `tail -f`, `journalctl`, `spring.log` | 필요 시 진행
+
+
+<p><strong>총 예상 소요 시간: 약 10~15분</strong></p>
+<p><strong>서비스 중단 예상 시간: 약 3~5분</strong></p>
+<p><em>(서버 재시작 타이밍 기준)</em></p>
+<!-- notionvc: 4c629173-5b5d-4ed6-b3b4-f29fddd0e3b1 -->
+
 ## 배포 체크리스트
 
 - [ ] React dist 생성
