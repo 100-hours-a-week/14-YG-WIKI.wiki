@@ -111,24 +111,24 @@ name: FE Deploy
 
 on:
   push:
-    branches: [dev, stage]
+    branches: [dev, stage]  # dev, stage 브랜치에 push되면 자동 배포
   push:
     tags:
-      - "v*"
+      - "v*"  # main 브랜치에 v* 태그 push 시 수동 승인 배포
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v3  # 저장소 코드 체크아웃
+      - uses: actions/setup-node@v3  # Node.js 설정
         with:
           node-version: '18'
       - run: |
-          npm ci
-          npm run build
-      - uses: appleboy/scp-action@v0.1.3
+          npm ci  # 의존성 설치
+          npm run build  # 정적 파일 빌드
+      - uses: appleboy/scp-action@v0.1.3  # dist 파일 서버에 전송
         with:
           host: ${{ secrets.FE_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
@@ -157,15 +157,15 @@ jobs:
       - uses: actions/setup-java@v3
         with:
           java-version: '17'
-      - run: ./gradlew clean build
-      - uses: appleboy/scp-action@v0.1.3
+      - run: ./gradlew clean build  # 빌드 및 테스트
+      - uses: appleboy/scp-action@v0.1.3  # jar 전송
         with:
           host: ${{ secrets.BE_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           source: "build/libs/*.jar"
           target: "/home/ubuntu/app.jar"
-      - uses: appleboy/ssh-action@v1.0.0
+      - uses: appleboy/ssh-action@v1.0.0  # systemd 재시작
         with:
           host: ${{ secrets.BE_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
@@ -194,16 +194,16 @@ jobs:
         with:
           python-version: '3.10'
       - run: |
-          pip install -r requirements.txt
-          python setup.py bdist_wheel
-      - uses: appleboy/scp-action@v0.1.3
+          pip install -r requirements.txt  # 의존성 설치
+          python setup.py bdist_wheel  # wheel 빌드
+      - uses: appleboy/scp-action@v0.1.3  # .whl 전송
         with:
           host: ${{ secrets.AI_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           source: "dist/*.whl"
           target: "/home/ubuntu/"
-      - uses: appleboy/ssh-action@v1.0.0
+      - uses: appleboy/ssh-action@v1.0.0  # uvicorn 프로세스 재시작
         with:
           host: ${{ secrets.AI_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
