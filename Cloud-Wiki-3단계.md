@@ -317,6 +317,34 @@ jobs:
 ```
 
 ---
+
+## 알림 전략
+> 🔔 알림 전략
+
+### ❗ 왜 알람은 CD에만 넣었는가?
+
+- CI는 PR, 커밋, 푸시 등으로 인해 **너무 자주 실행됨**
+- 개발 중 발생하는 잦은 실패는 실질적인 운영 이슈가 아님
+- 불필요한 Slack/Discord 알림은 팀에 **피로감**을 유발
+- CD는 실제 배포이므로 **성공/실패 모두가 중요한 이벤트** → 알람 필수
+
+### ✅ 알림 도입 위치
+
+- **CD 파이프라인의 마지막 step**에서 전송
+- 성공/실패 메시지를 함께 출력
+
+### 💬 사용 도구 예시
+
+- Slack Webhook:
+  ```yaml
+  - name: Send Slack Notification
+    uses: rtCamp/action-slack-notify@v2
+    env:
+      SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
+      SLACK_COLOR: good
+      SLACK_MESSAGE: "✅ [BE] 배포 완료 (main - v1.0.0)"
+
+---
 ### 롤백 전략
 
 - 각 서비스는 `previous/` 디렉토리 또는 이전 JAR/WHL/HTML 백업을 유지
