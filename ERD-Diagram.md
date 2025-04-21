@@ -47,8 +47,7 @@
 | 사용자 유형               | type               | VARCHAR(30)      | NOT NULL  | 초기 운영 시 관리자·일반 계정 구분용 컬럼입니다.                                                                             |
 | 사용자 상태               | status               | VARCHAR(30)      | NOT NULL  | 사용자의 상태를 '활성', '연기 상태(탈퇴 후 1주일 이내)', '비활성(삭제)'로 관리합니다.   |
 | 가입 시각                 | joined_at          | TIMESTAMP        | NOT NULL  | 가입일 기반 이벤트(가입 기념 쿠폰, 웰컴 이메일 등) 진행을 위해 기록합니다.                                                   |
-| 탈퇴 시각(soft delete)    | deleted_at        | TIMESTAMP        | NULL      | 소프트 삭제 처리 시점을 기록하는 플래그입니다.   
-|
+| 수정 시각    | modified_at        | TIMESTAMP        | NULL      | 소프트 삭제 처리 시점을 기록하는 플래그입니다.                                                                                |
 | 로그아웃 시각             | logout_at          | TIMESTAMP        | NULL      | 사용자가 마지막으로 로그아웃한 시각을 기록합니다.                                                                            |
 | 탈퇴 시각(soft delete)    | deleted_at        | TIMESTAMP        | NULL      | 소프트 삭제 처리 시점을 기록하는 플래그입니다.                                                                                |
 
@@ -92,9 +91,10 @@
 | 잔여 수량             | left_amount          | INT UNSIGNED    | NULL      | 전체 수량–주문 수량으로 계산됩니다. 최소 0이므로 UNSIGNED.                                                         |
 | 주문 단위             | unit_amount          | INT UNSIGNED    | NOT NULL  | 전체 수량의 약수로만 주문 가능 → 최소 1, UNSIGNED.                                                                 |
 | 상세 설명             | description          | VARCHAR(2000)   | NULL      | 사용자의 편의성·표현 자유를 위해 2000자로 여유를 두었습니다.                                                       |
-| 마감 일자             | due_date             | DATETIME        | NOT NULL  | 현재 시각 이후만 지정 가능합니다.                                                                                 |
+| 뱃지             | badge                | VARCHAR(60)    | NULL  | AI가 해당 공구에 대해 발급한 뱃지를 등록합니다.                                                                                        |
+| 마감 일자             | due_date             | TIMESTAMP        | NOT NULL  | 현재 시각 이후만 지정 가능합니다.                                                                                 |
 | 거래 장소             | location             | VARCHAR(255)    | NOT NULL  | MVP 단계 직거래 장소 고정: “카카오테크 부트캠프 교육장” (향후 자유 입력)                                              |
-| 픽업 일자             | pickup_date          | DATETIME        | NOT NULL  | 현재 시각 이후만 지정 가능합니다.                                                                                 |
+| 픽업 일자             | pickup_date          | TIMESTAMP        | NOT NULL  | 현재 시각 이후만 지정 가능합니다.                                                                                 |
 | 관심 수               | wish_count           | INT UNSIGNED    | NOT NULL  | 기본 0, 음수 불가 → UNSIGNED. 불필요한 JOIN 방지를 위해 컬럼으로 관리합니다.                                       |
 | 조회 수               | view_count           | INT UNSIGNED    | NOT NULL  | 기본 0, 음수 불가 → UNSIGNED. 불필요한 JOIN 방지를 위해 컬럼으로 관리합니다.                                       |
 | 참여자 수             | participant_count    | INT UNSIGNED    | NOT NULL  | 실제 주문 완료된 유저 수 집계용. 기본 0, UNSIGNED.                                                                  |
@@ -161,8 +161,8 @@
 | ----------------- | ----------------- | -------------- | --------- | --------------------------------------------------------------------------------------------------------- |
 | 결제 아이디 (PK)   | id                | INT UNSIGNED   | NOT NULL  | PK                                                                                                         |
 | 주문 아이디 (FK)    | order_id          | INT UNSIGNED   | NOT NULL  | FK(Order.id). 특정 주문에 대한 결제 정보이므로 FK로 연결했습니다.                                           |
-| 결제 수단          | method    | VARCHAR(20)    | NOT NULL  | PG사 공통 코드 길이 20자 이내 → 20자로 제한했습니다.                                                       |
-| 결제 키            | key       | VARCHAR(100)   | NOT NULL  | TossPayments paymentKey, KakaoPay TID 등 고유 식별자. 최대 50자 수준 → 100자로 잡아 넉넉히 설정했습니다.    |
+| 결제 수단          | pay_method    | VARCHAR(20)    | NOT NULL  | PG사 공통 코드 길이 20자 이내 → 20자로 제한했습니다.                                                       |
+| 결제 키            | pay_key       | VARCHAR(100)   | NOT NULL  | TossPayments paymentKey, KakaoPay TID 등 고유 식별자. 최대 50자 수준 → 100자로 잡아 넉넉히 설정했습니다.    |
 | 결제 금액          | amount       | INT UNSIGNED   | NOT NULL  | 원화 단위(정수)로 저장합니다.                                                                               |
 | 결제 상태          | status    | VARCHAR(20)    | NOT NULL  | (`PENDING`, `SUCCESS`, `FAILED`, `CANCELED`) 등 유연하게 확장 가능하도록 VARCHAR로 지정했습니다.            |
 
