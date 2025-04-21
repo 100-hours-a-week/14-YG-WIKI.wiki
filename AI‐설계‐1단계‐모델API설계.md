@@ -113,7 +113,7 @@
 
 # 3. 익명 채팅방 모더레이션 (v3 구현예정)
 **Endpoint:** `POST /generation/moderation`
-<img width="1127" alt="image" src="https://github.com/user-attachments/assets/880aaa52-bf02-4cc0-b478-f48df771c3a2" />
+<img width="665" alt="image" src="https://github.com/user-attachments/assets/081b7bb0-c666-4807-85c9-cad5594b1dc0" />
 
 #### 요청 예시
 ```json
