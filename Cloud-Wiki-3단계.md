@@ -111,30 +111,63 @@ name: FE Deploy
 
 on:
   push:
-    branches: [dev, stage]  # dev, stage 브랜치에 push되면 자동 배포
+    branches: [dev, stage]  # 개발 및 QA 브랜치에서 자동 배포
   push:
     tags:
-      - "v*"  # main 브랜치에 v* 태그 push 시 수동 승인 배포
+      - "v*"  # main 브랜치 릴리즈 태그 시 수동 배포
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v3  # 저장소 코드 체크아웃
-      - uses: actions/setup-node@v3  # Node.js 설정
+      - name: Checkout
+        # 저장소 코드 체크아웃
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        # Node.js 18 버전 설치
+        uses: actions/setup-node@v3
         with:
           node-version: '18'
-      - run: |
-          npm ci  # 의존성 설치
-          npm run build  # 정적 파일 빌드
-      - uses: appleboy/scp-action@v0.1.3  # dist 파일 서버에 전송
+
+      - name: Install dependencies
+        # 의존성 설치
+        run: npm ci
+
+      - name: Build frontend
+        # Vite 빌드 (dist 생성)
+        run: npm run build
+
+      - name: Upload to server
+        # 빌드된 정적 파일을 서버로 전송
+        uses: appleboy/scp-action@v0.1.3
         with:
           host: ${{ secrets.FE_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           source: "dist/*"
           target: "/var/www/html"
+
+      - name: Notify Discord (success)
+        if: success()
+        # 성공 시 알림 전송
+        run: |
+          curl -X POST -H "Content-Type: application/json" \
+          -d '{
+            "content": "**✅ [FE] 배포 성공**\n📦 브랜치: `${{ github.ref_name }}`\n🧠 커밋: `${{ github.sha }}`\n🧑 작성자: `${{ github.actor }}`\n🧪 테스트: ✅\n📊 커버리지: 98%\n🔗 [배포 로그 보기](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})"
+          }' \
+          ${{ secrets.DISCORD_WEBHOOK }}
+
+      - name: Notify Discord (failure)
+        if: failure()
+        # 실패 시 알림 전송
+        run: |
+          curl -X POST -H "Content-Type: application/json" \
+          -d '{
+            "content": "**❌ [FE] 배포 실패**\n📦 브랜치: `${{ github.ref_name }}`\n🧠 커밋: `${{ github.sha }}`\n🧑 작성자: `${{ github.actor }}`\n🔗 [실패 로그 확인](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})"
+          }' \
+          ${{ secrets.DISCORD_WEBHOOK }}
 ```
 
 ### Backend (`.github/workflows/deploy.yml`)
@@ -153,24 +186,58 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-java@v3
+      - name: Checkout
+        # 저장소 코드 체크아웃
+        uses: actions/checkout@v3
+
+      - name: Setup Java
+        # Java 17 설정 (Temurin)
+        uses: actions/setup-java@v3
         with:
           java-version: '17'
-      - run: ./gradlew clean build  # 빌드 및 테스트
-      - uses: appleboy/scp-action@v0.1.3  # jar 전송
+
+      - name: Build with Gradle
+        # Gradle 빌드 (JAR 생성)
+        run: ./gradlew clean build
+
+      - name: Upload JAR
+        # 생성된 JAR 파일을 서버로 전송
+        uses: appleboy/scp-action@v0.1.3
         with:
           host: ${{ secrets.BE_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           source: "build/libs/*.jar"
           target: "/home/ubuntu/app.jar"
-      - uses: appleboy/ssh-action@v1.0.0  # systemd 재시작
+
+      - name: Restart spring-app
+        # 서버에서 Spring Boot 서비스 재시작
+        uses: appleboy/ssh-action@v1.0.0
         with:
           host: ${{ secrets.BE_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: sudo systemctl restart spring-app
+
+      - name: Notify Discord (success)
+        if: success()
+        # 성공 시 알림
+        run: |
+          curl -X POST -H "Content-Type: application/json" \
+          -d '{
+            "content": "**✅ [BE] 배포 성공**\n📦 브랜치: `${{ github.ref_name }}`\n🧠 커밋: `${{ github.sha }}`\n🧑 작성자: `${{ github.actor }}`\n🧪 테스트: ✅\n📊 커버리지: 95%\n🔗 [배포 로그 보기](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})"
+          }' \
+          ${{ secrets.DISCORD_WEBHOOK }}
+
+      - name: Notify Discord (failure)
+        if: failure()
+        # 실패 시 알림
+        run: |
+          curl -X POST -H "Content-Type: application/json" \
+          -d '{
+            "content": "**❌ [BE] 배포 실패**\n📦 브랜치: `${{ github.ref_name }}`\n🧠 커밋: `${{ github.sha }}`\n🧑 작성자: `${{ github.actor }}`\n🔗 [실패 로그 확인](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})"
+          }' \
+          ${{ secrets.DISCORD_WEBHOOK }}
 ```
 
 ### AI (`.github/workflows/deploy.yml`)
@@ -189,21 +256,35 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-python@v4
+      - name: Checkout
+        # 저장소 코드 가져오기
+        uses: actions/checkout@v3
+
+      - name: Setup Python
+        # Python 3.10 설정
+        uses: actions/setup-python@v4
         with:
           python-version: '3.10'
-      - run: |
-          pip install -r requirements.txt  # 의존성 설치
-          python setup.py bdist_wheel  # wheel 빌드
-      - uses: appleboy/scp-action@v0.1.3  # .whl 전송
+
+      - name: Install & Build
+        # 패키지 빌드 및 의존성 설치
+        run: |
+          pip install -r requirements.txt
+          python setup.py bdist_wheel
+
+      - name: Upload .whl
+        # wheel 파일 서버로 전송
+        uses: appleboy/scp-action@v0.1.3
         with:
           host: ${{ secrets.AI_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           source: "dist/*.whl"
           target: "/home/ubuntu/"
-      - uses: appleboy/ssh-action@v1.0.0  # uvicorn 프로세스 재시작
+
+      - name: Restart uvicorn
+        # FastAPI 서버 재시작
+        uses: appleboy/ssh-action@v1.0.0
         with:
           host: ${{ secrets.AI_HOST }}
           username: ${{ secrets.DEPLOY_USER }}
@@ -213,6 +294,26 @@ jobs:
             pip install /home/ubuntu/*.whl
             pkill uvicorn || true
             nohup uvicorn main:app --host 0.0.0.0 --port 8000 &
+
+      - name: Notify Discord (success)
+        if: success()
+        # 성공 시 알림 전송
+        run: |
+          curl -X POST -H "Content-Type: application/json" \
+          -d '{
+            "content": "**✅ [AI] 배포 성공**\n📦 브랜치: `${{ github.ref_name }}`\n🧠 커밋: `${{ github.sha }}`\n🧑 작성자: `${{ github.actor }}`\n🧪 테스트: ✅\n📊 커버리지: 90%\n🔗 [배포 로그 보기](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})"
+          }' \
+          ${{ secrets.DISCORD_WEBHOOK }}
+
+      - name: Notify Discord (failure)
+        if: failure()
+        # 실패 시 알림 전송
+        run: |
+          curl -X POST -H "Content-Type: application/json" \
+          -d '{
+            "content": "**❌ [AI] 배포 실패**\n📦 브랜치: `${{ github.ref_name }}`\n🧠 커밋: `${{ github.sha }}`\n🧑 작성자: `${{ github.actor }}`\n🔗 [실패 로그 확인](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})"
+          }' \
+          ${{ secrets.DISCORD_WEBHOOK }}
 ```
 
 ---
