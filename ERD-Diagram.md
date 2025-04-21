@@ -47,6 +47,8 @@
 | 사용자 유형               | type               | VARCHAR(30)      | NOT NULL  | 초기 운영 시 관리자·일반 계정 구분용 컬럼입니다.                                                                             |
 | 사용자 상태               | status               | VARCHAR(30)      | NOT NULL  | 사용자의 상태를 '활성', '연기 상태(탈퇴 후 1주일 이내)', '비활성(삭제)'로 관리합니다.   |
 | 가입 시각                 | joined_at          | TIMESTAMP        | NOT NULL  | 가입일 기반 이벤트(가입 기념 쿠폰, 웰컴 이메일 등) 진행을 위해 기록합니다.                                                   |
+| 탈퇴 시각(soft delete)    | deleted_at        | TIMESTAMP        | NULL      | 소프트 삭제 처리 시점을 기록하는 플래그입니다.   
+|
 | 로그아웃 시각             | logout_at          | TIMESTAMP        | NULL      | 사용자가 마지막으로 로그아웃한 시각을 기록합니다.                                                                            |
 | 탈퇴 시각(soft delete)    | deleted_at        | TIMESTAMP        | NULL      | 소프트 삭제 처리 시점을 기록하는 플래그입니다.                                                                                |
 
