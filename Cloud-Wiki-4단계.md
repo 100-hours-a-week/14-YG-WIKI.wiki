@@ -113,6 +113,9 @@ CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
 - 단일 GCP VM 내 Docker Compose로 실행되는 frontend/backend/ai 구성
 - 각 컨테이너는 독립 이미지 기반, 내부 브릿지 네트워크로 통신
 
+#### 시퀀스 다이어그램
+<img src="https://github.com/user-attachments/assets/60dc9662-ecf7-484d-bfac-8dfe77f76fe3" width="600">
+
 ### 🔹 Docker 도입 전략 설명서
 - 환경 불일치 해소, 배포 시간 단축, 의존성 관리 표준화 등을 이유로 Docker 도입
 - CI/CD 파이프라인과 연동하여 자동 빌드 및 배포 가능하도록 설계함
