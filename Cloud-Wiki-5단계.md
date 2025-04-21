@@ -154,6 +154,9 @@ spec:
 - 서비스별 파드 분산 배치 구조 포함
 - Calico 기반 CNI, Nginx Ingress Controller 포함
 
+#### 시퀀스 다이어그램
+<img src="https://github.com/user-attachments/assets/9e058d47-0661-49f3-903c-de326fc4ec7c" width=600>
+
 ### 🔹 오케스트레이션 설계 설명
 - 트래픽 증가, 서비스 수 증가에 따라 멀티 노드 필요성 대두
 - 무중단 배포, 오토스케일링, 장애 복구 기능을 직접 구현하기 위해 Kubeadm 도입
