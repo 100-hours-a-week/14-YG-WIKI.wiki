@@ -1,6 +1,6 @@
 ## 1. 모듈화 적용 후 서비스 아키텍처 다이어그램
 
-<img width="626" alt="image" src="https://github.com/user-attachments/assets/53a33def-8355-4c5a-b317-0b0f7867df1b" />
+<img width="981" alt="image" src="https://github.com/user-attachments/assets/144fba68-f735-46f6-ae50-9fadd4330d8d" />
 
 
 ---
