@@ -132,6 +132,9 @@ spec:
 - EKS 클러스터 구조 + 네임스페이스별 파드 구성 + ALB Ingress 구조 시각화
 - Service → Ingress → ALB 흐름 반영
 
+#### 시퀀스 다이어그램
+<img src="https://github.com/user-attachments/assets/6ba7e5a2-039d-43c2-bbc9-c04e0cbe8f34" width=720>
+
 ### 🔹 설계 설명 및 타당성 보고서
 - Kubeadm 기반 운영에 비해 관리 자동화, 보안 통제, 고가용성 측면에서 Kubernetes + EKS가 유리
 - 복잡한 배포 전략(Canary), 리소스 통제(HPA), GitOps 도입 가능 등 운영 편의성 확보
