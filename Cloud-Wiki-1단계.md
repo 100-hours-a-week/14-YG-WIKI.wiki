@@ -319,6 +319,43 @@ nohup java -jar mock_backend.jar > spring.log 2>&1 &
 | 로그 확인 | `tail -f`, Chrome | - | 2분 |
 
 
+
+## 수동 롤백 절차
+
+문제 발생 시, 이전 버전으로 복구하기 위한 절차
+
+1. 백업된 `.jar` 및 `dist/` 폴더 확인
+    - 백업 위치 예시: `/backup/2025-04-21/spring-v1.jar`, `/backup/2025-04-21/react-v1/`
+
+2. 백엔드 롤백
+    ```bash
+    pkill -f mock_backend.jar
+    cp /backup/2025-04-21/spring-v1.jar ~/mock_backend.jar
+    nohup java -jar mock_backend.jar > spring.log 2>&1 &
+    ```
+
+3. 프론트엔드 롤백
+    ```bash
+    rm -rf /var/www/react/*
+    cp -r /backup/2025-04-21/react-v1/* /var/www/react/
+    sudo chown -R www-data:www-data /var/www/react
+    ```
+
+4. FastAPI 롤백 (해당 시)
+    ```bash
+    pkill -f main.py
+    cp /backup/2025-04-21/app-v1.whl .
+    pip install ./app-v1.whl
+    python main.py &
+    ```
+
+5. 롤백 후 정상 작동 확인 (React 메인, API 응답, AI 호출)
+- React 메인 페이지 접속
+- API 호출(/api/hello) 응답
+- FastAPI 내부 호출(/predict) 응답
+
+
+
 ## 수작업 배포 절차 - 단계별 담당자 
 
 단계 | 작업 내용 | 담당자 | 사용 도구 | 예상 소요 시간
@@ -342,20 +379,37 @@ nohup java -jar mock_backend.jar > spring.log 2>&1 &
 
 - [ ] React dist 생성
 - [ ] Spring `.jar` 생성
+- [ ]  AI 모듈 실행 준비 완료
+- [ ]  GCP 서버 접속 및 SFTP 업로드 완료
 - [ ] FastAPI 업로드
 - [ ] 기존 프로세스 종료
-- [ ] 새 프로세스 실행 완료
-- [ ] API 및 메인페이지 정상 작동
+- [ ] 새 프로세스 실행 
+- [ ]  서비스 정상 작동 확인
+    - [ ]  메인 페이지 접속
+    - [ ]  로그인 기능 확인
+    - [ ]  AI 기능 정상 응답 확인
 - [ ] 로그 확인
 - [ ] JS 콘솔 오류 없음
+배포 전 백업 여부 확인
+- [ ] Spring .jar 백업 완료 (/backup/날짜/)
+- [ ] React dist 백업 완료
+- [ ] FastAPI 모듈 백업 (.whl)
+- [ ] 롤백 스크립트 경로 확인 
+
 
 ## 추가 비교 자료: 수작업 vs 자동화
 
-| 항목 | 수작업 | 자동화 |
-|------|--------|--------|
-| 배포 방식 | 수동 실행 | GitHub Actions |
-| 오류 가능성 | 높음 | 낮음 |
-| 협업성 | 낮음 | GitFlow 기반 가능 |
-| 확장성 | 없음 | 있음 |
-| 다운타임 | 있음 | 최소화 가능 |
+항목 | 수작업 배포 (Big Bang) | 자동화 배포 (CI/CD)
+-- | -- | --
+배포 방식 | 개발자가 수동으로 빌드 및 업로드 (SCP, SSH) | 커밋/PR 이벤트 기반 GitHub Actions 등으로 자동 수행
+배포 주체 | 특정 담당자(클라우드 담당자)에 의존 | 누구나 merge하면 자동 배포 가능
+빌드 과정 | 수동 빌드 (./gradlew build, npm run build) | 자동 빌드 (빌드 스크립트 포함된 워크플로우)
+업로드 방식 | Termius(SFTP), SSH 명령어로 직접 복사 | GitHub Actions로 서버 전송 및 배포 자동화
+오류 가능성 | 높은 편 (파일 누락, 경로 실수, 테스트 없이 배포 등) | 낮은 편 (테스트 후 배포, 커밋 기준 항상 최신 상태 유지)
+배포 일관성 | 작업자에 따라 달라질 수 있음 | 항상 동일한 배포 프로세스 따름
+협업 | 누가 배포할지 명확하지 않음 (특히 브랜치 많을 때) | GitFlow 기반 develop/main 브랜치 구분으로 역할 명확
+다운타임 | 서버 중지 후 재시작 → 약 3~5분 발생 가능 | 롤링/무중단 배포 가능 (향후 적용 시)
+유지보수성 | 지속 가능성 낮음 (작업자 의존) | 장기적으로 안정적이고 확장 가능
 
+
+<!-- notionvc: 6afee6b1-5f94-4373-b637-f2a6d88ae097 -->
