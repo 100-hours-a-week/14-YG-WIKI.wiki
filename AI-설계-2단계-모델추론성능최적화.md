@@ -62,6 +62,9 @@
 ※ 테스트 환경: NVIDIA Geforce RTX 4070 SUPER(GDDR6 12GB)
 <details><summary>기능#1 모델별 결과</summary>
 
+
+#### Test URL : [마이프로틴 모노 크레아틴](https://www.myprotein.co.kr/p/sports-nutrition/creatine-monohydrate-tablets/10575029/)
+
 ### Vertex ai api 
 <img width="713" alt="image" src="https://github.com/user-attachments/assets/6f97de69-6a6d-4557-a845-83733b830464" />
 
