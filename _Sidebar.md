@@ -16,6 +16,7 @@
 
 # 🧠 AI Wiki
 - [🧠 AI Wiki](AI-Wiki)
+- [AI 설계 3단계 서비스아키텍처모듈화](AI-설계-3단계-서비스아키텍처모듈화)
 
 # 🖥️ Backend Wiki
 - [🖥️ Backend Wiki](Backend-Wiki)
