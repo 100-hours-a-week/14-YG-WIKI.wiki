@@ -9,6 +9,47 @@
 
 ※ 테스트 모델: `google/gemma-2-2b-it`
 
+<details><summary>서빙할 모델 서칭</summary>
+
+1. MaziyarPanahi/OPEN-SOLAR-KO-10.7B-GGUF
+    
+    https://huggingface.co/MaziyarPanahi/OPEN-SOLAR-KO-10.7B-GGUF
+    
+    - 한국어 파인튜닝
+    - 다양한 양자화 모델(Q3_K, Q4_K 중 선택)
+    - .GGUF(Chatollama 인터페이스 사용 가능→ 개발 편의)
+    - upstage/SOLAR-10.7B-v1.0 모델의 고급 버전
+    - Apache 2.0 상업적 이용 가능
+    - Q4_K_M : VRAM 9.5GB
+
+2. beomi/KoAlpaca-Polyglot-5.8B
+    
+    https://huggingface.co/beomi/KoAlpaca-Polyglot-5.8B
+    
+    - EleutherAI/Polyglot-Ko-5.8B의 미세조정된 버전
+    - 한국어 파인튜닝
+    - 한국어 성능이 좋다고 알려진 모델
+
+3. MLP-KTLim/llama-3-Korean-Bllossom-8B
+    
+    https://huggingface.co/MLP-KTLim/llama-3-Korean-Bllossom-8B
+    
+    - 한국어 파인튜닝
+    - 빠른 속도
+    - 10B이하 모델중 SOTA점수
+    - Downloads last month **40,496**
+    - `llama 모델은 상업적 이용이 제한됨` → 돈을 안벌어도 스타트업 입장에서 상업적 이용이 불가한 모델을 선택할 이유가 없음
+
+4. bartowski/Qwen2.5-14B-Instruct-GGUF
+    
+    https://huggingface.co/bartowski/Qwen2.5-14B-Instruct-GGUF/tree/main
+    
+    - VRAM 10GB 미만에서는 가장 좋은 성능이라는 평가 Q4_K
+    - 우수한 한국어 영어 성능
+    - GGUF
+
+</details>
+
 ### 모델 추론 성능 비교
 | 기능 #1 벤치마크                                         | 경과시간 | GPU 사용량 | 토큰 사용량 | 답변 품질<br>(주관적 1~5) | 타입                 |
 | -------------------------------------------------- | ---- | ------- | ------ | ------------------ | -------------------- |
@@ -19,8 +60,29 @@
 | MaziyarPanahi/OPEN-SOLAR-KO-10.7B-GGUF.Q4_K_M      | 146초 | 9.3GB   | 2,531  | 4                  | chat-ollama          |
 
 ※ 테스트 환경: NVIDIA Geforce RTX 4070 SUPER(GDDR6 12GB)
+<details><summary>기능#1 모델별 결과</summary>
+
+### Vertex ai api 
+<img width="713" alt="image" src="https://github.com/user-attachments/assets/6f97de69-6a6d-4557-a845-83733b830464" />
 
 ---
+
+### gemma-2-2b-it  
+<img width="714" alt="image" src="https://github.com/user-attachments/assets/8fb3854b-04e8-424b-926e-2cc5a87bafdd" />
+
+---
+
+### OPEN-SOLAR-KO-10.7B-GGUF.Q4_K_M
+<img width="739" alt="image" src="https://github.com/user-attachments/assets/b96f0343-f2ae-4c26-b832-baa548721025" />
+
+---
+
+### EEVE-Korean-Instruct-10.8B-v1.0-GGUF.Q4_K_M 
+<img width="690" alt="image" src="https://github.com/user-attachments/assets/3388f034-ff86-45b3-86ae-4551b593eda9" />
+
+---
+
+</details>
 
 ## 2. 기능별 병목 요소 → 최적화 전략 → 기대 성능 개선
 
