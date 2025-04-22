@@ -7,7 +7,18 @@
 | 채팅 모더레이션 | 11.3초 | 14.2초 | 3.2GB | 실시간 대응 불가 |
 | 챗봇 인터페이스 | 17.5초 | 20.6초 | 4.8GB | 응답 지연, UI 연동 불일치 |
 
-※ 기준 모델: `google/gemma-2-2b-it`, 로컬 추론 기준 (GPU: RTX 4070 SUPER)
+※ 테스트 모델: `google/gemma-2-2b-it`
+
+### 모델 추론 성능 비교
+| 기능 #1 벤치마크                                         | 경과시간 | GPU 사용량 | 토큰 사용량 | 답변 품질<br>(주관적 1~5) | 타입                 |
+| -------------------------------------------------- | ---- | ------- | ------ | ------------------ | -------------------- |
+| Vertex ai api                                      | 5초   | x       | 2,653  | 5                  | api                  |
+| google/gemma-2-2b-it                               | 39초  | 7.2GB   | 3,353  | 1.5                | huggingface_pipeline |
+| beomi/KoAlpaca-Polyglot-5.8B                       | x    | 11GB이상  | x      | x                  | huggingface_pipeline |
+| heegyu/EEVE-Korean-Instruct-10.8B-v1.0-GGUF.Q4_K_M | 134초 | 9.5GB   | 2,479  | 3                  | chat-ollama          |
+| MaziyarPanahi/OPEN-SOLAR-KO-10.7B-GGUF.Q4_K_M      | 146초 | 9.3GB   | 2,531  | 4                  | chat-ollama          |
+
+※ 테스트 환경: NVIDIA Geforce RTX 4070 SUPER(GDDR6 12GB)
 
 ---
 
