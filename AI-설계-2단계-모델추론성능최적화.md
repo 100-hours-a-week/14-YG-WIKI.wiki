@@ -108,6 +108,32 @@
 입력 길이만 30~40% 줄여도 추론 시간은 선형 이상으로 감소.  
 반복 요청을 캐싱하면 중복 호출 최소화 가능.
 
+### Architecture
+```mermaid
+flowchart LR
+    classDef default fill:#f2f0ff,color:#000000
+    classDef first fill-opacity:0
+    classDef last fill:#bfb6fc
+
+    __start__([__start__]):::first
+    fetch_url([fetch_url])
+    clean_text([clean_text])
+    split_text([split_text])
+    embed_texts([embed_texts])
+    vector_search([vector_search])
+    generate_summary([generate_summary])
+    __end__([__end__]):::last
+
+    __start__ --> fetch_url
+    fetch_url --> clean_text
+    clean_text --> split_text
+    split_text --> embed_texts
+    embed_texts --> vector_search
+    vector_search --> generate_summary
+    generate_summary -- "regenerate" --> vector_search
+    generate_summary -- "end" --> __end__
+
+```
 ---
 
 ### 기능 #2. 공구 매력도 평가
