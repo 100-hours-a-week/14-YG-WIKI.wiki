@@ -1,4 +1,10 @@
 [구글 독스 API 명세](https://docs.google.com/spreadsheets/d/1F32ADK1x6Ey-Ht-vKNqrSAuR5tmRZYKyhWTxhGtHeUE/edit?gid=1657780482#gid=1657780482)
+| Endpoint                   | Method | 설명                                                                 |
+|----------------------------|--------|----------------------------------------------------------------------|
+| /generation/description    | POST   | URL을 입력받아 해당 상품의 상세 정보를 크롤링하고 요약한 텍스트 생성 |
+| /generation/adorable       | POST   | 공구 글의 제목, 가격, 설명 등을 입력받아 매력도를 평가하고 점수화    |
+| /generation/moderation     | POST   | 사용자 입력 메시지 내 비속어 또는 부적절 표현을 검열하여 검출 여부 반환 |
+| /generation/query          | POST   | 사용자 자연어 쿼리를 파싱해 공구 검색, 참여, 작성 등 액션으로 변환    |
 
 
 # 1. 상품 상세 설명 생성 (v1 구현예정)
