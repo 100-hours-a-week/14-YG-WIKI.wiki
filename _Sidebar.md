@@ -28,7 +28,7 @@
 # 🖥️ Backend Wiki
 - [🖥️ Backend Wiki](Backend-Wiki)
 - [📊 ERD Diagram](ERD-Diagram)
-- [🔌 API 명세서](API)
+- [🔌 API 명세서](API-명세서)
 - [🔍 기술 검토 및 선정](기술-검토-및-선정)
 
 # 🎨 Frontend Wiki
