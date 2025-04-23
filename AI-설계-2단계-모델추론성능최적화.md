@@ -55,9 +55,8 @@
 | -------------------------------------------------- | ---- | ------- | ------ | ------------------ | -------------------- |
 | Vertex ai api                                      | 5초   | x       | 2,653  | 5                  | api                  |
 | google/gemma-2-2b-it                               | 39초  | 7.2GB   | 3,353  | 1.5                | huggingface_pipeline |
-| beomi/KoAlpaca-Polyglot-5.8B                       | x    | 11GB이상  | x      | x                  | huggingface_pipeline |
-| heegyu/EEVE-Korean-Instruct-10.8B-v1.0-GGUF.Q4_K_M | 134초 | 9.5GB   | 2,479  | 3                  | chat-ollama          |
 | MaziyarPanahi/OPEN-SOLAR-KO-10.7B-GGUF.Q4_K_M      | 146초 | 9.3GB   | 2,531  | 4                  | chat-ollama          |
+| heegyu/EEVE-Korean-Instruct-10.8B-v1.0-GGUF.Q4_K_M | 134초 | 9.5GB   | 2,479  | 3                  | chat-ollama          |
 
 ※ 테스트 환경: NVIDIA Geforce RTX 4070 SUPER(GDDR6 12GB)
 <details><summary>기능#1 모델별 결과</summary>
@@ -105,7 +104,7 @@
 | GPU 사용량 | 7.2GB | **5.1GB** | 약 **30% 감소** |
 
 **예상 근거**:  
-입력 길이만 30~40% 줄여도 추론 시간은 선형 이상으로 감소.  
+입력 길이만 30~40% 줄여도 추론 시간은 선형 감소.  
 반복 요청을 캐싱하면 중복 호출 최소화 가능.
 
 ---
