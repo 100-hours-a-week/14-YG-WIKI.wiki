@@ -58,6 +58,9 @@
 
 ## 3. 시스템 구성도 및 기술 명세
 
+### ✅ 멀티 클라우드 아키텍처
+<img src="https://github.com/user-attachments/assets/d8f41ffc-858f-40b4-9fba-f29e4181f46b" width="900">
+
 ### ✅ 컨테이너 구조 다이어그램 (예시 설명)
 
 ```
