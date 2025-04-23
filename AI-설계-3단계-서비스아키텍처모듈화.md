@@ -1,8 +1,6 @@
 ## 1. 모듈화 적용 후 서비스 아키텍처 다이어그램
 
-<img width="787" alt="image" src="https://github.com/user-attachments/assets/218d594e-c7b8-46d7-91ea-7e3034a0e69f" />
-
-
+<img width="991" alt="image" src="https://github.com/user-attachments/assets/8df27f95-4f74-481f-a376-f647abf1d9af" />
 
 ---
 
@@ -10,11 +8,10 @@
 
 | 구분 | 모듈명 | 주요 API | 주요 기능 | 분리 이유 |
 |------|--------|----------|-----------|-----------|
-| 📦 A | **상품 요약 / 매력도 평가 서버** | `/generation/description`, `/generation/adorable` | 상품 정보 요약, 공구 매력도 평가 | HTML 크롤링, 텍스트 정제, 임베딩 등 연산 집약적 작업을 분리해 성능 최적화 |
-| 📦 B | **채팅 모더레이션 서버** | `/generation/moderation` | 사용자 메시지에 대한 부적절 표현 감지 | 민감한 내용 필터링 처리로 실시간 반응 필요 및 타 모듈과 분리 |
-| 📦 C | **챗봇 서버** | `/generation/query` | 자연어 쿼리 파싱 및 내부 API 호출, 화면 전환 수행 | 다양한 기능(검색, 참여, 작성) 라우팅을 독립적으로 운영 가능 |
-| 🧠 내부 모듈 | **LLM / Vision 모델 등** | - | 각 모델별 추론 처리 (예: 자연어 요약, 데이터 분류 등) | 고성능 처리를 위한 별도 인프라 및 배포 필요 |
-
+| 📦 A | **상품 요약 / 매력도 평가 서버** | `/generation/description`, `/generation/adorable` | 상품 정보 요약, 공구 매력도 평가 | - HTML 크롤링, 텍스트 정제, 임베딩 등 연산 집약적 작업을 분리해 성능 최적화 <br> - 유사한 도메인(공동구매 글 작성)이라고 판단하여 한 모듈이 두 책임을 가지게 함 |
+| 📦 B | **채팅 모더레이션 서버** | `/generation/moderation` | 사용자 메시지에 대한 부적절 표현 감지 | - 민감한 내용 필터링 처리로 실시간 반응 필요 및 타 모듈과 분리 |
+| 📦 C | **챗봇 서버** | `/generation/query` | 자연어 쿼리 파싱 및 내부 API 호출, 화면 전환 수행 | - 다양한 기능(검색, 참여, 작성) 라우팅을 독립적으로 운영 가능 |
+| 🧠 내부 모듈 | **LLM / Vision 모델 등** | `/llm/call`, `/llm/chat` | 각 모델별 추론 처리 (예: 자연어 요약, 데이터 분류 등) | - 고성능 처리를 위한 별도 인프라 및 배포 필요 |
 ---
 
 ## 3. 모듈 간 인터페이스 설계
@@ -120,6 +117,66 @@
     }
     ```
 - **내부 호출:** 백엔드 API 호출, 프론트엔드 이벤트 전송 (REST API, WebSocket 등)
+
+### 3.5. `/llm/call` – 일반 목적 LLM 호출
+
+- **소속 모듈:** 내부 LLM 모델 서빙 모듈 (🧠)
+- **역할:** 외부 FastAPI 모듈(A/B/C)에서 요청 시 사용되는 범용 LLM 추론 API
+- **입력 포맷:**
+    ```json
+    {
+      "prompt": "이 상품의 주요 특징을 세 줄로 요약해줘",
+      "temperature": 0.7,
+      "max_tokens": 256
+    }
+    ```
+- **출력 예시:**
+    ```json
+    {
+      "message": "LLM 응답이 생성되었습니다.",
+      "data": {
+        "output": "이 제품은 맛이 좋고, 가격이 저렴하며, 배송이 빠릅니다."
+      }
+    }
+    ```
+- **내부 처리:** KV 캐싱, LangChain/LangGraph 추론 라우팅, 모델별 분기 처리
+- **주요 특징:** 다양한 태스크에 범용적으로 사용됨 (요약, 평가, 필터링 등)
+
+---
+
+### 3.6. `/llm/chat` – 대화 특화 LLM 응답
+
+- **소속 모듈:** 내부 LLM 모델 서빙 모듈 (🧠)
+- **역할:** 챗봇 쿼리, 고객 응대, 자연어 라우팅 등 **대화형 시나리오**에 최적화된 경량 대화용 모델 API
+- **입력 포맷:**
+    ```json
+    {
+      "messages": [
+        {"role": "user", "content": "펩시 공구 몇 개 샀어?"},
+        {"role": "assistant", "content": "3개 참여하셨습니다."},
+        {"role": "user", "content": "그거 참여 취소해줘"}
+      ]
+    }
+    ```
+- **출력 예시:**
+    ```json
+    {
+      "message": "LLM 응답이 생성되었습니다.",
+      "data": {
+        "output": "참여하신 공구 3개를 모두 취소 처리했습니다."
+      }
+    }
+    ```
+- **내부 처리:** Role-based prompt 변환 → Chat 모델 호출 (gguf/transformers 기반)
+- **적용 대상:** 주로 `C_chatbot_server`에서 호출
+
+---
+
+## 🔁 기타 참고
+
+- 내부 모듈은 보통 `gRPC` 또는 `Local function call`로 호출되며, 외부 HTTP API처럼 사용할 수도 있음
+- `/llm/call`과 `/llm/chat`은 모두 **멀티 모델, 멀티 목적** 대응을 염두에 둔 API 설계이며,
+  추후에 `model="gemma"` 또는 `mode="summary/chat/moderation"` 같은 필드로 라우팅 세분화 가능
 
 ---
 
