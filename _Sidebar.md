@@ -28,6 +28,7 @@
 # 🖥️ Backend Wiki
 - [🖥️ Backend Wiki](Backend-Wiki)
 - [📊 ERD Diagram](ERD-Diagram)
+- [API](API)
 
 # 🎨 Frontend Wiki
 - [🎨 Frontend Wiki](Frontend-Wiki)
