@@ -142,3 +142,70 @@
 | 챗봇 LLM 모델 변경                   | 챗봇 서버의 LLM 모듈          | 챗봇 서버 LLM 모듈 교체, 웹 백엔드/웹서버/다른 FastAPI 서버 영향 없음 |
 | 웹 백엔드 서버 유지보수                     | 웹 백엔드 서버                           | 백엔드 서버만 일시 중단, FastAPI 서버 영향 없음 |
 | 프론트엔드 UI 변경                   | 웹 서버                 | API 인터페이스 유지되므로 FastAPI 서버 및 모델 서빙 모듈 영향 없음 |
+
+
+## 6. 파일 구조
+```plaintext
+llm-service-architecture/
+├── A_summary_adorable_server/                # 📦 A: 상품 요약 / 매력도 평가 서버
+│   ├── app/
+│   │   ├── main.py                           # FastAPI 엔트리포인트
+│   │   ├── api/
+│   │   │   ├── description.py                # /generation/description
+│   │   │   └── adorable.py                   # /generation/adorable
+│   │   ├── services/
+│   │   │   ├── summarizer.py                 # 요약 처리 로직
+│   │   │   └── evaluator.py                  # 매력도 평가 로직
+│   │   ├── utils/
+│   │   │   ├── crawler.py                    # Playwright/Selenium 크롤링
+│   │   │   └── text_cleaner.py               # HTML 텍스트 정제
+│   │   └── models/
+│   │       └── response_schema.py            # 응답 포맷
+│   └── tests/
+│       ├── test_description.py
+│       └── test_adorable.py
+│
+├── B_moderation_server/                      # 📦 B: 채팅 모더레이션 서버
+│   ├── app/
+│   │   ├── main.py
+│   │   ├── api/
+│   │   │   └── moderation.py                 # /generation/moderation
+│   │   ├── services/
+│   │   │   ├── moderation_engine.py          # 필터링/판단 로직
+│   │   │   └── rules.py                      # 비속어 룰셋
+│   │   └── models/
+│   │       └── response_schema.py
+│   └── tests/
+│       └── test_moderation.py
+│
+├── C_chatbot_server/                         # 📦 C: 챗봇 서버
+│   ├── app/
+│   │   ├── main.py
+│   │   ├── api/
+│   │   │   └── query.py                      # /generation/query
+│   │   ├── services/
+│   │   │   ├── query_router.py               # 자연어 쿼리 → intent 라우팅
+│   │   │   └── action_generator.py           # action 객체 생성
+│   │   ├── clients/
+│   │   │   ├── backend_api.py                # 백엔드 연동
+│   │   │   └── frontend_event.py             # 프론트 전송(WebSocket/push)
+│   │   └── models/
+│   │       └── response_schema.py
+│   └── tests/
+│       └── test_query.py
+│
+├── shared/                                   # 🧠 공통 모듈
+│   ├── llm/
+│   │   ├── llm_client.py                     # 공통 LLM 호출기
+│   │   └── kv_cache.py                       # KV 캐싱 유틸
+│   ├── config/
+│   │   └── settings.py                       # 환경 변수 및 공통 설정
+│   └── logging/
+│       └── logger.py                         # 공통 로깅
+│
+└── docker/
+    ├── Dockerfile.A
+    ├── Dockerfile.B
+    ├── Dockerfile.C
+    └── docker-compose.yml                   # 개발/로컬 테스트용
+```
