@@ -80,6 +80,20 @@
 
 ---
 
+### notification
+<img width="569" alt="Image" src="https://github.com/user-attachments/assets/6f3fabf5-ed21-4156-b2f1-5bbe031d1ba5" />
+
+| 한글컬럼명        | 영문컬럼명    | 타입            | NULL 여부 | 설명                                                                                                                                                                  |
+| ----------------- | ------------- | --------------- | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 알림 아이디       | id            | INT UNSIGNED    | NOT NULL  | **PK**로 사용되며, 각 알림을 고유하게 식별합니다. `AUTO_INCREMENT` 설정으로 레코드 생성 시 자동으로 순차 증가합니다.                                                  |
+| 유저 아이디       | user_id       | INT UNSIGNED    | NOT NULL  | 알림을 수신할 사용자 식별자입니다. `User.id`를 참조하는 외래키(FK) 제약을 걸어, 반드시 유효한 사용자에게만 알림이 발송되도록 보장합니다.                               |
+| 알림 타입         | type          | VARCHAR(50)     | NULL      | 알림의 분류를 나타냅니다. 기본값은 `'NORMAL'`이고, 환불 등 특수 알림은 `'REFUND'`로 사용할 수 있습니다. 50자 제한으로 다양한 유형을 확장 가능하도록 설계했습니다.    |
+| 알림 메시지       | message       | VARCHAR(300)    | NOT NULL  | 사용자에게 보여줄 알림 내용을 저장합니다. 최대 300자까지 허용하여 충분한 설명이 가능하며, 프론트엔드에서 템플릿 혹은 변수 치환 방식으로 동적 메시지를 구성할 수 있습니다. |
+| 알림 생성 시각    | created_at    | TIMESTAMP       | NOT NULL  | 레코드가 삽입된 시점을 기록합니다. 기본값 `CURRENT_TIMESTAMP`를 사용해 별도 로직 없이도 자동으로 생성 시각이 설정됩니다.                                               |
+| 알림 읽음 여부    | read_at       | BOOLEAN         | NOT NULL  | 사용자가 알림을 확인했는지 플래그로 기록합니다. 기본값 `FALSE`이며, 확인 시 `TRUE`로 업데이트됩니다. (추후 `read_at_ts` 같은 TIMESTAMP 컬럼 추가로 읽음 시각을 보관할 수 있습니다.) |
+
+
+
 ### group_buying
 <img width="704" alt="Image" src="https://github.com/user-attachments/assets/156f99e4-2350-4057-bb65-ac196f6bd94a" />
 
