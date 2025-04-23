@@ -180,6 +180,40 @@
 
 ---
 
+## 3.1 파일 구조
+
+```plaintext
+llm/gemma-2b/
+├── README.md
+├── requirements.txt
+├── .env
+├── data/
+│   └── prompts/                   # 테스트용 입력 프롬프트
+├── models/
+│   └── gemma-2b/                  # 로컬 모델 저장 디렉토리
+├── inference/
+│   ├── run_summary.py             # 상품 정보 요약 (기능 1)
+│   ├── run_attractiveness.py      # 공구 매력도 평가 (기능 2)
+│   ├── run_moderation.py          # 채팅 모더레이션 (기능 3)
+│   ├── run_chatbot.py             # 챗봇 인터페이스 (기능 4)
+│   └── utils.py                   # 공통 유틸 (latency 측정 등)
+├── optimization/
+│   ├── tokenizer_trim.py          # 입력 토큰 정제
+│   ├── cache_manager.py           # 콘텐츠 해시 기반 캐싱
+│   ├── batching.py                # batch 처리 유틸
+│   └── kv_cache_simulator.py      # KV 캐싱
+├── benchmarks/
+│   ├── latency_results.csv        # 지연 시간 측정 로그
+│   ├── memory_usage.csv           # GPU 메모리 사용량 기록
+│   └── evaluation_report.md       # 품질 평가 리포트
+└── scripts/
+    ├── crawl_html.py              # HTML 크롤러
+    ├── analyze_tokens.py          # 토큰 수 분석기
+    └── visualize_latency.py       # 성능 그래프 시각화
+
+```
+
+
 ## 4. 결론
 
 이번 산출물은 `google/gemma-2-2b-it` 모델 기반 추론 환경에서  
