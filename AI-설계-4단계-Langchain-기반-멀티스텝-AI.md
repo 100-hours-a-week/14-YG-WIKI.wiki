@@ -30,14 +30,14 @@ subgraph Router["rauter"]
     Start(URL) --> Rauter
     Rauter --> fetch_html_tool
     Rauter --> coopang_html_tool
-    Rauter --> vision_model
+    Rauter --> vision_model_parser
 end
     direction TB
     LLM[/LLM : ChatVertexAI or ChatOllama/]:::llm
     hallucination_check[/hallucination_check: Groundedness Evaluator/]
     coopang_html_tool --> RAG
     fetch_html_tool --> RAG
-    vision_model --> RAG
+    vision_model_parser --> RAG
     
     RAG --> LLM
     LLM --> hallucination_check
@@ -201,8 +201,8 @@ flowchart TD
   EvaluatorNode -->|good| END([End])
   EvaluatorNode -->|bad| Decision
 
-  classDef llm  fill:#073642,stroke:#839496   
-  classDef tool fill:#002b36,stroke:#93a1a1   
+  %%classDef llm  fill:#073642,stroke:#839496   
+  %%classDef tool fill:#002b36,stroke:#93a1a1   
   classDef eval fill:#6c71c4,stroke:#dc322f
 
 ```
