@@ -10,7 +10,6 @@ image
 오케스트레이션 | Kubernetes (EKS/GKE) | Auto-scaling
 부하 분산 | NGINX Ingress / AWS ALB | HTTP 라우팅
 모델 서빙 | Ollama, HuggingFace | GPU 추론 서버
-CI/CD | GitHub Actions + Helm | 배포 자동화
 로그 | Loki or ELK | 요청/오류 로그
 임베딩 저장소 | FAISS + S3 | 벡터 기반 검색용
 
@@ -20,8 +19,8 @@ CI/CD | GitHub Actions + Helm | 배포 자동화
 FastAPI 서버 | 응답시간, 에러율 | Prometheus + Grafana
 LLM 서버 | 추론 시간, GPU 사용률 | DCGM + Prometheus
 시스템 | CPU/메모리 | node-exporter
-사용자 이벤트 | API 호출 수 | BigQuery / Metabase
-로그 | 에러, 트래픽 | Loki or Filebeat
+사용자 이벤트 | API 호출 수 | locust
+로그 | 에러, 트래픽 | prometheus
 
 > 주요 알림 조건:
 > 
