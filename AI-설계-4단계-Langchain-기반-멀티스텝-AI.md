@@ -26,11 +26,11 @@
 flowchart TD
 subgraph Config[recursion_limit=15]
     end
-subgraph Router["rauter"]
-    Start(URL) --> Rauter
-    Rauter --> fetch_html_tool
-    Rauter --> coopang_html_tool
-    Rauter --> vision_model_parser
+subgraph Router_graph["Routing"]
+    Start(URL) --> Router
+    Router --> fetch_html_tool
+    Router --> coopang_html_tool
+    Router --> vision_model_parser
 end
     direction TB
     LLM[/LLM : ChatVertexAI or ChatOllama/]:::llm
