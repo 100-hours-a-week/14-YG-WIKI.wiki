@@ -14,6 +14,8 @@ image
 임베딩 저장소 | FAISS + S3 | 벡터 기반 검색용
 
 ### 3. 모니터링 대상 및 시각화 도구
+<img width="1286" alt="image" src="https://github.com/user-attachments/assets/23f5a3f6-c2e7-471f-82c6-b7a6662380c2" />
+
 항목 | 지표 | 도구
 -- | -- | --
 FastAPI 서버 | 응답시간, 에러율 | Prometheus + Grafana
@@ -31,6 +33,7 @@ LLM 서버 | 추론 시간, GPU 사용률 | DCGM + Prometheus
 > 5xx 에러율 > 2%
 
 ### 4. 간이 부하 테스트 결과 (시뮬레이션 기반)
+<img width="462" alt="image" src="https://github.com/user-attachments/assets/314641ed-eb8d-4061-b358-9eea0cac3ff0" />
 
 기능 | 요청 수 | 응답 시간 | GPU 사용량 | 비고
 -- | -- | -- | -- | --
