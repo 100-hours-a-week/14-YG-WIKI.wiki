@@ -56,7 +56,7 @@ end
 | 언어 모델       | `Vertex AI`, `Huggingface`, `Ollama` | 검색된 정보를 기반으로 최종 응답을 생성합니다.                                             |
 
 <details>
-<summary>기능 #1 의사 코드(pseudocode)</summary>
+<summary>기능 #1 실제 구현한 코드 일부</summary>
 
 ```Python
 from langgraph.graph import StateGraph, START, END
@@ -217,7 +217,7 @@ flowchart TD
 
 
 <details>
-<summary>기능 #4 의사 코드(pseudocode)</summary>
+<summary>기능 #4 실제 구현한 코드 일부</summary>
 
 ``` python
 from langgraph.graph import StateGraph, START, END
