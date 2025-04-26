@@ -20,7 +20,7 @@
 
 ## LangGraph 기반 설계 흐름도
 
-### 🔗 기능 #1 : 상품 요약 기능 Flowchart
+### 🔗 기능 #1 : 상품 요약 기능 Flowchart(RAG Pipeline)
 
 ```mermaid
 flowchart TD
@@ -170,7 +170,7 @@ def run(url: str):
 
 </details>
 
-### 🤖 기능 #4 : 자연어 처리 챗봇 Flowchart
+### 🤖 기능 #4 : 자연어 처리 챗봇 Flowchart(LLM Agent)
 
 ```mermaid
 flowchart TD
