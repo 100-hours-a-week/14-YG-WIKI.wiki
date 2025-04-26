@@ -18,6 +18,41 @@
 
 ```mermaid
 flowchart TD
+subgraph Config[recursion_limit=15]
+    end
+
+subgraph Router_graph["Routing"]
+    Start(URL) --> Router[/Router/]
+    Router --> fetch_html_tool
+    Router --> coopang_html_tool
+    Router --> vision_model_parser
+end
+    coopang_html_tool --> clean_html
+    fetch_html_tool --> clean_html
+    clean_html --> split_text
+subgraph RAG_pipeline["RAG Process"]
+direction TB
+    split_text([split_text])
+    embed_texts([embed_texts])
+    vector_search([vector_search])
+    split_text --> embed_texts
+    embed_texts --> vector_search
+    
+    vision_model_parser --> split_text
+
+    direction TB
+    LLM[LLM : ChatVertexAI or ChatOllama]:::llm
+    hallucination_check[hallucination_check: Groundedness Evaluator]
+    vector_search --> LLM
+    LLM --> hallucination_check
+    hallucination_check -->|만족| End(Product Information Summary)
+    hallucination_check -->|불만족| rewrite_retrieve_query
+    rewrite_retrieve_query --> vector_search
+end
+```
+
+```mermaid
+flowchart TD
   %% 전역 설정
   subgraph Config[recursion_limit=15]
   end
