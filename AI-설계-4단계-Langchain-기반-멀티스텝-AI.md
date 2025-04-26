@@ -27,14 +27,14 @@ flowchart TD
 subgraph Config[recursion_limit=15]
     end
 subgraph Router_graph["Routing"]
-    Start(URL) --> Router
+    Start(URL) --> Router[/Router/]
     Router --> fetch_html_tool
     Router --> coopang_html_tool
     Router --> vision_model_parser
 end
     direction TB
-    LLM[/LLM : ChatVertexAI or ChatOllama/]:::llm
-    hallucination_check[/hallucination_check: Groundedness Evaluator/]
+    LLM[LLM : ChatVertexAI or ChatOllama]:::llm
+    hallucination_check[hallucination_check: Groundedness Evaluator]
     coopang_html_tool --> RAG
     fetch_html_tool --> RAG
     vision_model_parser --> RAG
