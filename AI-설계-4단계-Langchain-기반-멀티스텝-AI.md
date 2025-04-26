@@ -37,7 +37,7 @@ end
     hallucination_check[hallucination_check: Groundedness Evaluator]
     coopang_html_tool --> clean_html
     fetch_html_tool --> clean_html
-    clean_html --> RAG
+    clean_html --> RAG[RAG Retrieve]
     vision_model_parser --> RAG
     
     RAG --> LLM
