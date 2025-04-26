@@ -35,13 +35,14 @@ end
     direction TB
     LLM[LLM : ChatVertexAI or ChatOllama]:::llm
     hallucination_check[hallucination_check: Groundedness Evaluator]
-    coopang_html_tool --> RAG
-    fetch_html_tool --> RAG
+    coopang_html_tool --> clean_html
+    fetch_html_tool --> clean_html
+    clean_html --> RAG
     vision_model_parser --> RAG
     
     RAG --> LLM
     LLM --> hallucination_check
-    hallucination_check -->|만족| End
+    hallucination_check -->|만족| End(Product Information Summary)
     hallucination_check -->|불만족| rewrite_retrieve_query
     rewrite_retrieve_query --> RAG
 ```
