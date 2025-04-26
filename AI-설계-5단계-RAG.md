@@ -4,11 +4,10 @@
 
 ### 🔗 기능 #1 : 상품 요약 기능
 > 공구글 작성시 사용자로부터 상품정보가 들어있는 외부 웹 페이지(URL)를 전달 받으면 해당 페이지의 메인 상품정보를 요약해주는 기능
-- url에 해당하는 페이지의 html을 가져와서 정제
-- 정제된 데이터에서 필요한 상품정보를 추출한 다음 상품정보 요약 프롬프트 생성
-- 프롬프트를 LLM에 전달하여 상품정보 요약
+- 사용자가 전달한 url에 해당하는 페이지의 html을 가져와서 정제
+- 정제된 데이터에서 필요한 상품정보를 추출한 다음 LLM을 통한 요약 진행
 
-#### 👉 이처럼 사용자로부터 어떠한 url을 받아도 작동할 수 있도록 해당 url 페이지의 html을 기반으로 한 응답을 생성할 필요가 있습니다.  
+👉 따라서, url마다 달라지는 정보를 얻기 위해 RAG 파이프라인을 통한 외부 데이터 활용이 필요합니다.
 
 ---
 
@@ -30,14 +29,15 @@ end
     coopang_html_tool --> clean_html
     fetch_html_tool --> clean_html
     clean_html --> split_text
-subgraph RAG_pipeline["RAG Process"]
+
+subgraph RAG_retrieve["RAG Retrieve"]
 direction TB
     split_text([split_text])
     embed_texts([embed_texts])
     vector_search([vector_search])
     split_text --> embed_texts
     embed_texts --> vector_search
-    
+end
     vision_model_parser --> split_text
 
     direction TB
@@ -48,82 +48,49 @@ direction TB
     hallucination_check -->|만족| End(Product Information Summary)
     hallucination_check -->|불만족| rewrite_retrieve_query
     rewrite_retrieve_query --> vector_search
-end
 ```
+---
+#### 🛠️ 사용하려는 외부 지식 소스
+- 사용자가 전달한 url 페이지의 html(따라서 url을 전달 받을 때마다 기반이 되는 외부 데이터 소스가 달라짐)
+- ex) https://www.myprotein.co.kr/p/sports-nutrition/essential-omega-3/10529329/
+---
 
-```mermaid
-flowchart TD
-  %% 전역 설정
-  subgraph Config[recursion_limit=15]
-  end
+### 검색을 위한 구현 내용
+- 임베딩 모델 선정 : `BAAI/bge-m3`
 
-  %% 1) URL 기반 라우팅
-  subgraph Router_graph["Routing"]
-    Start(URL) --> Router
-    Router --> fetch_html_tool
-    Router --> coopang_html_tool
-    Router --> vision_model_parser
-  end
+| 구분         | 내용      |                                                                                                                                                                       
+| ---------- | --------- |
+| **임베딩 방식** | • **Dual Embedding**: dense + sparse를 동시 출력해 의미·키워드 정보를 모두 보존  <br>• 8 k 토큰까지 입력 가능, 다국어 지원                                                                                                          |
+| **임베딩 생성** | 1. HTML 텍스트를 2 k 토큰 청크로 분할  <br>2. 각 청크를 bge-m3에 넣어 `dense_embeddings`(512-/1024-dim)과 `sparse_embeddings`(토큰 ID↔가중치 딕셔너리) 동시 획득                                                                     |
+| **인덱싱 방식** | • **Milvus Hybrid 컬렉션**에 두 필드를 함께 저장  <br>  – Dense : IVF_FLAT + COSINE, `nlist≈4 096`, `nprobe`로 탐색 폭 조정  <br>  – Sparse : BM25(HNSW) 인덱스 사용  <br>• 검색 시 `score = 0.7·dense + 0.3·sparse`로 비율 설정|
 
-  %% 2) RAG 파이프라인
-  subgraph RAG_pipeline["RAG Pipeline"]
-    direction TB
-    clean_text([clean_text])
-    split_text([split_text])
-    embed_texts([embed_texts])
-    vector_search([vector_search])
-    clean_text --> split_text
-    split_text --> embed_texts
-    embed_texts --> vector_search
-  end
+#### 검색 쿼리 예시
+- 검색 쿼리의 경우 url마다 달라지는 상품 정보를 커버하면서도 문서 청크에서 메인 상품에 대한 내용이 검색되도록 쿼리를 작성해야 합니다.
+- Test query = "상품설명, 이름, 가격, 성분, 특이상항 등 가장 메인 상품에 대한 전반적인 설명"
 
-  %% 데이터 흐름 연결
-  fetch_html_tool --> clean_text
-  coopang_html_tool --> clean_text
-  vision_model_parser --> clean_text
+--- 
 
-  %% 3) LLM 호출 및 평가
-  vector_search --> LLM[/LLM : ChatVertexAI or ChatOllama/]:::llm
-  LLM --> hallucination_check[/hallucination_check: Groundedness Evaluator/]:::eval
-  hallucination_check -->|만족| End([End])
-  hallucination_check -->|불만족| rewrite_retrieve_query
-  rewrite_retrieve_query --> vector_search
-```
+### RAG 적용 전후의 예상 효과
+#### RAG 적용 전
+- 특정 상품 페이지의 전체 html의 경우 몇십만 토큰이 계산될 만큼 방대한 텍스트량을 가지고 있습니다.
+- 해당 html을 그대로 LLM에 전달하면 매우 많은 불필요한 정보가 담겨 할루시네이션 가능성이 높아지고, 답변의 질이 좋지 않습니다. 
+- 또한, html에서 텍스트만 파싱하더라도 전체 텍스트의 경우 많은 토큰 수에 따른 계산비용과 답변 생성 시간이 오래걸리게 됩니다.
 
-#### 🛠️ 사용된 도구 및 외부 리소스
-| 단계          | 도구/라이브러리                              | 설명                                                                     |
-| ----------- | ------------------------------------- | ---------------------------------------------------------------------- |
-| HTML 콘텐츠 수집 | `Requests`, `Selenium`, `Playwright`  | 웹 페이지의 HTML 콘텐츠를 가져옵니다. 동적 콘텐츠의 경우 Selenium 또는 Playwright를 사용하여 처리합니다. |
-| 텍스트 분할      | `RecursiveCharacterTextSplitter`      | 추출된 텍스트를 의미 있는 청크로 분할합니다.                                              |
-| 임베딩 생성      | `OpenAIEmbeddings`                    | 텍스트를 벡터로 변환하여 의미를 수치화합니다.                                              |
-| 벡터 저장       | `FAISS`                               | 생성된 벡터를 저장하고 유사도 검색을 수행합니다.                                            |
-| 문서 검색기      | `Retriever`                           | 사용자의 질의와 관련된 정보를 벡터 스토어에서 검색합니다.                                       |
-| 언어 모델       | `Vertex AI`, `Huggingface`, `Ollama` | 검색된 정보를 기반으로 최종 응답을 생성합니다.                                             |
+#### RAG 적용 후
+- 유사도 검색을 통해 중요한 청크들만 LLM에 전달되므로 할루시네이션 가능성이 낮아지고, 답변의 신뢰도가 올라갑니다.
+- 검색 결과 개수 조절을 통해 토큰 수를 조절할 수 있고, 전체 html을 넣는 것 보다 계산비용이 줄며, 답변 생성 시간이 빨라집니다.
 
 <details>
-<summary>기능 #1 실제 구현한 코드 일부</summary>
+<summary>실제 RAG 구현 전과 후 비교(미완)</summary>
+
+기준 url: [마이프로틴](https://www.myprotein.co.kr/p/sports-nutrition/essential-omega-3/10529329/)
+- html 테그 제거 후 테스트
+- Open AI Tokenizer를 통해 계산(GPT-4o & GPT-4o mini 기준)
+
+|기준|RAG 구현 전|RAG 구현 후|
+|---|---|---|
+|토큰 수|3,910)|1,272(k=6)|
 
 </details>
 
-
-## 멀티스텝 체인 도입의 장점 및 서비스 기능과의 연관성
-### 1. 복잡한 작업의 자동화
-- 장점: 단일 모델 호출로는 처리하기 어려운 복잡한 작업을 여러 단계로 나누어 자동화할 수 있습니다.
-
-- 서비스 연관성: 예를 들어, 사용자가 제공한 URL에서 상품 정보를 추출하고 요약하는 과정은 단일 단계로 처리하기 어려울 수 있습니다. 멀티스텝 체인을 통해 웹 페이지 로딩, 정보 추출, 요약 등의 단계를 자동화하여 효율적인 처리가 가능합니다.​
-
-### 2. 정확도 향상
-- 장점: 각 단계에서의 세분화된 처리를 통해 전체 작업의 정확도를 높일 수 있습니다.
-
-- 서비스 연관성: 상품 정보를 추출할 때, 먼저 관련 문서를 검색하고, 그 후에 요약하는 방식으로 처리하면, 보다 정확한 정보를 제공할 수 있습니다.​
-
-### 3. 유연한 확장성
-- 장점: 새로운 기능이나 도구를 체인에 쉽게 추가하거나 수정할 수 있어, 서비스의 확장성이 높아집니다.
-
-- 서비스 연관성: 예를 들어, 향후 이미지 분석 기능을 추가하고자 할 때, 기존 체인에 해당 기능을 추가하여 전체 흐름을 수정하지 않고도 새로운 기능을 통합할 수 있습니다.​
-
-### 4. 에이전트 기반의 동적 의사결정
-- 장점: 에이전트를 통해 조건에 따라 다양한 경로로 작업을 수행할 수 있어, 보다 지능적인 서비스 제공이 가능합니다.
-
-- 서비스 연관성: 사용자의 요청에 따라 웹 검색을 수행하거나, 내부 데이터베이스를 조회하는 등 다양한 경로로 정보를 제공할 수 있습니다.
 
