@@ -1,16 +1,58 @@
 # 4단계 - Docker 컨테이너화 배포 설계
 
 ## 목차
-- [1. Docker 도입 결정 및 범위](#1-docker-도입-결정-및-범위)
-- [2. 컨테이너 배포 전략 설계](#2-컨테이너-배포-전략-설계)
-- [3. 시스템 구성도 및 기술 명세](#3-시스템-구성도-및-기술-명세)
-- [4. 제출 항목 정리](#4-제출-항목-정리)
+- [시스템 구성도 및 기술 명세](#시스템-구성도-및-기술-명세)
 
 ---
+## 컨테이너 기반 배포 도입 배경 및 필요성
 
 ---
+## 컨테이너 배포 전략 설계
 
-## 3. 시스템 구성도 및 기술 명세
+---
+## 시스템 구성도 및 기술 명세
+
+## 컨테이너 시스템 구조 다이어그램 (Mermaid)
+```mermaid
+flowchart LR
+  ALB["ALB (로드밸런서)"]
+
+  subgraph Web_Server
+    NginxWeb["Ngnix"]
+    NginxBlue["Nginx (Blue) :8081"]
+    NginxGreen["Nginx (Green) :8082"]
+  end
+
+  subgraph App_Server
+    NginxApp["Ngnix"]
+    AppBlue["App (Blue) :8083"]
+    AppGreen["App (Green) :8084"]
+    Kafka["Kafka"]
+  end
+
+  subgraph DB_Server
+    MySQL["MySQL :3306"]
+    Redis["Redis :6379"]
+  end
+
+  ALB --> NginxWeb
+  ALB --> NginxApp
+
+  NginxWeb --> NginxBlue
+  NginxWeb --> NginxGreen
+
+  NginxApp --> AppBlue
+  NginxApp --> AppGreen
+
+  Web_Server --> App_Server
+ 
+  AppBlue --> Kafka
+  AppGreen --> Kafka
+
+  Kafka --> MySQL
+  Kafka --> Redis
+
+```
 
 ### 멀티 버전 클라우드 아키텍처
 <img src="https://github.com/user-attachments/assets/d8f41ffc-858f-40b4-9fba-f29e4181f46b" width="900">
