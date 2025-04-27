@@ -147,6 +147,15 @@ flowchart LR
 환경변수 주입 | .env (Dev), Jenkins run 옵션 (Prod)
 로그 수집 | CloudWatch Logs 연동 (운영환경)
 
+### 환경 변수 관리 전략
+
+| 구분 | 개발환경(Dev) | 운영환경(Prod) | 비고 |
+|------|---------------|----------------|------|
+| 관리 방법 | `.env` 파일 직접 관리 | Jenkins Pipeline `-e` 옵션 주입 또는 AWS SSM Parameter Store 연동 | 운영환경에서는 민감정보 별도 관리 권장 |
+| 민감정보 처리 | 로컬 `.env`에 저장 | SSM Parameter Store 사용 / 직접 입력 불가 | DB 비밀번호, JWT Secret 등 |
+| 파일 예시 | `.env.dev`, `.env.prod` 분리 관리 | 없음 (직접 주입 방식) | Dev/Prod 환경 격리 |
+| 업데이트 방법 | 코드와 함께 커밋 | Jenkinsfile 수정 or Parameter 업데이트 | 운영환경 반영 절차 분리 필요 |
+
 ### 멀티 버전 클라우드 아키텍처
 <img src="https://github.com/user-attachments/assets/d8f41ffc-858f-40b4-9fba-f29e4181f46b" width="900">
 
