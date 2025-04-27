@@ -58,10 +58,13 @@
 
 ## 3. 시스템 구성도 및 기술 명세
 
-### ✅ 멀티 클라우드 아키텍처
+### 멀티 버전 클라우드 아키텍처
 <img src="https://github.com/user-attachments/assets/d8f41ffc-858f-40b4-9fba-f29e4181f46b" width="900">
 
-### ✅ 컨테이너 구조 다이어그램 (예시 설명)
+### aws 버전 클라우드 아키텍처
+<imag src = "https://github.com/user-attachments/assets/80805621-448a-45b0-acd4-50fb02077430" width="900">
+
+### 컨테이너 구조 다이어그램 (예시 설명)
 
 ```
 [ Host OS (GCP VM) ]
