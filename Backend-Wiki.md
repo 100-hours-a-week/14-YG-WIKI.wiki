@@ -106,6 +106,7 @@
 ## 개발 방식
 
 ```text
+0. Entity 작성 →
 1️⃣ 테스트 시나리오 작성 → 2️⃣ 테스트 코드 (Controller → Service → Repository) →
 3️⃣ GitHub Issue 생성 → 4️⃣ 기능 구현 → 5️⃣ Postman 검증 →
 6️⃣ PR & Code Review → 7️⃣ API 명세 업데이트
