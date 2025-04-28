@@ -105,7 +105,6 @@ flowchart LR
     AppNginx["Nginx"]
     AppBlue["App (Blue) :8083"]
     AppGreen["App (Green) :8084"]
-    Kafka["Kafka"]
   end
 
   subgraph DB_Server
@@ -129,11 +128,11 @@ flowchart LR
   AppNginx --> AppBlue
   AppNginx --> AppGreen
 
-  AppBlue --> Kafka
-  AppGreen --> Kafka
-  
-  Kafka --> MySQL
-  Kafka --> Redis
+  AppBlue --> MySQL
+  AppGreen --> Redis
+
+  AppBlue --> Redis
+  AppGreen --> MySQL
 ```
 
 ### 기술 명세 상세
@@ -160,5 +159,5 @@ flowchart LR
 <img src="https://github.com/user-attachments/assets/d8f41ffc-858f-40b4-9fba-f29e4181f46b" width="900">
 
 ### aws 버전 클라우드 아키텍처
-<img src = "https://github.com/user-attachments/assets/1a01b81b-37d6-4593-b4de-ec77e2e2db02" width="900">
+<img src = "https://github.com/user-attachments/assets/7aa8e3b0-3d69-4873-bff6-2374e648bab1" width="900">
 
