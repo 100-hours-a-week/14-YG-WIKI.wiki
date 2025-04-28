@@ -1,4 +1,4 @@
-# MCP(Model Context Protocol) 도입 검토 설계
+# MCP(Model Context Protocol) 도입 검토
 
 ## 1. 결론
 
