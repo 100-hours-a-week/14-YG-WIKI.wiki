@@ -121,7 +121,21 @@
 <br>
 
 ## 아키텍처 구조
-> 설계할 때 작성하겠음
+> 아키텍처 구조는 아래와 같은 단계로 고도화된다.
+### 1. 단일 수작업 배포 아키텍처
+<img src="https://github.com/user-attachments/assets/650730f8-d2c3-43a4-aff8-c5577114bef4" width=750>
+
+### 2. 브랜치 전략에 따른 DEV/PROD 단일 인스턴스 아키텍처
+<img src="https://github.com/user-attachments/assets/a90ec7f3-ce71-4927-98e3-55d4a13e39cd" width=750>
+
+### 3. 브랜치 전략에 따른 DEV/PROD 3-tier 아키텍처
+<img src="https://github.com/user-attachments/assets/47788560-fffe-4067-b033-03122e8bd70e" width=750>
+
+### 4. GCP + Docker 배포 아키텍처 (nginx 포트포워딩을 통한 블루 그린 배포)
+<img src="https://github.com/user-attachments/assets/0af3c725-8110-443d-84b1-8c2082d74581" width=750>
+
+### 5. AWS + Docker 배포 아키텍처 (nginx 포트포워딩을 통한 블루 그린 배포)
+<img src="https://github.com/user-attachments/assets/a1e825bc-12d1-4b3e-b30c-4a62f7e748d5" width=750>
 
 <br>
 
