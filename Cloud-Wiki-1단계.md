@@ -161,6 +161,50 @@ curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
 sudo apt install -y nodejs
 ```
 ---
+### 4-1. MySQL 설치 및 초기 설정
+GCP VM에 MySQL 서버를 설치하고, 기본 설정을 진행합니다.
+
+```bash
+# MySQL APT Repository 추가
+wget https://dev.mysql.com/get/mysql-apt-config_0.8.29-1_all.deb
+sudo dpkg -i mysql-apt-config_0.8.29-1_all.deb
+sudo apt update
+
+# MySQL 서버 설치
+sudo apt install mysql-server -y
+
+# MySQL 서비스 상태 확인
+sudo systemctl status mysql
+```
+
+MySQL 설치 후, 다음과 같은 초기 설정을 진행: 
+1. mockdb 데이터베이스 생성
+2. mockuser 계정 생성 및 권한 부여
+
+```bash
+sudo mysql -u root -p
+```
+```bash
+-- mockdb 생성
+CREATE DATABASE mockdb;
+
+-- mockuser 생성 및 비밀번호 설정
+CREATE USER 'mockuser'@'localhost' IDENTIFIED BY 'mockpassword';
+
+-- mockuser에 mockdb 접근 권한 부여
+GRANT ALL PRIVILEGES ON mockdb.* TO 'mockuser'@'localhost';
+
+-- 권한 적용
+FLUSH PRIVILEGES;
+```
+
+```bash
+spring.datasource.url=jdbc:mysql://localhost:3306/mockdb
+spring.datasource.username=mockuser
+spring.datasource.password=mockpassword
+spring.jpa.hibernate.ddl-auto=update
+```
+
 ### 5. 도메인 연결 (`hellomello.site`, `api.hellomello.site`)
 - `VPC > 외부 IP 주소`에서 **고정 IP로 예약**
 - `Route53`이나 `Cloud DNS`를 통해 `A 레코드` 설정하여 연결
