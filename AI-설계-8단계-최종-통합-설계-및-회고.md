@@ -2,7 +2,8 @@
 
 ## 1. 최종 통합된 서비스 아키텍처 다이어그램 및 설명
 
-![image](https://github.com/user-attachments/assets/e8d0b7d4-c6bf-47ce-b436-06ba397b3d57)
+<img width="1168" alt="image" src="https://github.com/user-attachments/assets/b7f70ebf-141c-4161-8057-369ffd94a4fd" />
+
 
 
 - **챗봇 서버**: 자연어 명령을 해석하여 기능 라우팅 및 화면 제어
