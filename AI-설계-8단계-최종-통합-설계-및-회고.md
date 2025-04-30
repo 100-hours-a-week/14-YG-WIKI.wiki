@@ -1,25 +1,9 @@
-# 🧩 최종 통합 설계 및 회고
-
----
+# 최종 통합 설계 및 회고
 
 ## 1. 최종 통합된 서비스 아키텍처 다이어그램 및 설명
 
-```mermaid
-graph TD
-    user[사용자 입력] --> chatbot[📦 챗봇 서버]
-    chatbot --> api_backend[웹 백엔드 API]
-    chatbot --> gen_server[📦 요약/평가 서버]
-    chatbot --> moderation[📦 모더레이션 서버]
-    chatbot --> llm_core[🧠 LLM 추론 서버]
-    gen_server --> llm_core
-    moderation --> llm_core
-    llm_core --> gpu[🎯 GPU 노드]
+![image](https://github.com/user-attachments/assets/e8d0b7d4-c6bf-47ce-b436-06ba397b3d57)
 
-    subgraph 확장 요소
-        llm_core --> faiss[📂 FAISS 벡터 검색]
-        llm_core --> crawler[🌐 Playwright 크롤러]
-    end
-```
 
 - **챗봇 서버**: 자연어 명령을 해석하여 기능 라우팅 및 화면 제어
 - **요약/평가 서버**: 상품 요약, 공구 매력도 평가 기능 담당
