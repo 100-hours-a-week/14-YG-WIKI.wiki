@@ -1,6 +1,5 @@
 ### 1. 아키텍처 
-
-image
+<img width="1126" alt="image" src="https://github.com/user-attachments/assets/0a617028-6c80-474b-b85f-ac24e13a9dd3" />
 
 ### 2. 인프라 구성 요소
 
@@ -35,11 +34,28 @@ LLM 서버 | 추론 시간, GPU 사용률 | DCGM + Prometheus
 ### 4. 간이 부하 테스트 결과 (시뮬레이션 기반)
 <img width="462" alt="image" src="https://github.com/user-attachments/assets/314641ed-eb8d-4061-b358-9eea0cac3ff0" />
 
-기능 | 요청 수 | 응답 시간 | GPU 사용량 | 비고
--- | -- | -- | -- | --
-상품 요약 | 10 req/s | 6.5s → 2.3s | 7.2GB → 5.1GB | 캐싱/입력 정제
-매력도 평가 | 20 req/s | 4.1s → 1.4s | 4.6GB → 3.0GB | 배치 처리
-챗봇 | 30 req/s | 3.7s → 0.9s | 4.8GB → 2.6GB | context 절단
+#### 시뮬레이션 시나리오
+- 가상 사용자(VU) 수 50→100→200 단계별 증가
+
+- 각 단계별 3분 유지, 총 9분 실행
+
+- 가상의 “/health” 엔드포인트와 스텁된 “/api/test” 호출
+
+- 단계별 Throughput 및 시스템 리소스 반응 검증
+
+#### 대시보드 예시 해설
+- Requests per Second: 부하 단계 전환 시점에 부드럽게 증가하는지 확인
+
+- Latency (P95/P99): 사용자 체감 성능 기준 P95 < 200 ms, P99 < 500 ms 목표
+
+- Error Rate: 에러 발생 없이 0% 유지
+
+- CPU/Memory: 각 부하 단계에서 여유 자원 확인 (CPU < 60%, 메모리 < 50% 목표)
+
+
+
+> 로직 개발 완료 후 첫 CI/CD 배포 시점에 이 환경을 활용해 간이 부하 테스트를 수행하고, 결과를 기반으로 최종 성능 튜닝 및 SLA 준수 여부를 검증할 예정입니다.
+
 
 ### 5. 설계의 확장성 기여
 - Kubernetes 기반으로 수평 확장 가능
