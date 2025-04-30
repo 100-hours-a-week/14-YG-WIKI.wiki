@@ -63,7 +63,7 @@ LLM 서버 | 추론 시간, GPU 사용률 | DCGM + Prometheus
 - LLM 트래픽 증가 시 GPU 서버만 별도 확장 가능
 
 --- 
-
+### 6. 결론
 LangChain 기반 멀티스텝 체인 & Agent 구조는 우리 서비스의 핵심 기능에 정확히 부합
 
 모듈화된 FastAPI 서버 구조 + GPU LLM 서버 분리는 확장성과 유지보수성을 높임
