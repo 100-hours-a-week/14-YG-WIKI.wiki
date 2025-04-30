@@ -91,10 +91,10 @@
 
 | 분류 | 기술 |
 |------|------|
-| Frontend | React, TypeScript |
-| Backend | Spring Boot, FastAPI |
-| AI Solution | 채찍피티 |
-| DevOps | Docker, AWS, CI/CD툴 작성 |
+| Frontend | TypeScript, React, Vite |
+| Backend | Spring Boot, Mysql, Redis, Kafka? |
+| AI | FastAPI, ML, LLM |
+| DevOps | Docker, AWS, Terraform, CI/CD툴 작성 |
 
 <br>
 
