@@ -5,12 +5,10 @@
 
 구성 요소 | 기술 스택 | 설명
 -- | -- | --
-컨테이너화 | Docker | 서비스 단위 배포
+AI 로직 서버 | Docker | 서비스 단위 배포
 오케스트레이션 | Kubernetes (EKS/GKE) | Auto-scaling
-부하 분산 | NGINX Ingress / AWS ALB | HTTP 라우팅
-모델 서빙 | Ollama, HuggingFace | GPU 추론 서버
+모델 서버 | Ollama, HuggingFace | GPU 추론 서버
 로그 | Loki or ELK | 요청/오류 로그
-임베딩 저장소 | FAISS + S3 | 벡터 기반 검색용
 
 ### 3. 모니터링 대상 및 시각화 도구
 <img width="1286" alt="image" src="https://github.com/user-attachments/assets/23f5a3f6-c2e7-471f-82c6-b7a6662380c2" />
