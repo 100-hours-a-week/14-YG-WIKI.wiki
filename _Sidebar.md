@@ -6,6 +6,10 @@
 - [🚧 Sprint Backlog](Sprint-Backlog)
 - [🗓️ Sprint Planning](Sprint-Planning)
 
+# 🔀 Git Strategy
+- [🔀 브랜치 전략](브랜치-전략)
+- [🔒 브랜치 규칙](브랜치-규칙)
+
 # 🌩️ Cloud Wiki
 - [🌩️ Cloud Wiki 1단계](Cloud-Wiki-1단계)
 - [🌩️ Cloud Wiki 2단계](Cloud-Wiki-2단계)
