@@ -1,7 +1,7 @@
 # 뭉치면 산(BUY)다
 
 ### 프로젝트 기간: 2025.03.31 ~ <br>
-### [서비스 바로가기(아직안됨)](your-link)
+### :hatching_chick:[서비스 바로가기](https://moongsan.com):hatching_chick:
 
 <br>
 
