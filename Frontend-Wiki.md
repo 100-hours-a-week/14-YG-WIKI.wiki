@@ -1,6 +1,6 @@
 # 프로젝트 이름 Frontend Wiki
 
-### [서비스 바로가기](여기에_서비스_URL_삽입)
+### [서비스 바로가기](https://moongsan.com/)
 [Frontend Repository](https://github.com/100-hours-a-week/14-YG-FE)
 
 <br />
