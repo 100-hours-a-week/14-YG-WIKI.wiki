@@ -37,6 +37,7 @@
 
 # 🎨 Frontend Wiki
 - [🎨 Frontend Wiki](Frontend-Wiki)
+- [🎨 유저 플로우 차트](https://github.com/100-hours-a-week/14-YG-WIKI/wiki/%EC%9C%A0%EC%A0%80-%ED%94%8C%EB%A1%9C%EC%9A%B0-%EC%B0%A8%ED%8A%B8)
 
 # 🔁 Template
 - [🔁 Release Planning](Release-Planning)
