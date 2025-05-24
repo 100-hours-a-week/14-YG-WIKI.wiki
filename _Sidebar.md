@@ -5,6 +5,7 @@
 - [📌 Product Backlog](Product-Backlog)
 - [🚧 Sprint Backlog](Sprint-Backlog)
 - [🗓️ Sprint Planning](Sprint-Planning)
+- [😈Trouble Shooting](Trouble-Shooting)
 
 # 🔀 Git Strategy
 - [🔀 브랜치 전략](브랜치-전략)
