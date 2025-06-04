@@ -59,6 +59,11 @@
 - 🗓️ 발생일: 2025-06-03
 - 🔗 관련 이슈: [#149 - [Trouble Shooting] BE - 롱폴링 결과 없을 시 503 Service Unavailable 발생](https://github.com/100-hours-a-week/14-YG-BE/issues/149)
 
+### **🔧 Spring Boot 버전을 반영한 prefix 적용**
+
+- 🗓️ 발생일: 2025-06-04
+- 🔗 관련 이슈: [#150 - [Trouble Shooting] BE - 도커 환경에서 Redis 연결 실패](https://github.com/100-hours-a-week/14-YG-BE/issues/150)
+
 ---
 
 ## **🖼️ Frontend (FE)**
