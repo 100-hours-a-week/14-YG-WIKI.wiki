@@ -39,6 +39,12 @@
 - 🗓️ 발생일: 2025-05-03
 - 🔗 관련 이슈: [#145 - [Trouble Shooting] BE - GroupBuy/ 커서 도입 후 정렬 결과 불일치](https://github.com/100-hours-a-week/14-YG-BE/issues/145)
 
+### **🔧 타입 변경을 통한 NPE 해결**
+
+- 🗓️ 발생일: 2025-05-03
+- 🔗 관련 이슈: [#146 - [Trouble Shooting] BE - GroupBuy/ 인증 없이 상세 페이지 조회 시 NPE 발생](https://github.com/100-hours-a-week/14-YG-BE/issues/146)
+
+
 ---
 
 ## **🖼️ Frontend (FE)**
