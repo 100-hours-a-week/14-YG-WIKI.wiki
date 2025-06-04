@@ -54,6 +54,10 @@
 - 🗓️ 발생일: 2025-05-28
 - 🔗 관련 이슈: [#148 - [Trouble Shooting] BE - MySQL/ Flyway와 MySQL 버전 불일치 문제 발생](https://github.com/100-hours-a-week/14-YG-BE/issues/148)
 
+### **🔧 예외를 적용한 비동기 응답 처리**
+
+- 🗓️ 발생일: 2025-06-03
+- 🔗 관련 이슈: [#149 - [Trouble Shooting] BE - 롱폴링 결과 없을 시 503 Service Unavailable 발생](https://github.com/100-hours-a-week/14-YG-BE/issues/149)
 
 ---
 
