@@ -34,7 +34,7 @@
 > Spring Boot, MySQL, S3 연동, 환경변수, 로그, 컨테이너, DB 연결 등
 > 
 
-### **🔧 [트러블 제목 또는 요약]**
+### **🔧 정렬 결과 불일치로 인한 다중 커서 도입**
 
 - 🗓️ 발생일: 2025-05-03
 - 🔗 관련 이슈: [#145 - [Trouble Shooting] BE - GroupBuy/ 커서 도입 후 정렬 결과 불일치](https://github.com/100-hours-a-week/14-YG-BE/issues/145)
