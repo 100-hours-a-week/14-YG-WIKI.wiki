@@ -36,8 +36,8 @@
 
 ### **🔧 [트러블 제목 또는 요약]**
 
-- 🗓️ 발생일: YYYY-MM-DD
-- 🔗 관련 이슈: [#이슈번호 - 이슈 제목](이슈 URL)
+- 🗓️ 발생일: 2025-05-03
+- 🔗 관련 이슈: [#145 - [Trouble Shooting] BE - GroupBuy/ 커서 도입 후 정렬 결과 불일치](https://github.com/100-hours-a-week/14-YG-BE/issues/145)
 
 ---
 
