@@ -41,8 +41,13 @@
 
 ### **🔧 타입 변경을 통한 NPE 해결**
 
-- 🗓️ 발생일: 2025-05-03
+- 🗓️ 발생일: 2025-05-11
 - 🔗 관련 이슈: [#146 - [Trouble Shooting] BE - GroupBuy/ 인증 없이 상세 페이지 조회 시 NPE 발생](https://github.com/100-hours-a-week/14-YG-BE/issues/146)
+
+### **🔧 레디스 TTL을 통한 게시글 중복 생성 해결**
+
+- 🗓️ 발생일: 2025-05-19
+- 🔗 관련 이슈: [#147 - [Trouble Shooting] BE - GroupBuy/ 공구 게시글 중복 생성 요청 발생](https://github.com/100-hours-a-week/14-YG-BE/issues/147)
 
 
 ---
