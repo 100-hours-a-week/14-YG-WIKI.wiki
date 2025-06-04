@@ -49,6 +49,11 @@
 - 🗓️ 발생일: 2025-05-19
 - 🔗 관련 이슈: [#147 - [Trouble Shooting] BE - GroupBuy/ 공구 게시글 중복 생성 요청 발생](https://github.com/100-hours-a-week/14-YG-BE/issues/147)
 
+### **🔧 MYSQL와 FLYWAY 버전 불일치 해결**
+
+- 🗓️ 발생일: 2025-05-28
+- 🔗 관련 이슈: [#148 - [Trouble Shooting] BE - MySQL/ Flyway와 MySQL 버전 불일치 문제 발생](https://github.com/100-hours-a-week/14-YG-BE/issues/148)
+
 
 ---
 
