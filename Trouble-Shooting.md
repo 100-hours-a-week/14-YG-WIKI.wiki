@@ -64,6 +64,11 @@
 - 🗓️ 발생일: 2025-06-04
 - 🔗 관련 이슈: [#150 - [Trouble Shooting] BE - 도커 환경에서 Redis 연결 실패](https://github.com/100-hours-a-week/14-YG-BE/issues/150)
 
+### **🔧 OSIV 필터 부분 차단**
+
+- 🗓️ 발생일: 2025-06-09
+- 🔗 관련 이슈: [#150 - [Trouble Shooting] BE - SSE 도입 후 DB 커넥션 고갈 문제](https://github.com/100-hours-a-week/14-YG-BE/issues/172)
+
 ---
 
 ## **🖼️ Frontend (FE)**
