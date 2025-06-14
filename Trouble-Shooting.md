@@ -67,7 +67,12 @@
 ### **🔧 OSIV 필터 부분 차단**
 
 - 🗓️ 발생일: 2025-06-09
-- 🔗 관련 이슈: [#150 - [Trouble Shooting] BE - SSE 도입 후 DB 커넥션 고갈 문제](https://github.com/100-hours-a-week/14-YG-BE/issues/172)
+- 🔗 관련 이슈: [#172 - [Trouble Shooting] BE - SSE 도입 후 DB 커넥션 고갈 문제](https://github.com/100-hours-a-week/14-YG-BE/issues/172)
+
+### **🔧 Cache-aside 패턴 구현 및 ZSet 스코어 충돌 문제 해결**
+
+🗓️ 발생일: 2025-06-14  
+🔗 관련 이슈: [#188 - [Trouble Shooting] BE - 레디스 캐싱 도입 후 채팅 메세지 커서 미작동 문제](https://github.com/100-hours-a-week/14-YG-BE/issues/188)
 
 ---
 
