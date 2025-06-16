@@ -74,7 +74,7 @@
 🗓️ 발생일: 2025-06-14  
 🔗 관련 이슈: [#188 - [Trouble Shooting] BE - 레디스 캐싱 도입 후 채팅 메세지 커서 미작동 문제](https://github.com/100-hours-a-week/14-YG-BE/issues/188)
 
-### **🔧 dev, prod 프로파일 설정 추가로 MongoDB 연결 문제 해결
+### **🔧 데브 서버(Docker) 환경에서 채팅 기능 미작동
 
 🗓️ 발생일: 2025-06-16  
 🔗 관련 이슈: [#191 - [Trouble Shooting] BE - 로컬 정상·데브 서버(Docker) 환경 채팅 기능 미작동](https://github.com/100-hours-a-week/14-YG-BE/issues/191)
