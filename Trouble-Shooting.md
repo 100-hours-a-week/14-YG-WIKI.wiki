@@ -29,52 +29,52 @@
 
 ---
 
-## **🔙 Backend (BE)**
+## 🔙 Backend (BE)
 
 > Spring Boot, MySQL, S3 연동, 환경변수, 로그, 컨테이너, DB 연결 등
 > 
 
-### **🔧 정렬 결과 불일치로 인한 다중 커서 도입**
+### 🔧 정렬 결과 불일치로 인한 다중 커서 도입
 
 - 🗓️ 발생일: 2025-05-03
 - 🔗 관련 이슈: [#145 - [Trouble Shooting] BE - GroupBuy/ 커서 도입 후 정렬 결과 불일치](https://github.com/100-hours-a-week/14-YG-BE/issues/145)
 
-### **🔧 타입 변경을 통한 NPE 해결**
+### 🔧 타입 변경을 통한 NPE 해결
 
 - 🗓️ 발생일: 2025-05-11
 - 🔗 관련 이슈: [#146 - [Trouble Shooting] BE - GroupBuy/ 인증 없이 상세 페이지 조회 시 NPE 발생](https://github.com/100-hours-a-week/14-YG-BE/issues/146)
 
-### **🔧 레디스 TTL을 통한 게시글 중복 생성 해결**
+### 🔧 레디스 TTL을 통한 게시글 중복 생성 해결
 
 - 🗓️ 발생일: 2025-05-19
 - 🔗 관련 이슈: [#147 - [Trouble Shooting] BE - GroupBuy/ 공구 게시글 중복 생성 요청 발생](https://github.com/100-hours-a-week/14-YG-BE/issues/147)
 
-### **🔧 MYSQL와 FLYWAY 버전 불일치 해결**
+### 🔧 MYSQL와 FLYWAY 버전 불일치 해결
 
 - 🗓️ 발생일: 2025-05-28
 - 🔗 관련 이슈: [#148 - [Trouble Shooting] BE - MySQL/ Flyway와 MySQL 버전 불일치 문제 발생](https://github.com/100-hours-a-week/14-YG-BE/issues/148)
 
-### **🔧 예외를 적용한 비동기 응답 처리**
+### 🔧 예외를 적용한 비동기 응답 처리
 
 - 🗓️ 발생일: 2025-06-03
 - 🔗 관련 이슈: [#149 - [Trouble Shooting] BE - 롱폴링 결과 없을 시 503 Service Unavailable 발생](https://github.com/100-hours-a-week/14-YG-BE/issues/149)
 
-### **🔧 Spring Boot 버전을 반영한 prefix 적용**
+### 🔧 Spring Boot 버전을 반영한 prefix 적용
 
 - 🗓️ 발생일: 2025-06-04
 - 🔗 관련 이슈: [#150 - [Trouble Shooting] BE - 도커 환경에서 Redis 연결 실패](https://github.com/100-hours-a-week/14-YG-BE/issues/150)
 
-### **🔧 OSIV 필터 부분 차단**
+### 🔧 OSIV 필터 부분 차단
 
 - 🗓️ 발생일: 2025-06-09
 - 🔗 관련 이슈: [#172 - [Trouble Shooting] BE - SSE 도입 후 DB 커넥션 고갈 문제](https://github.com/100-hours-a-week/14-YG-BE/issues/172)
 
-### **🔧 Cache-aside 패턴 구현 및 ZSet 스코어 충돌 문제 해결**
+### 🔧 Cache-aside 패턴 구현 및 ZSet 스코어 충돌 문제 해결
 
 🗓️ 발생일: 2025-06-14  
 🔗 관련 이슈: [#188 - [Trouble Shooting] BE - 레디스 캐싱 도입 후 채팅 메세지 커서 미작동 문제](https://github.com/100-hours-a-week/14-YG-BE/issues/188)
 
-### **🔧 데브 서버(Docker) 환경에서 채팅 기능 미작동
+### 🔧 데브 서버(Docker) 환경에서 채팅 기능 미작동 
 
 🗓️ 발생일: 2025-06-16  
 🔗 관련 이슈: [#191 - [Trouble Shooting] BE - 로컬 정상·데브 서버(Docker) 환경 채팅 기능 미작동](https://github.com/100-hours-a-week/14-YG-BE/issues/191)
