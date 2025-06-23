@@ -79,6 +79,11 @@
 🗓️ 발생일: 2025-06-16  
 🔗 관련 이슈: [#191 - [Trouble Shooting] BE - 로컬 정상·데브 서버(Docker) 환경 채팅 기능 미작동](https://github.com/100-hours-a-week/14-YG-BE/issues/191)
 
+### 🔧 ZSet 스코어 충돌로 인한 캐시 누락 문제
+
+🗓️ 발생일: 2025-06-23  
+🔗 관련 이슈: [#191 - [Trouble Shooting] BE - Redis 캐싱 중복 및 누락 메시지 문제](https://github.com/100-hours-a-week/14-YG-BE/issues/226)
+
 ---
 
 ## **🖼️ Frontend (FE)**
