@@ -96,9 +96,9 @@
 | 분류 | 기술 |
 |------|------|
 | Frontend | TypeScript, React, Vite |
-| Backend | FastAPI, Spring Boot, Mysql, Redis, Kafka? |
-| AI | ML, LLM, LLMOps |
-| DevOps | Docker, AWS, Terraform, CI/CD툴 작성 |
+| Backend | Spring Boot, Mysql, MongoDB, Redis, Kafka |
+| AI | FastAPI, LangGrpah, LangSmith, PostgreSQL, vLLM |
+| DevOps | Docker, AWS, Terraform, CI/CD |
 
 <br>
 
