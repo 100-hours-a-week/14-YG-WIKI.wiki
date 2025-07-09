@@ -1,5 +1,5 @@
 # 📚 Wiki Navigation
-- [🏠 Moongsan‐Home](Moongsan‐Home)
+- [🏠 Home](Home)
 - [🗺️ Roadmap](Roadmap)
 - [🔭 Vision](Vision)
 - [📌 Product Backlog](Product-Backlog)
