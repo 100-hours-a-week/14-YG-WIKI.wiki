@@ -3,7 +3,7 @@
 
 # 뭉치면 산(BUY)다
 
-### 프로젝트 기간: 2025.03.31 ~ <br>
+### 프로젝트 기간: 2025.03.31 ~ 2025.08.01<br>
 ### :hatching_chick:[서비스 바로가기](https://moongsan.com):hatching_chick:
 ### [디스콰이엇 바로가기](https://disquiet.io/product/%EB%AD%89%EC%B9%98%EB%A9%B4-%EC%82%B0%EB%8B%A4)
 
